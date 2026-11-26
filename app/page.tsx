@@ -1,0 +1,439 @@
+"use client";
+
+import React, { useState, useEffect, useRef } from "react";
+import Link from "next/link";
+import { motion, useScroll, useTransform, useReducedMotion } from "motion/react";
+import { Navbar } from "@/components/landing/Navbar";
+import { ResumeMorphDemo } from "@/components/landing/ResumeMorphDemo";
+import { HowItWorks } from "@/components/landing/HowItWorks";
+import { TemplateShowcase } from "@/components/landing/TemplateShowcase";
+import { Pricing } from "@/components/landing/Pricing";
+import { Faq } from "@/components/landing/Faq";
+import { Button } from "@/components/ui/button";
+import {
+  Sparkles,
+  ArrowRight,
+  UploadCloud,
+  Star,
+  ExternalLink,
+  ChevronDown,
+  Check,
+  Shield,
+  Zap,
+} from "lucide-react";
+
+export default function IntegratedLandingPage() {
+  const [currentTime, setCurrentTime] = useState("11:11 PM");
+  const shouldReduceMotion = useReducedMotion();
+
+  // Time clock updater
+  useEffect(() => {
+    const updateTime = () => {
+      const now = new Date();
+      let hours = now.getHours();
+      const minutes = now.getMinutes().toString().padStart(2, "0");
+      const ampm = hours >= 12 ? "PM" : "AM";
+      hours = hours % 12;
+      hours = hours ? hours : 12;
+      setCurrentTime(`${hours}:${minutes} ${ampm}`);
+    };
+    updateTime();
+    const interval = setInterval(updateTime, 60000);
+    return () => clearInterval(interval);
+  }, []);
+
+  // Hero parallax & fade
+  const { scrollY } = useScroll();
+  const heroOpacity = useTransform(scrollY, [0, 500], [1, 0.2]);
+  const heroY = useTransform(scrollY, [0, 500], [0, 80]);
+
+  // Two-column opposite parallax cards
+  const cardsRef = useRef<HTMLDivElement>(null);
+  const { scrollYProgress: cardsProgress } = useScroll({
+    target: cardsRef,
+    offset: ["start end", "end start"],
+  });
+  const parallaxDown = useTransform(
+    cardsProgress,
+    [0, 1],
+    shouldReduceMotion ? [0, 0] : [-30, 30]
+  );
+  const parallaxUp = useTransform(
+    cardsProgress,
+    [0, 1],
+    shouldReduceMotion ? [0, 0] : [30, -30]
+  );
+
+  return (
+    <div className="min-h-screen bg-[#050505] text-white selection:bg-[#FF4500] selection:text-white relative overflow-x-hidden font-sans">
+      {/* Global Grain/Noise Overlay */}
+      <div className="noise-overlay" />
+
+      {/* ====================================================================== */}
+      {/* UNIFIED YC-GRADE FLOATING NAVBAR                                       */}
+      {/* ====================================================================== */}
+      <Navbar />
+
+      {/* ====================================================================== */}
+      {/* HERO SECTION: Atmospheric Surrealist Void with Floating Hands          */}
+      {/* ====================================================================== */}
+      <section className="relative min-h-[100dvh] flex flex-col items-center justify-center overflow-hidden px-6 bg-[#050505]">
+        {/* Background Atmosphere Image */}
+        <div className="absolute inset-0 z-0 pointer-events-none select-none">
+          <div className="absolute top-0 left-0 w-full h-full opacity-60 mix-blend-screen">
+            {/* eslint-disable-next-line @next/next/no-img-element */}
+            <img
+              src="https://framerusercontent.com/images/9zvwRJAavKKacVyhFCwHyXW1U.png?width=1536&height=1024"
+              alt="Atmosphere"
+              className="w-full h-full object-cover object-center opacity-80"
+            />
+          </div>
+          <div className="absolute inset-0 bg-gradient-to-b from-transparent via-transparent to-[#050505] z-10" />
+        </div>
+
+        {/* Floating Surrealist Hand Left (respects reduced motion) */}
+        {!shouldReduceMotion && (
+          <div className="absolute -left-[10%] top-[-10%] md:left-[-5%] md:top-[-15%] w-[50vw] md:w-[40vw] max-w-[800px] z-10 pointer-events-none mix-blend-hard-light opacity-80 animate-float-left">
+            {/* eslint-disable-next-line @next/next/no-img-element */}
+            <img
+              src="https://framerusercontent.com/images/KNhiA5A2ykNYqNkj04Hk6BVg5A.png?width=1540&height=1320"
+              alt="Hand Reaching"
+              className="w-full h-auto object-contain"
+            />
+          </div>
+        )}
+
+        {/* Floating Surrealist Hand Right (respects reduced motion) */}
+        {!shouldReduceMotion && (
+          <div className="absolute -right-[10%] bottom-[-10%] md:right-[-5%] md:bottom-[-5%] w-[45vw] md:w-[35vw] max-w-[700px] z-10 pointer-events-none mix-blend-hard-light opacity-80 animate-float-right">
+            {/* eslint-disable-next-line @next/next/no-img-element */}
+            <img
+              src="https://framerusercontent.com/images/X89VFCABCEjjZ4oLGa3PjbOmsA.png?width=1542&height=1002"
+              alt="Hand Receiving"
+              className="w-full h-auto object-contain"
+            />
+          </div>
+        )}
+
+        {/* Hero Content with Scroll Fade & Translation */}
+        <motion.div
+          style={{
+            opacity: heroOpacity,
+            y: heroY,
+          }}
+          className="container mx-auto px-6 relative z-20 text-center flex flex-col items-center justify-center max-w-4xl pt-16 sm:pt-20"
+        >
+          {/* Glowing Display Title */}
+          <motion.div
+            initial={{ opacity: 0, y: 30 }}
+            animate={{ opacity: 1, y: 0 }}
+            transition={{ duration: 0.8, ease: "easeOut" }}
+          >
+            <h1 className="text-5xl md:text-7xl lg:text-8xl font-serif font-medium leading-[1.08] tracking-tight mb-6 text-white hero-glow-text">
+              Cocain<span className="text-[#FF4500]">.</span> <br />
+              <span className="italic font-light text-neutral-300">
+                The portfolio agent.
+              </span>
+            </h1>
+          </motion.div>
+
+          {/* Subtext */}
+          <motion.div
+            initial={{ opacity: 0, y: 20 }}
+            animate={{ opacity: 1, y: 0 }}
+            transition={{ duration: 0.8, delay: 0.2, ease: "easeOut" }}
+          >
+            <p className="text-base md:text-lg text-neutral-300 max-w-lg mx-auto mb-10 font-light tracking-wide leading-relaxed">
+              Turns a resume (or short form) into a live portfolio website in under 5 minutes. For students and non-tech professionals.
+            </p>
+          </motion.div>
+
+          {/* CTA Actions */}
+          <motion.div
+            initial={{ opacity: 0, y: 20 }}
+            animate={{ opacity: 1, y: 0 }}
+            transition={{ duration: 0.8, delay: 0.35, ease: "easeOut" }}
+            className="flex flex-col items-center gap-6"
+          >
+            <div className="flex flex-wrap items-center justify-center gap-4">
+              <Link href="/new">
+                <div className="relative group cursor-pointer">
+                  <div className="absolute inset-0 bg-[#FF4500]/40 blur-xl rounded-full opacity-60 group-hover:opacity-100 transition-opacity duration-500" />
+                  <div className="relative border border-white/20 bg-white/10 backdrop-blur-md px-8 py-3.5 rounded-full flex items-center gap-3 text-xs md:text-sm text-white font-medium uppercase tracking-widest hover:bg-white/20 transition-all duration-300 shadow-2xl">
+                    <span>Enter the Builder</span>
+                    <ArrowRight className="h-4 w-4 text-[#FF4500]" />
+                  </div>
+                </div>
+              </Link>
+
+              <Link href="/preview">
+                <div className="px-6 py-3.5 rounded-full border border-white/10 bg-[#0A0A0A]/70 backdrop-blur-md text-xs md:text-sm font-mono uppercase tracking-wider text-neutral-300 hover:text-white hover:border-white/25 transition-all">
+                  Preview Templates ↗
+                </div>
+              </Link>
+            </div>
+
+            {/* Time / Status Bar */}
+            <div className="flex items-center gap-4 text-[10px] md:text-xs text-neutral-500 uppercase tracking-widest mt-4 font-mono">
+              <span>{currentTime}</span>
+              <span className="w-px h-3 bg-white/15" />
+              <span className="text-[#FF4500]">LIVE IN 60 SECONDS</span>
+              <span className="w-px h-3 bg-white/15" />
+              <span>ZERO CODE</span>
+            </div>
+          </motion.div>
+        </motion.div>
+      </section>
+
+      {/* ====================================================================== */}
+      {/* HERO DIFFERENTIATOR: Interactive Resume Morph Demo                     */}
+      {/* ====================================================================== */}
+      <section className="relative py-24 bg-[#050505] border-t border-white/[0.06] overflow-hidden">
+        <div className="container mx-auto px-6 max-w-5xl">
+          <div className="text-center mb-12 space-y-3">
+            <div className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-[#FF4500]/10 border border-[#FF4500]/25 text-[#FF4500] font-mono text-xs uppercase tracking-widest">
+              <span className="h-1.5 w-1.5 rounded-full bg-[#FF4500] animate-pulse" />
+              Live Interactive Transformation
+            </div>
+            <h2 className="text-3xl md:text-5xl font-serif text-white font-normal">
+              Watch your resume <span className="italic font-light text-[#FF4500]">come alive</span>.
+            </h2>
+            <p className="text-sm md:text-base text-neutral-400 font-light max-w-lg mx-auto">
+              Scroll or drag the scrubber to preview how raw bullet points transform into an elegant, published portfolio.
+            </p>
+          </div>
+          <ResumeMorphDemo />
+        </div>
+      </section>
+
+      {/* ====================================================================== */}
+      {/* MISSION / PHILOSOPHY SECTION                                           */}
+      {/* ====================================================================== */}
+      <section id="works" className="py-32 relative bg-[#050505] border-t border-white/[0.06]">
+        <div className="container mx-auto px-6 max-w-4xl text-center">
+          <motion.div
+            initial={{ opacity: 0, y: 30 }}
+            whileInView={{ opacity: 1, y: 0 }}
+            viewport={{ once: true, margin: "-60px" }}
+            transition={{ duration: 0.8, ease: "easeOut" }}
+            className="space-y-6"
+          >
+            <div className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-white/[0.04] border border-white/[0.08] text-neutral-400 font-mono text-xs uppercase tracking-widest">
+              <span className="h-1.5 w-1.5 rounded-full bg-[#FF4500]" />
+              Design Philosophy
+            </div>
+            <h2 className="text-3xl md:text-5xl lg:text-6xl leading-tight text-white font-serif">
+              We design the negative space where your career truly lives.
+            </h2>
+            <p className="text-lg md:text-xl text-neutral-400 leading-relaxed font-light max-w-2xl mx-auto">
+              Elegance is refusal. We remove the noise so your message resonates with absolute clarity.
+            </p>
+          </motion.div>
+        </div>
+      </section>
+
+      {/* ====================================================================== */}
+      {/* TWO-COLUMN CARDS WITH PARALLAX                                         */}
+      {/* ====================================================================== */}
+      <section ref={cardsRef} className="py-32 relative overflow-hidden bg-[#050505]">
+        <div className="container mx-auto px-6 relative z-10 max-w-5xl">
+          <motion.div
+            initial={{ opacity: 0, y: 30 }}
+            whileInView={{ opacity: 1, y: 0 }}
+            viewport={{ once: true, margin: "-60px" }}
+            transition={{ duration: 0.8, ease: "easeOut" }}
+            className="mb-20 text-center"
+          >
+            <h2 className="text-4xl md:text-6xl font-serif text-white leading-tight">
+              Define your <br />
+              <span className="italic font-light text-neutral-300">digital presence</span>
+            </h2>
+          </motion.div>
+
+          <div className="grid grid-cols-1 md:grid-cols-2 gap-8">
+            {/* Card 1 - Electric Terracotta / Orange (#FF4500) */}
+            <motion.div style={{ y: parallaxDown }}>
+              <div className="bg-[#FF4500] rounded-[28px] p-8 md:p-12 aspect-[4/5] flex flex-col justify-between shadow-[0_20px_50px_rgba(255,69,0,0.3)] hover:shadow-[0_25px_60px_rgba(255,69,0,0.45)] transition-all duration-500 group cursor-pointer text-black">
+                <div className="flex justify-between items-start">
+                  <div className="w-12 h-12 rounded-full bg-black/10 flex items-center justify-center group-hover:rotate-45 transition-transform duration-500">
+                    <Star className="text-black text-2xl h-6 w-6" />
+                  </div>
+                  <span className="text-black font-semibold text-xs border border-black/20 px-3 py-1 rounded-full font-mono">
+                    01
+                  </span>
+                </div>
+
+                <div>
+                  <h3 className="text-4xl md:text-5xl text-black mb-4 leading-none tracking-tight font-serif">
+                    Emerging <br />Talent
+                  </h3>
+                  <p className="text-black/80 text-base md:text-lg leading-relaxed font-normal">
+                    You have the spark. We provide the atmosphere for it to ignite into a blazing reality.
+                  </p>
+                </div>
+
+                <div className="w-full h-px bg-black/15 mt-8" />
+              </div>
+            </motion.div>
+
+            {/* Card 2 - Obsidian Dark (#111111) */}
+            <motion.div style={{ y: parallaxUp }} className="md:mt-24">
+              <div className="bg-[#0D0D0D] border border-white/[0.08] rounded-[28px] p-8 md:p-12 aspect-[4/5] flex flex-col justify-between shadow-[0_20px_50px_rgba(0,0,0,0.8)] group cursor-pointer hover:border-[#FF4500]/50 hover:shadow-[0_0_40px_rgba(255,69,0,0.15)] transition-all duration-500 text-white">
+                <div className="flex justify-between items-start">
+                  <div className="w-12 h-12 rounded-full bg-white/5 flex items-center justify-center group-hover:scale-110 transition-transform duration-500 border border-white/10">
+                    <ArrowRight className="text-white text-2xl h-6 w-6 -rotate-45" />
+                  </div>
+                  <span className="text-neutral-400 font-medium text-xs border border-white/10 px-3 py-1 rounded-full font-mono">
+                    02
+                  </span>
+                </div>
+
+                <div>
+                  <h3 className="text-4xl md:text-5xl text-white mb-4 leading-none tracking-tight font-serif">
+                    Evolving <br />Legacy
+                  </h3>
+                  <p className="text-neutral-400 text-base md:text-lg leading-relaxed font-light">
+                    You&apos;ve arrived. Now let&apos;s make sure you never leave their minds. Permanence is our craft.
+                  </p>
+                </div>
+
+                <div className="w-full h-px bg-white/[0.08] mt-8" />
+              </div>
+            </motion.div>
+          </div>
+        </div>
+
+        {/* Background Dot Grid */}
+        <div
+          className="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-[120%] h-[120%] opacity-5 pointer-events-none"
+          style={{
+            backgroundImage: "radial-gradient(circle, #888 1px, transparent 1px)",
+            backgroundSize: "40px 40px",
+          }}
+        />
+      </section>
+
+      {/* ====================================================================== */}
+      {/* 3 STEPS / HOW IT WORKS                                                 */}
+      {/* ====================================================================== */}
+      <div className="border-t border-white/[0.06]">
+        <HowItWorks />
+      </div>
+
+      {/* ====================================================================== */}
+      {/* TEMPLATES SHOWCASE                                                     */}
+      {/* ====================================================================== */}
+      <div className="border-t border-white/[0.06]">
+        <TemplateShowcase />
+      </div>
+
+      {/* ====================================================================== */}
+      {/* PRICING (FREE / PRO)                                                   */}
+      {/* ====================================================================== */}
+      <div className="border-t border-white/[0.06]">
+        <Pricing />
+      </div>
+
+      {/* ====================================================================== */}
+      {/* FAQ SECTION                                                            */}
+      {/* ====================================================================== */}
+      <div className="border-t border-white/[0.06]">
+        <Faq />
+      </div>
+
+      {/* ====================================================================== */}
+      {/* FINAL CALL TO ACTION                                                   */}
+      {/* ====================================================================== */}
+      <section className="py-32 relative bg-[#050505] border-t border-white/[0.06] overflow-hidden">
+        {/* Glow backdrop */}
+        <div className="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-[600px] h-[350px] bg-[#FF4500]/10 blur-[120px] rounded-full pointer-events-none" />
+
+        <div className="container mx-auto px-6 max-w-4xl text-center relative z-10 space-y-8">
+          <div className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-[#FF4500]/10 border border-[#FF4500]/25 text-[#FF4500] font-mono text-xs uppercase tracking-widest">
+            <span className="h-1.5 w-1.5 rounded-full bg-[#FF4500]" />
+            Launch in minutes
+          </div>
+
+          <h2 className="text-4xl md:text-6xl font-serif text-white font-normal tracking-tight leading-tight">
+            Your career deserves more than <br />
+            <span className="italic font-light text-neutral-300">a flat PDF attachment</span>.
+          </h2>
+
+          <p className="text-base md:text-lg text-neutral-400 max-w-xl mx-auto font-light leading-relaxed">
+            Generate your personal website today. Edit any section in real time, pick your template, and publish your permanent live link.
+          </p>
+
+          <div className="pt-4 flex flex-col sm:flex-row items-center justify-center gap-4">
+            <Link href="/new">
+              <Button className="rounded-full bg-white hover:bg-neutral-100 text-black px-8 py-3.5 text-xs font-semibold uppercase tracking-wider shadow-[0_0_30px_rgba(255,255,255,0.2)] hover:scale-[1.03] transition-all">
+                Enter the Builder
+                <ArrowRight className="h-4 w-4 ml-2" />
+              </Button>
+            </Link>
+
+            <Link href="/preview">
+              <Button variant="outline" className="rounded-full border-white/15 bg-white/[0.04] text-white hover:bg-white/10 px-8 py-3.5 text-xs font-mono uppercase tracking-wider">
+                Browse Templates ↗
+              </Button>
+            </Link>
+          </div>
+        </div>
+      </section>
+
+      {/* ====================================================================== */}
+      {/* FOOTER: Dissolving Centered Watermark & Minimal Navigation            */}
+      {/* ====================================================================== */}
+      <footer className="pt-24 pb-0 border-t border-white/[0.06] bg-[#050505] relative overflow-hidden flex flex-col items-center">
+        {/* Navigation & Copyright Header */}
+        <div className="container mx-auto px-6 relative z-10 max-w-6xl mb-16 sm:mb-24">
+          <div className="flex flex-col sm:flex-row justify-between items-center gap-8 text-center sm:text-left">
+            <Link href="/" className="font-serif text-2xl font-bold tracking-tight text-white hover:text-neutral-200 transition-colors">
+              Cocain<span className="text-[#FF4500]">.</span>
+            </Link>
+
+            <div className="flex flex-wrap justify-center gap-6 text-neutral-400 text-xs font-mono uppercase tracking-wider">
+              <a href="#how-it-works" className="hover:text-white transition-colors">
+                Process
+              </a>
+              <a href="#works" className="hover:text-white transition-colors">
+                Philosophy
+              </a>
+              <a href="#templates" className="hover:text-white transition-colors">
+                Templates
+              </a>
+              <a href="#pricing" className="hover:text-white transition-colors">
+                Pricing
+              </a>
+              <a href="#faq" className="hover:text-white transition-colors">
+                FAQ
+              </a>
+              <Link href="/preview" className="text-[#FF4500] hover:text-[#FF6520] transition-colors">
+                Preview ↗
+              </Link>
+            </div>
+
+            <p className="text-xs text-neutral-500 font-mono">
+              © {new Date().getFullYear()} Cocain Inc.
+            </p>
+          </div>
+        </div>
+
+        {/* Centered Dissolving Massive COCAIN Watermark */}
+        <div className="w-full relative flex justify-center items-end select-none pointer-events-none overflow-hidden mt-auto">
+          <h2
+            className="text-[20vw] font-serif font-black tracking-tighter leading-[0.72] text-center bg-gradient-to-b from-white/30 via-white/[0.08] to-transparent bg-clip-text text-transparent translate-y-[10%]"
+            style={{
+              WebkitMaskImage: "linear-gradient(to bottom, rgba(0,0,0,1) 0%, rgba(0,0,0,0.5) 55%, rgba(0,0,0,0) 90%)",
+              maskImage: "linear-gradient(to bottom, rgba(0,0,0,1) 0%, rgba(0,0,0,0.5) 55%, rgba(0,0,0,0) 90%)",
+            }}
+          >
+            COCAIN.
+          </h2>
+
+          {/* Bottom Atmosphere Gradient Veil */}
+          <div className="absolute inset-x-0 bottom-0 h-24 sm:h-40 bg-gradient-to-t from-[#050505] via-[#050505]/70 to-transparent pointer-events-none" />
+        </div>
+      </footer>
+    </div>
+  );
+}

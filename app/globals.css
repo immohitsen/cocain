@@ -1,0 +1,101 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  :root {
+    --bg: #050505;
+    --background: 0 0% 2%; /* #050505 */
+    --foreground: 0 0% 98%;
+
+    --card: 0 0% 5%; /* #0D0D0D */
+    --card-foreground: 0 0% 98%;
+
+    --popover: 0 0% 5%;
+    --popover-foreground: 0 0% 98%;
+
+    --primary: 16 100% 50%; /* #FF4500 YC Orange / Terracotta */
+    --primary-foreground: 0 0% 100%;
+
+    --secondary: 0 0% 10%;
+    --secondary-foreground: 0 0% 98%;
+
+    --muted: 0 0% 12%;
+    --muted-foreground: 0 0% 60%;
+
+    --accent: 16 100% 50%;
+    --accent-foreground: 0 0% 100%;
+
+    --destructive: 0 84% 60%;
+    --destructive-foreground: 0 0% 98%;
+
+    --border: 0 0% 12%; /* subtle 1px border */
+    --input: 0 0% 14%;
+    --ring: 16 100% 50%;
+
+    --radius: 1.5rem;
+  }
+}
+
+@layer base {
+  * {
+    @apply border-border;
+  }
+  body {
+    background-color: #050505;
+    color: #F5F5F5;
+    font-family: var(--font-sans), system-ui, -apple-system, sans-serif;
+    margin: 0;
+    overflow-x: hidden;
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+  }
+}
+
+/* Subtle tactile grain overlay */
+.noise-overlay {
+  position: fixed;
+  inset: 0;
+  z-index: 50;
+  pointer-events: none;
+  opacity: 0.04;
+  mix-blend-mode: overlay;
+  background-image: url("https://grainy-gradients.vercel.app/noise.svg");
+}
+
+/* Surrealist Floating Animations */
+@keyframes float-hand-left {
+  0%, 100% { transform: translateY(0) rotate(0deg); }
+  50% { transform: translateY(-18px) rotate(1.5deg); }
+}
+
+@keyframes float-hand-right {
+  0%, 100% { transform: translateY(0) rotate(0deg); }
+  50% { transform: translateY(18px) rotate(-1.5deg); }
+}
+
+.animate-float-left {
+  animation: float-hand-left 12s ease-in-out infinite;
+}
+
+.animate-float-right {
+  animation: float-hand-right 14s ease-in-out infinite;
+}
+
+/* High-craft radial glow */
+.yc-glow-orange {
+  background: radial-gradient(circle at 50% 50%, rgba(255, 69, 0, 0.15) 0%, rgba(5, 5, 5, 0) 70%);
+}
+
+.yc-glow-card {
+  box-shadow: 0 0 0 1px rgba(255, 255, 255, 0.08), 0 20px 40px -15px rgba(0, 0, 0, 0.7);
+}
+
+.yc-glow-card-hover:hover {
+  box-shadow: 0 0 0 1px rgba(255, 69, 0, 0.35), 0 25px 50px -12px rgba(255, 69, 0, 0.12);
+}
+
+/* Luminous text glow */
+.hero-glow-text {
+  text-shadow: 0 0 20px rgba(255, 255, 255, 0.35);
+}

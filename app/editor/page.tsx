@@ -1,0 +1,394 @@
+"use client";
+
+import React, { useState, useEffect } from "react";
+import Link from "next/link";
+import {
+  PortfolioData,
+  defaultPortfolioData,
+  TemplateId,
+  Profile,
+  Experience,
+  Project,
+  Education,
+  Skill,
+  Extra,
+  Settings,
+} from "@/lib/schema";
+import { elenaPortfolioData } from "@/lib/mock-data";
+import {
+  loadDraftFromStorage,
+  saveDraftToStorage,
+  clearDraftFromStorage,
+} from "@/lib/draft-storage";
+import { isReservedSlug, isValidSlugFormat } from "@/lib/reserved-slugs";
+import { EditorHeader } from "@/components/editor/EditorHeader";
+import { PreviewPane } from "@/components/editor/PreviewPane";
+import { ProfileForm } from "@/components/editor/ProfileForm";
+import { ExperienceForm } from "@/components/editor/ExperienceForm";
+import { ProjectsForm } from "@/components/editor/ProjectsForm";
+import { EducationForm } from "@/components/editor/EducationForm";
+import { SkillsForm } from "@/components/editor/SkillsForm";
+import { ExtrasForm } from "@/components/editor/ExtrasForm";
+import { SettingsForm } from "@/components/editor/SettingsForm";
+import { Button } from "@/components/ui/button";
+import { Input } from "@/components/ui/input";
+import {
+  User,
+  Briefcase,
+  FolderGit2,
+  GraduationCap,
+  Tag,
+  Award,
+  Sliders,
+  Check,
+  X,
+  Copy,
+  Globe,
+  Share2,
+  Sparkles,
+  ArrowRight,
+  ExternalLink,
+} from "lucide-react";
+
+type ActiveTab =
+  | "profile"
+  | "experience"
+  | "projects"
+  | "education"
+  | "skills"
+  | "extras"
+  | "settings";
+
+const TABS: { id: ActiveTab; label: string; icon: React.ComponentType<{ className?: string }> }[] = [
+  { id: "profile", label: "Profile", icon: User },
+  { id: "experience", label: "Experience", icon: Briefcase },
+  { id: "projects", label: "Projects", icon: FolderGit2 },
+  { id: "education", label: "Education", icon: GraduationCap },
+  { id: "skills", label: "Skills", icon: Tag },
+  { id: "extras", label: "Extras", icon: Award },
+  { id: "settings", label: "Theme & Layout", icon: Sliders },
+];
+
+export default function EditorPage() {
+  const [data, setData] = useState<PortfolioData>(defaultPortfolioData);
+  const [activeTab, setActiveTab] = useState<ActiveTab>("profile");
+  const [viewportMode, setViewportMode] = useState<"desktop" | "tablet" | "mobile">("desktop");
+  const [isSaving, setIsSaving] = useState(false);
+  const [hasLoaded, setHasLoaded] = useState(false);
+
+  // Publish Dialog States
+  const [showPublishModal, setShowPublishModal] = useState(false);
+  const [slugInput, setSlugInput] = useState("");
+  const [publishSuccess, setPublishSuccess] = useState(false);
+  const [copiedLink, setCopiedLink] = useState(false);
+
+  // Load draft on mount
+  useEffect(() => {
+    const draft = loadDraftFromStorage();
+    // If draft is completely empty, populate with Elena's mock data so user has immediate visual richness
+    if (!draft.profile.fullName) {
+      setData(elenaPortfolioData);
+      setSlugInput("elena");
+    } else {
+      setData(draft);
+      const initialSlug = draft.profile.fullName
+        ? draft.profile.fullName.toLowerCase().replace(/[^a-z0-9]/g, "-")
+        : "my-portfolio";
+      setSlugInput(initialSlug);
+    }
+    setHasLoaded(true);
+  }, []);
+
+  // Autosave to localStorage on data change
+  const updateData = (nextData: PortfolioData) => {
+    setData(nextData);
+    setIsSaving(true);
+    saveDraftToStorage(nextData);
+    setTimeout(() => setIsSaving(false), 300);
+  };
+
+  // Updaters for individual sub-sections
+  const handleProfileChange = (profile: Profile) => {
+    updateData({ ...data, profile });
+  };
+  const handleExperienceChange = (experience: Experience[]) => {
+    updateData({ ...data, experience });
+  };
+  const handleProjectsChange = (projects: Project[]) => {
+    updateData({ ...data, projects });
+  };
+  const handleEducationChange = (education: Education[]) => {
+    updateData({ ...data, education });
+  };
+  const handleSkillsChange = (skills: Skill[]) => {
+    updateData({ ...data, skills });
+  };
+  const handleExtrasChange = (extras: Extra[]) => {
+    updateData({ ...data, extras });
+  };
+  const handleSettingsChange = (settings: Settings) => {
+    updateData({ ...data, settings });
+  };
+  const handleTemplateChange = (template: TemplateId) => {
+    updateData({
+      ...data,
+      settings: {
+        ...data.settings,
+        template,
+      },
+    });
+  };
+
+  // Slug validation logic
+  const cleanedSlug = slugInput.toLowerCase().trim();
+  const isReserved = isReservedSlug(cleanedSlug);
+  const isValidFormat = isValidSlugFormat(cleanedSlug);
+  const isSlugValid = isValidFormat && !isReserved;
+
+  const handlePublish = () => {
+    if (!isSlugValid) return;
+    setPublishSuccess(true);
+  };
+
+  const publishedUrl = `https://${cleanedSlug}.cocain.in`;
+
+  const handleCopyLink = () => {
+    navigator.clipboard.writeText(publishedUrl);
+    setCopiedLink(true);
+    setTimeout(() => setCopiedLink(false), 2000);
+  };
+
+  if (!hasLoaded) {
+    return (
+      <div className="min-h-screen bg-[#050505] flex items-center justify-center text-white font-mono text-xs">
+        Loading editor...
+      </div>
+    );
+  }
+
+  return (
+    <div className="h-screen w-screen flex flex-col overflow-hidden bg-[#050505] text-white">
+      {/* Top Navigation & Status Bar */}
+      <EditorHeader
+        template={(data.settings?.template as TemplateId) || "quiet"}
+        onTemplateChange={handleTemplateChange}
+        viewportMode={viewportMode}
+        onViewportChange={setViewportMode}
+        isSaving={isSaving}
+        onPublishClick={() => setShowPublishModal(true)}
+      />
+
+      {/* Main Split-Screen Workspace */}
+      <div className="flex-1 flex overflow-hidden">
+        {/* ================================================================== */}
+        {/* LEFT COLUMN: Section Navigation + Interactive Forms                */}
+        {/* ================================================================== */}
+        <div className="w-full lg:w-[480px] xl:w-[540px] border-r border-border bg-[#090909] flex flex-col shrink-0 z-20">
+          {/* Section Selector Tab Pills */}
+          <div className="px-4 py-3 border-b border-border bg-[#0B0B0B] overflow-x-auto no-scrollbar flex items-center gap-1.5 shrink-0">
+            {TABS.map((tab) => {
+              const Icon = tab.icon;
+              const isActive = activeTab === tab.id;
+              return (
+                <button
+                  key={tab.id}
+                  onClick={() => setActiveTab(tab.id)}
+                  className={`flex items-center gap-1.5 px-3 py-1.5 rounded-full text-xs font-medium whitespace-nowrap transition-all ${
+                    isActive
+                      ? "bg-white text-black font-semibold shadow-sm"
+                      : "text-neutral-400 hover:text-white hover:bg-white/5"
+                  }`}
+                >
+                  <Icon className="h-3.5 w-3.5" />
+                  <span>{tab.label}</span>
+                </button>
+              );
+            })}
+          </div>
+
+          {/* Active Section Form View */}
+          <div className="flex-1 overflow-y-auto p-6 space-y-6">
+            {activeTab === "profile" && (
+              <ProfileForm data={data.profile} onChange={handleProfileChange} />
+            )}
+            {activeTab === "experience" && (
+              <ExperienceForm
+                data={data.experience}
+                onChange={handleExperienceChange}
+              />
+            )}
+            {activeTab === "projects" && (
+              <ProjectsForm
+                data={data.projects}
+                onChange={handleProjectsChange}
+              />
+            )}
+            {activeTab === "education" && (
+              <EducationForm
+                data={data.education}
+                onChange={handleEducationChange}
+              />
+            )}
+            {activeTab === "skills" && (
+              <SkillsForm data={data.skills} onChange={handleSkillsChange} />
+            )}
+            {activeTab === "extras" && (
+              <ExtrasForm data={data.extras} onChange={handleExtrasChange} />
+            )}
+            {activeTab === "settings" && (
+              <SettingsForm
+                data={data.settings}
+                onChange={handleSettingsChange}
+              />
+            )}
+          </div>
+        </div>
+
+        {/* ================================================================== */}
+        {/* RIGHT COLUMN: Real-Time Live Preview Pane                          */}
+        {/* ================================================================== */}
+        <div className="hidden lg:flex flex-1 h-full bg-[#050505] overflow-hidden">
+          <PreviewPane
+            data={data}
+            viewportMode={viewportMode}
+            slug={cleanedSlug || "preview"}
+          />
+        </div>
+      </div>
+
+      {/* ==================================================================== */}
+      {/* PUBLISH DIALOG MODAL                                                 */}
+      {/* ==================================================================== */}
+      {showPublishModal && (
+        <div className="fixed inset-0 z-50 bg-black/80 backdrop-blur-md flex items-center justify-center p-4">
+          <div className="w-full max-w-lg rounded-[28px] border border-white/10 bg-[#0C0C0C] p-6 sm:p-8 shadow-2xl space-y-6 animate-in fade-in zoom-in-95 duration-200">
+            {!publishSuccess ? (
+              <>
+                <div className="flex items-center justify-between">
+                  <div>
+                    <h3 className="font-serif text-2xl font-normal text-white">
+                      Publish Your Portfolio
+                    </h3>
+                    <p className="text-xs text-neutral-400 mt-1">
+                      Choose your unique subdomain to take your website live.
+                    </p>
+                  </div>
+                  <button
+                    onClick={() => setShowPublishModal(false)}
+                    className="p-2 text-neutral-400 hover:text-white rounded-full hover:bg-white/5"
+                  >
+                    <X className="h-4 w-4" />
+                  </button>
+                </div>
+
+                {/* Subdomain Input */}
+                <div className="space-y-2">
+                  <label className="text-xs font-mono uppercase tracking-wider text-neutral-400">
+                    Your URL
+                  </label>
+                  <div className="flex items-center rounded-2xl border border-white/15 bg-[#141414] px-4 py-2 text-sm focus-within:border-[#FF4500]">
+                    <Input
+                      value={slugInput}
+                      onChange={(e) => setSlugInput(e.target.value)}
+                      placeholder="yourname"
+                      className="border-0 bg-transparent p-0 text-white font-mono focus-visible:ring-0 placeholder:text-neutral-600"
+                    />
+                    <span className="font-mono text-neutral-500 text-xs">
+                      .cocain.in
+                    </span>
+                  </div>
+
+                  {/* Slug Validation Messages */}
+                  <div className="text-xs pt-1">
+                    {slugInput.length === 0 ? (
+                      <span className="text-neutral-500">Enter a slug</span>
+                    ) : isReserved ? (
+                      <span className="text-red-400 font-mono">
+                        ✗ &ldquo;{cleanedSlug}&rdquo; is a reserved route. Please pick another.
+                      </span>
+                    ) : !isValidFormat ? (
+                      <span className="text-red-400 font-mono">
+                        ✗ Only lowercase letters, numbers &amp; hyphens (3–30 characters).
+                      </span>
+                    ) : (
+                      <span className="text-emerald-400 font-mono flex items-center gap-1">
+                        <Check className="h-3.5 w-3.5" />
+                        Available! Your site will be live at {cleanedSlug}.cocain.in
+                      </span>
+                    )}
+                  </div>
+                </div>
+
+                <div className="pt-2 flex items-center justify-end gap-3">
+                  <Button
+                    variant="outline"
+                    onClick={() => setShowPublishModal(false)}
+                    className="rounded-full border-white/15 text-xs text-neutral-300"
+                  >
+                    Cancel
+                  </Button>
+                  <Button
+                    onClick={handlePublish}
+                    disabled={!isSlugValid}
+                    className="rounded-full bg-[#FF4500] hover:bg-[#E03E00] text-white text-xs font-semibold uppercase tracking-wider px-6 shadow-[0_0_20px_rgba(255,69,0,0.35)]"
+                  >
+                    Publish Now
+                  </Button>
+                </div>
+              </>
+            ) : (
+              /* Success State */
+              <div className="text-center space-y-6 py-4">
+                <div className="h-16 w-16 rounded-full bg-[#FF4500]/15 text-[#FF4500] border border-[#FF4500]/30 mx-auto flex items-center justify-center shadow-[0_0_30px_rgba(255,69,0,0.3)]">
+                  <Check className="h-8 w-8" />
+                </div>
+
+                <div className="space-y-2">
+                  <h3 className="font-serif text-3xl font-normal text-white">
+                    You&apos;re Live!
+                  </h3>
+                  <p className="text-xs text-neutral-400 max-w-sm mx-auto leading-relaxed">
+                    Your personal portfolio is now published and accessible worldwide.
+                  </p>
+                </div>
+
+                {/* Published Link Copy Box */}
+                <div className="flex items-center justify-between p-3.5 rounded-2xl bg-[#141414] border border-white/10 text-xs font-mono">
+                  <span className="text-[#FF4500] truncate mr-2">
+                    {publishedUrl}
+                  </span>
+                  <button
+                    onClick={handleCopyLink}
+                    className="px-3 py-1.5 rounded-xl bg-white/10 hover:bg-white/20 text-white flex items-center gap-1.5 transition-colors shrink-0"
+                  >
+                    <Copy className="h-3.5 w-3.5" />
+                    <span>{copiedLink ? "Copied!" : "Copy"}</span>
+                  </button>
+                </div>
+
+                <div className="pt-2 flex items-center justify-center gap-3">
+                  <Link href={`/${cleanedSlug}`} target="_blank">
+                    <Button className="rounded-full bg-white hover:bg-neutral-100 text-black text-xs font-semibold px-6 gap-2">
+                      Visit Site
+                      <ExternalLink className="h-3.5 w-3.5" />
+                    </Button>
+                  </Link>
+                  <Button
+                    variant="outline"
+                    onClick={() => {
+                      setShowPublishModal(false);
+                      setPublishSuccess(false);
+                    }}
+                    className="rounded-full border-white/15 text-xs text-neutral-300"
+                  >
+                    Done
+                  </Button>
+                </div>
+              </div>
+            )}
+          </div>
+        </div>
+      )}
+    </div>
+  );
+}
