@@ -1,5 +1,6 @@
 import { NextRequest, NextResponse } from "next/server";
 import { z } from "zod";
+import { callGeminiApi } from "@/lib/gemini";
 
 const ImproveTextSchema = z.object({
   text: z.string().min(1, "Text is required"),
@@ -20,55 +21,33 @@ export async function POST(request: NextRequest) {
     }
 
     const { text, field, count } = parsed.data;
-    const apiKey = process.env.ANTHROPIC_API_KEY;
-    const model = process.env.ANTHROPIC_MODEL || "claude-3-5-sonnet-20241022";
 
-    if (apiKey) {
-      try {
-        const response = await fetch("https://api.anthropic.com/v1/messages", {
-          method: "POST",
-          headers: {
-            "Content-Type": "application/json",
-            "x-api-key": apiKey,
-            "anthropic-version": "2023-06-01",
-          },
-          body: JSON.stringify({
-            model,
-            max_tokens: 1000,
-            messages: [
-              {
-                role: "user",
-                content: `You are an elite portfolio copywriter for non-tech professionals. 
-Provide exactly ${count} distinct, polished, professional rewrites of the following ${field}. 
+    // 1. Attempt generation via Google Gemini API
+    try {
+      const prompt = `You are an elite portfolio and resume copywriter for non-tech professionals (marketing, design, finance, operations, fresh graduates).
+Provide exactly ${count} distinct, polished, professional rewrites of the following ${field}.
+
 Rules:
-- Never fabricate fake facts, metrics, or roles not present in the original.
+- NEVER fabricate fake metrics, facts, companies, or credentials not in the original text.
 - Make it punchy, clear, confident, and action-oriented.
 - Return ONLY valid JSON in this exact shape: { "suggestions": ["rewrite 1", "rewrite 2", "rewrite 3"] }
 
 Original text:
-"""${text}"""`,
-              },
-            ],
-          }),
-        });
+"""${text}"""`;
 
-        if (response.ok) {
-          const aiData = await response.json();
-          const content = aiData?.content?.[0]?.text;
-          if (content) {
-            const cleaned = content.replace(/```json/g, "").replace(/```/g, "").trim();
-            const result = JSON.parse(cleaned);
-            if (Array.isArray(result.suggestions) && result.suggestions.length > 0) {
-              return NextResponse.json({ suggestions: result.suggestions });
-            }
-          }
+      const aiText = await callGeminiApi([{ text: prompt }]);
+
+      if (aiText) {
+        const result = JSON.parse(aiText);
+        if (Array.isArray(result.suggestions) && result.suggestions.length > 0) {
+          return NextResponse.json({ suggestions: result.suggestions });
         }
-      } catch (err) {
-        console.warn("Anthropic API call failed, falling back to smart heuristic rewrites:", err);
       }
+    } catch (err) {
+      console.warn("Gemini API call failed, falling back to smart heuristic rewrites:", err);
     }
 
-    // Heuristic contextual fallbacks when API key is not present or offline
+    // 2. Contextual heuristic fallbacks when API key is offline or not yet configured
     const fallbacks: string[] = [];
 
     if (field === "bio") {

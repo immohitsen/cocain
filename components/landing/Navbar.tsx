@@ -19,11 +19,10 @@ export function Navbar() {
   return (
     <header className="fixed top-0 left-0 right-0 z-50 transition-all duration-500 py-4 sm:py-5 px-4 sm:px-6">
       <div
-        className={`mx-auto transition-all duration-500 flex items-center justify-between ${
-          isScrolled
+        className={`mx-auto transition-all duration-500 flex items-center justify-between ${isScrolled
             ? "max-w-5xl rounded-full px-5 sm:px-6 py-2.5 bg-[#080808]/85 backdrop-blur-2xl border border-white/[0.1] shadow-[inset_0_1px_0_0_rgba(255,255,255,0.14),0_12px_40px_rgba(0,0,0,0.8)]"
             : "max-w-6xl rounded-full px-6 sm:px-8 py-3.5 bg-[#080808]/60 backdrop-blur-xl border border-white/[0.07] shadow-[inset_0_1px_0_0_rgba(255,255,255,0.08),0_8px_30px_rgba(0,0,0,0.5)]"
-        }`}
+          }`}
       >
         {/* Brand Logo & YC Badge */}
         <div className="flex items-center gap-3">
@@ -32,10 +31,6 @@ export function Navbar() {
               Cocain<span className="text-[#FF4500]">.</span>
             </span>
           </Link>
-          <span className="hidden sm:inline-flex items-center gap-1.5 text-[10px] font-mono uppercase tracking-widest px-2.5 py-0.5 rounded-full bg-white/[0.04] text-neutral-300 border border-white/[0.08]">
-            <span className="h-1.5 w-1.5 rounded-full bg-[#FF4500] animate-pulse" />
-            YC v1
-          </span>
         </div>
 
         {/* Desktop Navigation Links */}
@@ -82,9 +77,10 @@ export function Navbar() {
           </Link>
           <Link
             href="/new"
-            className="inline-flex items-center justify-center px-5 py-2 rounded-full text-xs font-semibold tracking-wide bg-white text-black hover:bg-neutral-100 hover:scale-[1.03] active:scale-[0.98] transition-all duration-200 shadow-[0_0_20px_rgba(255,255,255,0.15)]"
+            className="inline-flex items-center justify-center gap-1.5 px-5 py-2.5 rounded-full text-xs sm:text-sm font-semibold tracking-normal bg-gradient-to-b from-[#FF5514] to-[#DF3B00] text-white hover:scale-[1.03] active:scale-[0.98] transition-all duration-200 shadow-[0_4px_18px_rgba(255,69,0,0.4),inset_0_1px_0_rgba(255,255,255,0.35)]"
           >
-            Start Project
+            <span>Start free</span>
+            <ArrowRight className="w-3.5 h-3.5 text-white/90" />
           </Link>
         </div>
 

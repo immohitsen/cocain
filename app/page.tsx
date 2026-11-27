@@ -10,6 +10,8 @@ import { TemplateShowcase } from "@/components/landing/TemplateShowcase";
 import { Pricing } from "@/components/landing/Pricing";
 import { Faq } from "@/components/landing/Faq";
 import { Button } from "@/components/ui/button";
+import { BackgroundCubesGrid } from "@/components/ui/background-cubes-grid";
+
 import {
   Sparkles,
   ArrowRight,
@@ -23,24 +25,7 @@ import {
 } from "lucide-react";
 
 export default function IntegratedLandingPage() {
-  const [currentTime, setCurrentTime] = useState("11:11 PM");
   const shouldReduceMotion = useReducedMotion();
-
-  // Time clock updater
-  useEffect(() => {
-    const updateTime = () => {
-      const now = new Date();
-      let hours = now.getHours();
-      const minutes = now.getMinutes().toString().padStart(2, "0");
-      const ampm = hours >= 12 ? "PM" : "AM";
-      hours = hours % 12;
-      hours = hours ? hours : 12;
-      setCurrentTime(`${hours}:${minutes} ${ampm}`);
-    };
-    updateTime();
-    const interval = setInterval(updateTime, 60000);
-    return () => clearInterval(interval);
-  }, []);
 
   // Hero parallax & fade
   const { scrollY } = useScroll();
@@ -75,25 +60,33 @@ export default function IntegratedLandingPage() {
       <Navbar />
 
       {/* ====================================================================== */}
-      {/* HERO SECTION: Atmospheric Surrealist Void with Floating Hands          */}
+      {/* HERO SECTION: Atmospheric Void with Interactive 3D Cubes Grid          */}
       {/* ====================================================================== */}
       <section className="relative min-h-[100dvh] flex flex-col items-center justify-center overflow-hidden px-6 bg-[#050505]">
-        {/* Background Atmosphere Image */}
-        <div className="absolute inset-0 z-0 pointer-events-none select-none">
-          <div className="absolute top-0 left-0 w-full h-full opacity-60 mix-blend-screen">
-            {/* eslint-disable-next-line @next/next/no-img-element */}
-            <img
-              src="https://framerusercontent.com/images/9zvwRJAavKKacVyhFCwHyXW1U.png?width=1536&height=1024"
-              alt="Atmosphere"
-              className="w-full h-full object-cover object-center opacity-80"
-            />
-          </div>
-          <div className="absolute inset-0 bg-gradient-to-b from-transparent via-transparent to-[#050505] z-10" />
+        {/* Living Interactive 3D Cubes Grid Background - Strictly beneath everything */}
+        <div className="absolute inset-0 z-0 pointer-events-none select-none overflow-hidden">
+          <BackgroundCubesGrid
+            className="w-full h-full"
+            topColor="#060608"
+            leftColor="#131318"
+            rightColor="#0a0a0d"
+            glowColor="#FF4500"
+            glow={0.85}
+            amplitude={0.5}
+            speed={7}
+            cellSize={120}
+            gap={0.03}
+            idleRipples={true}
+            idleDelay={1.5}
+          />
+          {/* Subtle radial & linear fade overlays */}
+          <div className="absolute inset-0 bg-[radial-gradient(ellipse_at_center,transparent_20%,#050505_85%)] pointer-events-none" />
+          <div className="absolute inset-0 bg-gradient-to-b from-[#050505]/40 via-transparent to-[#050505] pointer-events-none" />
         </div>
 
-        {/* Floating Surrealist Hand Left (respects reduced motion) */}
+        {/* Floating Surrealist Hand Left (Above background, below text) */}
         {!shouldReduceMotion && (
-          <div className="absolute -left-[10%] top-[-10%] md:left-[-5%] md:top-[-15%] w-[50vw] md:w-[40vw] max-w-[800px] z-10 pointer-events-none mix-blend-hard-light opacity-80 animate-float-left">
+          <div className="absolute -left-[10%] top-[-10%] md:left-[-5%] md:top-[-15%] w-[50vw] md:w-[40vw] max-w-[800px] z-10 pointer-events-none opacity-90 drop-shadow-[0_20px_50px_rgba(0,0,0,0.85)] animate-float-left">
             {/* eslint-disable-next-line @next/next/no-img-element */}
             <img
               src="https://framerusercontent.com/images/KNhiA5A2ykNYqNkj04Hk6BVg5A.png?width=1540&height=1320"
@@ -103,9 +96,9 @@ export default function IntegratedLandingPage() {
           </div>
         )}
 
-        {/* Floating Surrealist Hand Right (respects reduced motion) */}
+        {/* Floating Surrealist Hand Right (Above background, below text) */}
         {!shouldReduceMotion && (
-          <div className="absolute -right-[10%] bottom-[-10%] md:right-[-5%] md:bottom-[-5%] w-[45vw] md:w-[35vw] max-w-[700px] z-10 pointer-events-none mix-blend-hard-light opacity-80 animate-float-right">
+          <div className="absolute -right-[10%] bottom-[-10%] md:right-[-5%] md:bottom-[-5%] w-[45vw] md:w-[35vw] max-w-[700px] z-10 pointer-events-none opacity-90 drop-shadow-[0_20px_50px_rgba(0,0,0,0.85)] animate-float-right">
             {/* eslint-disable-next-line @next/next/no-img-element */}
             <img
               src="https://framerusercontent.com/images/X89VFCABCEjjZ4oLGa3PjbOmsA.png?width=1542&height=1002"
@@ -115,13 +108,13 @@ export default function IntegratedLandingPage() {
           </div>
         )}
 
-        {/* Hero Content with Scroll Fade & Translation */}
+        {/* Hero Content with Scroll Fade & Translation (Always on top of hands) */}
         <motion.div
           style={{
             opacity: heroOpacity,
             y: heroY,
           }}
-          className="container mx-auto px-6 relative z-20 text-center flex flex-col items-center justify-center max-w-4xl pt-16 sm:pt-20"
+          className="container mx-auto px-6 relative z-30 text-center flex flex-col items-center justify-center max-w-4xl pt-16 sm:pt-20"
         >
           {/* Glowing Display Title */}
           <motion.div
@@ -131,7 +124,7 @@ export default function IntegratedLandingPage() {
           >
             <h1 className="text-5xl md:text-7xl lg:text-8xl font-serif font-medium leading-[1.08] tracking-tight mb-6 text-white hero-glow-text">
               Cocain<span className="text-[#FF4500]">.</span> <br />
-              <span className="italic font-light text-neutral-300">
+              <span className="italic font-light text-neutral-200">
                 The portfolio agent.
               </span>
             </h1>
@@ -143,8 +136,9 @@ export default function IntegratedLandingPage() {
             animate={{ opacity: 1, y: 0 }}
             transition={{ duration: 0.8, delay: 0.2, ease: "easeOut" }}
           >
-            <p className="text-base md:text-lg text-neutral-300 max-w-lg mx-auto mb-10 font-light tracking-wide leading-relaxed">
-              Turns a resume (or short form) into a live portfolio website in under 5 minutes. For students and non-tech professionals.
+            <p className="text-lg sm:text-xl md:text-2xl text-neutral-300 max-w-2xl mx-auto mb-10 font-normal leading-relaxed tracking-[-0.015em]">
+              Turns a resume <span className="text-neutral-400 font-light">(or short form)</span> into a live portfolio website in{" "}
+              <span className="text-white font-medium border-b border-[#FF4500]/60 pb-0.5">under 5 minutes</span>.
             </p>
           </motion.div>
 
@@ -156,30 +150,40 @@ export default function IntegratedLandingPage() {
             className="flex flex-col items-center gap-6"
           >
             <div className="flex flex-wrap items-center justify-center gap-4">
-              <Link href="/new">
-                <div className="relative group cursor-pointer">
-                  <div className="absolute inset-0 bg-[#FF4500]/40 blur-xl rounded-full opacity-60 group-hover:opacity-100 transition-opacity duration-500" />
-                  <div className="relative border border-white/20 bg-white/10 backdrop-blur-md px-8 py-3.5 rounded-full flex items-center gap-3 text-xs md:text-sm text-white font-medium uppercase tracking-widest hover:bg-white/20 transition-all duration-300 shadow-2xl">
-                    <span>Enter the Builder</span>
-                    <ArrowRight className="h-4 w-4 text-[#FF4500]" />
-                  </div>
+              <Link href="/new" className="group relative inline-flex items-center justify-center">
+                {/* Ambient dynamic glow */}
+                <div className="absolute -inset-1 rounded-full bg-gradient-to-r from-[#FF4500] via-[#FF6B35] to-[#FF4500] opacity-40 blur-lg transition duration-500 group-hover:opacity-80 group-hover:blur-xl" />
+
+                {/* Tactile button surface */}
+                <div className="relative flex items-center gap-3 rounded-full bg-gradient-to-b from-[#FF5514] via-[#FF4500] to-[#DF3B00] px-8 py-4 text-sm md:text-base font-semibold text-white shadow-[0_1px_2px_rgba(0,0,0,0.6),inset_0_1px_1px_rgba(255,255,255,0.45)] transition-all duration-200 group-hover:scale-[1.02] group-hover:shadow-[0_12px_35px_rgba(255,69,0,0.45),inset_0_1px_1px_rgba(255,255,255,0.55)] active:scale-[0.98]">
+                  <span>Build your portfolio</span>
+                  <ArrowRight className="h-4 w-4 transition-transform duration-200 group-hover:translate-x-1" />
                 </div>
               </Link>
 
-              <Link href="/preview">
-                <div className="px-6 py-3.5 rounded-full border border-white/10 bg-[#0A0A0A]/70 backdrop-blur-md text-xs md:text-sm font-mono uppercase tracking-wider text-neutral-300 hover:text-white hover:border-white/25 transition-all">
-                  Preview Templates ↗
-                </div>
+              <Link
+                href="/preview"
+                className="group relative flex items-center gap-2.5 rounded-full border border-white/[0.12] bg-[#0c0c0e]/80 px-7 py-4 text-sm md:text-base font-medium text-neutral-300 backdrop-blur-xl transition-all duration-200 hover:border-white/30 hover:bg-white/[0.08] hover:text-white active:scale-[0.98] shadow-[inset_0_1px_0_0_rgba(255,255,255,0.06)]"
+              >
+                <span>Explore templates</span>
+                <span className="text-neutral-500 transition-colors duration-200 group-hover:text-neutral-200">↗</span>
               </Link>
             </div>
 
-            {/* Time / Status Bar */}
-            <div className="flex items-center gap-4 text-[10px] md:text-xs text-neutral-500 uppercase tracking-widest mt-4 font-mono">
-              <span>{currentTime}</span>
-              <span className="w-px h-3 bg-white/15" />
-              <span className="text-[#FF4500]">LIVE IN 60 SECONDS</span>
-              <span className="w-px h-3 bg-white/15" />
-              <span>ZERO CODE</span>
+            {/* Value / Trust Micro-Pills */}
+            <div className="flex flex-wrap items-center justify-center gap-2.5 sm:gap-3 mt-4 text-xs text-neutral-300">
+              <span className="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-white/[0.04] border border-white/[0.08] backdrop-blur-md shadow-sm">
+                <span className="h-1.5 w-1.5 rounded-full bg-[#FF4500]" />
+                PDF & DOCX upload
+              </span>
+              <span className="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-white/[0.04] border border-white/[0.08] backdrop-blur-md shadow-sm">
+                <span className="h-1.5 w-1.5 rounded-full bg-[#FF4500]" />
+                No credit card needed
+              </span>
+              <span className="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-white/[0.04] border border-white/[0.08] backdrop-blur-md shadow-sm">
+                <span className="h-1.5 w-1.5 rounded-full bg-[#FF4500]" />
+                Live in 5 minutes
+              </span>
             </div>
           </motion.div>
         </motion.div>
@@ -364,17 +368,20 @@ export default function IntegratedLandingPage() {
           </p>
 
           <div className="pt-4 flex flex-col sm:flex-row items-center justify-center gap-4">
-            <Link href="/new">
-              <Button className="rounded-full bg-white hover:bg-neutral-100 text-black px-8 py-3.5 text-xs font-semibold uppercase tracking-wider shadow-[0_0_30px_rgba(255,255,255,0.2)] hover:scale-[1.03] transition-all">
-                Enter the Builder
-                <ArrowRight className="h-4 w-4 ml-2" />
-              </Button>
+            <Link href="/new" className="group relative inline-flex items-center justify-center">
+              <div className="absolute -inset-1 rounded-full bg-[#FF4500] opacity-40 blur-lg transition duration-500 group-hover:opacity-80 group-hover:blur-xl" />
+              <div className="relative flex items-center gap-3 rounded-full bg-gradient-to-b from-[#FF5514] via-[#FF4500] to-[#DF3B00] px-8 py-4 text-sm md:text-base font-semibold text-white shadow-[0_1px_2px_rgba(0,0,0,0.6),inset_0_1px_1px_rgba(255,255,255,0.45)] transition-all duration-200 group-hover:scale-[1.02] group-hover:shadow-[0_12px_35px_rgba(255,69,0,0.45),inset_0_1px_1px_rgba(255,255,255,0.55)] active:scale-[0.98]">
+                <span>Build your portfolio</span>
+                <ArrowRight className="h-4 w-4 transition-transform duration-200 group-hover:translate-x-1" />
+              </div>
             </Link>
 
-            <Link href="/preview">
-              <Button variant="outline" className="rounded-full border-white/15 bg-white/[0.04] text-white hover:bg-white/10 px-8 py-3.5 text-xs font-mono uppercase tracking-wider">
-                Browse Templates ↗
-              </Button>
+            <Link
+              href="/preview"
+              className="group relative flex items-center gap-2.5 rounded-full border border-white/[0.12] bg-[#0c0c0e]/80 px-7 py-4 text-sm md:text-base font-medium text-neutral-300 backdrop-blur-xl transition-all duration-200 hover:border-white/30 hover:bg-white/[0.08] hover:text-white active:scale-[0.98] shadow-[inset_0_1px_0_0_rgba(255,255,255,0.06)]"
+            >
+              <span>Explore templates</span>
+              <span className="text-neutral-500 transition-colors duration-200 group-hover:text-neutral-200">↗</span>
             </Link>
           </div>
         </div>

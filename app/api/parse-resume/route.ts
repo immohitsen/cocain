@@ -1,6 +1,7 @@
 import { NextRequest, NextResponse } from "next/server";
 import { ResumeParsedDataSchema, defaultPortfolioData } from "@/lib/schema";
 import { elenaPortfolioData } from "@/lib/mock-data";
+import { callGeminiApi } from "@/lib/gemini";
 
 export const maxDuration = 30; // 30s timeout
 
@@ -38,43 +39,18 @@ export async function POST(request: NextRequest) {
       );
     }
 
-    const apiKey = process.env.ANTHROPIC_API_KEY;
-    const model = process.env.ANTHROPIC_MODEL || "claude-3-5-sonnet-20241022";
+    // 1. Attempt structured extraction via Google Gemini API
+    try {
+      const arrayBuffer = await file.arrayBuffer();
+      const buffer = Buffer.from(arrayBuffer);
+      const base64Data = buffer.toString("base64");
+      const mimeType = file.type || "application/pdf";
 
-    if (apiKey) {
-      try {
-        const arrayBuffer = await file.arrayBuffer();
-        const buffer = Buffer.from(arrayBuffer);
-        const base64Data = buffer.toString("base64");
+      const prompt = `Extract structured portfolio data from this uploaded resume document.
 
-        const response = await fetch("https://api.anthropic.com/v1/messages", {
-          method: "POST",
-          headers: {
-            "Content-Type": "application/json",
-            "x-api-key": apiKey,
-            "anthropic-version": "2023-06-01",
-          },
-          body: JSON.stringify({
-            model,
-            max_tokens: 3000,
-            messages: [
-              {
-                role: "user",
-                content: [
-                  {
-                    type: "document",
-                    source: {
-                      type: "base64",
-                      media_type: file.type || "application/pdf",
-                      data: base64Data,
-                    },
-                  },
-                  {
-                    type: "text",
-                    text: `Extract structured portfolio data from this resume document.
-Rules:
-- NEVER invent or hallucinate dates, roles, companies, or credentials not in the text.
-- Missing optional fields should be omitted or set to empty string/array.
+Strict Rules:
+- NEVER invent or hallucinate dates, roles, companies, degrees, or links not found in the resume.
+- Missing optional fields should remain empty strings or empty arrays.
 - Return ONLY valid JSON matching this exact structure:
 {
   "profile": {
@@ -83,52 +59,54 @@ Rules:
     "bio": string,
     "location": string (optional),
     "email": string (optional),
-    "socials": [{ "platform": string, "url": string }]
+    "socials": [{ "platform": "linkedin"|"github"|"twitter"|"instagram"|"behance"|"dribbble"|"website"|"other", "url": string }]
   },
   "experience": [{ "id": string, "role": string, "company": string, "start": string, "end": string | null, "description": string, "highlights": string[] }],
   "education": [{ "id": string, "school": string, "degree": string, "field": string, "start": string, "end": string | null, "notes": string }],
   "projects": [{ "id": string, "title": string, "role": string, "summary": string, "link": string, "tags": string[] }],
   "skills": [{ "id": string, "name": string, "group": string }],
   "extras": [{ "id": string, "type": "certification"|"award"|"volunteering"|"publication", "title": string, "subtitle": string, "date": string, "link": string }]
-}`,
-                  },
-                ],
-              },
-            ],
-          }),
-        });
+}`;
 
-        if (response.ok) {
-          const aiData = await response.json();
-          const content = aiData?.content?.[0]?.text;
-          if (content) {
-            const cleaned = content.replace(/```json/g, "").replace(/```/g, "").trim();
-            const parsed = JSON.parse(cleaned);
-            const validated = ResumeParsedDataSchema.safeParse(parsed);
-            if (validated.success) {
-              return NextResponse.json({
-                success: true,
-                data: {
-                  ...validated.data,
-                  settings: defaultPortfolioData.settings,
-                },
-              });
-            }
-          }
+      const aiText = await callGeminiApi([
+        {
+          inlineData: {
+            mimeType,
+            data: base64Data,
+          },
+        },
+        {
+          text: prompt,
+        },
+      ]);
+
+      if (aiText) {
+        const parsed = JSON.parse(aiText);
+        const validated = ResumeParsedDataSchema.safeParse(parsed);
+        if (validated.success) {
+          return NextResponse.json({
+            success: true,
+            data: {
+              ...validated.data,
+              settings: defaultPortfolioData.settings,
+            },
+          });
         }
-      } catch (err) {
-        console.warn("AI resume parsing failed, using fallback:", err);
       }
+    } catch (err) {
+      console.warn("Gemini resume parsing failed, using fallback:", err);
     }
 
-    // Default demonstration fallback when running without external Claude API key
+    // 2. Demonstration fallback when running without Gemini API key configured
     return NextResponse.json({
       success: true,
       data: {
         ...elenaPortfolioData,
         profile: {
           ...elenaPortfolioData.profile,
-          fullName: file.name.replace(/\.[^/.]+$/, "").replace(/[-_]/g, " ") || elenaPortfolioData.profile.fullName,
+          fullName:
+            file.name.replace(/\.[^/.]+$/, "").replace(/[-_]/g, " ") ||
+            elenaPortfolioData.profile.fullName,
         },
       },
     });
