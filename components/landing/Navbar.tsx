@@ -27,50 +27,54 @@ export function Navbar() {
   return (
     <header className="fixed top-0 left-0 right-0 z-50 py-2 sm:py-4 px-3 sm:px-6 pointer-events-none will-change-transform transform-gpu">
       <div
-        className={`mx-auto pointer-events-auto transition-[background-color,border-color,box-shadow,max-width,padding] duration-300 flex items-center justify-between ${
-          isScrolled
-            ? "max-w-5xl rounded-full px-4 sm:px-6 py-2 sm:py-2.5 bg-[#080808]/92 backdrop-blur-md border border-white/[0.1] shadow-[inset_0_1px_0_0_rgba(255,255,255,0.14),0_12px_40px_rgba(0,0,0,0.8)]"
-            : "max-w-6xl rounded-full px-4 sm:px-8 py-2.5 sm:py-3 bg-[#080808]/75 backdrop-blur-md border border-white/[0.07] shadow-[inset_0_1px_0_0_rgba(255,255,255,0.08),0_8px_30px_rgba(0,0,0,0.5)]"
-        }`}
+        style={{
+          backgroundColor: isScrolled ? "rgba(10, 10, 14, 0.82)" : "rgba(10, 10, 14, 0.72)",
+          backdropFilter: "blur(20px)",
+          WebkitBackdropFilter: "blur(20px)",
+        }}
+        className={`mx-auto pointer-events-auto transition-[border-color,box-shadow,max-width,padding] duration-300 flex items-center justify-between ${isScrolled
+          ? "max-w-5xl rounded-full px-4 sm:px-6 py-2 sm:py-2.5 border border-white/25 shadow-[0_16px_45px_rgba(0,0,0,0.5),inset_0_1px_1px_rgba(255,255,255,0.22)]"
+          : "max-w-6xl rounded-full px-4 sm:px-8 py-2.5 sm:py-3 border border-white/20 shadow-[0_12px_36px_rgba(0,0,0,0.4),inset_0_1px_1px_rgba(255,255,255,0.18)]"
+          }`}
       >
-        {/* Brand Logo & YC Badge */}
+        {/* Brand Logo */}
         <div className="flex items-center gap-3">
           <Link href="/" className="flex items-center gap-2 group">
-            <span className="font-serif text-2xl sm:text-2xl font-bold tracking-tight text-white group-hover:text-neutral-200 transition-colors">
+            <span className="font-serif text-2xl sm:text-2xl font-bold tracking-tight text-white [text-shadow:0_1px_3px_rgba(0,0,0,0.85)] group-hover:text-neutral-200 transition-colors">
               Cocain<span className="text-[#FF4500]">.</span>
             </span>
           </Link>
         </div>
 
-        {/* Desktop Navigation Links */}
-        <nav className="hidden md:flex items-center space-x-7 text-xs font-mono uppercase tracking-wider text-neutral-400">
+        {/* Desktop Navigation Links - High-contrast text with protective micro-shadow */}
+        <nav className="hidden md:flex items-center space-x-7 text-xs font-mono uppercase tracking-wider font-semibold">
           <a
             href="#how-it-works"
-            className="hover:text-white transition-colors duration-200"
+            className="text-white hover:text-white/80 [text-shadow:0_1px_2px_rgba(0,0,0,0.85)] transition-colors duration-200"
           >
             Process
           </a>
           <a
             href="#works"
-            className="hover:text-white transition-colors duration-200"
+            className="text-white hover:text-white/80 [text-shadow:0_1px_2px_rgba(0,0,0,0.85)] transition-colors duration-200"
           >
             Philosophy
           </a>
           <a
             href="#templates"
-            className="hover:text-white transition-colors duration-200"
+            className="text-white hover:text-white/80 [text-shadow:0_1px_2px_rgba(0,0,0,0.85)] transition-colors duration-200"
           >
             Templates
           </a>
           <a
             href="#pricing"
-            className="hover:text-white transition-colors duration-200"
+            className="text-white hover:text-white/80 [text-shadow:0_1px_2px_rgba(0,0,0,0.85)] transition-colors duration-200"
           >
             Pricing
           </a>
           <a
             href="#faq"
-            className="hover:text-white transition-colors duration-200"
+            className="text-white hover:text-white/80 [text-shadow:0_1px_2px_rgba(0,0,0,0.85)] transition-colors duration-200"
           >
             FAQ
           </a>
@@ -80,7 +84,7 @@ export function Navbar() {
         <div className="hidden sm:flex items-center gap-3">
           <Link
             href="/preview"
-            className="text-xs font-mono text-neutral-400 hover:text-white transition-colors px-3 py-1.5"
+            className="text-xs font-mono text-white hover:text-white/80 [text-shadow:0_1px_2px_rgba(0,0,0,0.85)] transition-colors px-3 py-1.5 font-medium"
           >
             Preview ↗
           </Link>

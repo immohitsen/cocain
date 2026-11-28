@@ -33,10 +33,6 @@ export function ResumeMorphDemo() {
               <Globe className="h-3 w-3 text-[#FF4500]" />
               <span className="text-[11px] text-neutral-200">cocain.in/elena</span>
             </div>
-            <span className="hidden md:inline-flex items-center gap-1 text-[11px] font-mono text-emerald-400 bg-emerald-500/10 px-2.5 py-0.5 rounded-full border border-emerald-500/20">
-              <span className="h-1.5 w-1.5 rounded-full bg-emerald-400 animate-pulse" />
-              Live
-            </span>
           </div>
         </div>
 
