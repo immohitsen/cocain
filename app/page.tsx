@@ -35,11 +35,12 @@ export default function IntegratedLandingPage() {
     return () => window.removeEventListener("resize", check);
   }, []);
 
-  // Hero parallax & fade (desktop only for position translation to prevent mobile scroll jitter)
+  // Hero parallax & fade (desktop only to prevent mobile touch-scroll jitter and continuous layer re-rasterization)
   const { scrollY } = useScroll();
   const heroOpacity = useTransform(scrollY, [0, 500], [1, 0.2]);
   const heroY = useTransform(scrollY, [0, 500], [0, 80]);
   const activeHeroY = isDesktop && !shouldReduceMotion ? heroY : 0;
+  const activeHeroOpacity = isDesktop && !shouldReduceMotion ? heroOpacity : 1;
 
   // Two-column opposite parallax cards (desktop only to prevent mobile scroll hitching)
   const cardsRef = useRef<HTMLDivElement>(null);
@@ -95,35 +96,39 @@ export default function IntegratedLandingPage() {
 
         {/* Floating Surrealist Hand Left (Prominently visible framing mobile & desktop) */}
         {!shouldReduceMotion && (
-          <div className="absolute left-[-14%] top-[-5%] sm:left-[-5%] sm:top-[-10%] md:top-[-15%] w-[62vw] sm:w-[48vw] md:w-[40vw] max-w-[800px] z-10 pointer-events-none opacity-85 sm:opacity-90 drop-shadow-[0_20px_50px_rgba(0,0,0,0.85)] animate-float-left will-change-transform">
+          <div className="absolute left-[-14%] top-[-5%] sm:left-[-5%] sm:top-[-10%] md:top-[-15%] w-[62vw] sm:w-[48vw] md:w-[40vw] max-w-[800px] z-10 pointer-events-none opacity-85 sm:opacity-90 drop-shadow-[0_20px_50px_rgba(0,0,0,0.85)] animate-float-left will-change-transform transform-gpu">
             {/* eslint-disable-next-line @next/next/no-img-element */}
             <img
               src="https://framerusercontent.com/images/KNhiA5A2ykNYqNkj04Hk6BVg5A.png?width=1540&height=1320"
               alt="Hand Reaching"
               className="w-full h-auto object-contain"
+              loading="eager"
+              decoding="async"
             />
           </div>
         )}
 
         {/* Floating Surrealist Hand Right (Prominently visible framing mobile & desktop) */}
         {!shouldReduceMotion && (
-          <div className="absolute right-[-14%] bottom-[-5%] sm:right-[-5%] sm:bottom-[-6%] md:bottom-[-5%] w-[58vw] sm:w-[44vw] md:w-[35vw] max-w-[700px] z-10 pointer-events-none opacity-85 sm:opacity-90 drop-shadow-[0_20px_50px_rgba(0,0,0,0.85)] animate-float-right will-change-transform">
+          <div className="absolute right-[-14%] bottom-[-5%] sm:right-[-5%] sm:bottom-[-6%] md:bottom-[-5%] w-[58vw] sm:w-[44vw] md:w-[35vw] max-w-[700px] z-10 pointer-events-none opacity-85 sm:opacity-90 drop-shadow-[0_20px_50px_rgba(0,0,0,0.85)] animate-float-right will-change-transform transform-gpu">
             {/* eslint-disable-next-line @next/next/no-img-element */}
             <img
               src="https://framerusercontent.com/images/X89VFCABCEjjZ4oLGa3PjbOmsA.png?width=1542&height=1002"
               alt="Hand Receiving"
               className="w-full h-auto object-contain"
+              loading="eager"
+              decoding="async"
             />
           </div>
         )}
 
-        {/* Hero Content with Scroll Fade & Translation (Always on top of hands) */}
+        {/* Hero Content with Scroll Fade & Translation (Desktop only for scroll transforms) */}
         <motion.div
           style={{
-            opacity: heroOpacity,
+            opacity: activeHeroOpacity,
             y: activeHeroY,
           }}
-          className="container mx-auto px-4 sm:px-6 relative z-30 text-center flex flex-col items-center justify-center max-w-4xl pt-20 pb-16 sm:pt-24 sm:pb-12 will-change-transform"
+          className="container mx-auto px-4 sm:px-6 relative z-30 text-center flex flex-col items-center justify-center max-w-4xl pt-20 pb-16 sm:pt-24 sm:pb-12 will-change-transform transform-gpu"
         >
           {/* Glowing Display Title */}
           <motion.div
@@ -181,20 +186,16 @@ export default function IntegratedLandingPage() {
               </Link>
             </div>
 
-            {/* Value / Trust Micro-Pills */}
-            <div className="flex flex-wrap items-center justify-center gap-2.5 sm:gap-3 mt-4 text-xs text-neutral-300">
-              <span className="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-white/[0.04] border border-white/[0.08] backdrop-blur-md shadow-sm">
-                <span className="h-1.5 w-1.5 rounded-full bg-[#FF4500]" />
-                PDF & DOCX upload
+            {/* Value / Trust Micro-Strip (Option A: Single unified glassmorphic micro-strip) */}
+            <div className="inline-flex items-center justify-center gap-2 sm:gap-3 px-3.5 sm:px-4 py-1.5 rounded-full bg-white/[0.04] border border-white/[0.08] backdrop-blur-md shadow-sm text-[11px] sm:text-xs text-neutral-300 font-sans tracking-normal mt-1 sm:mt-1.5">
+              <span className="flex items-center gap-1.5 whitespace-nowrap">
+                <span className="text-white/20 select-none">•</span>
+                PDF &amp; DOCX
               </span>
-              <span className="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-white/[0.04] border border-white/[0.08] backdrop-blur-md shadow-sm">
-                <span className="h-1.5 w-1.5 rounded-full bg-[#FF4500]" />
-                No credit card needed
-              </span>
-              <span className="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-white/[0.04] border border-white/[0.08] backdrop-blur-md shadow-sm">
-                <span className="h-1.5 w-1.5 rounded-full bg-[#FF4500]" />
-                Live in 5 minutes
-              </span>
+              <span className="text-white/20 select-none">•</span>
+              <span className="whitespace-nowrap text-neutral-300">No credit card needed</span>
+              <span className="text-white/20 select-none">•</span>
+              <span className="whitespace-nowrap text-neutral-300">Live in 5m</span>
             </div>
           </motion.div>
         </motion.div>
@@ -203,7 +204,7 @@ export default function IntegratedLandingPage() {
       {/* ====================================================================== */}
       {/* HERO DIFFERENTIATOR: Interactive Resume Morph Demo                     */}
       {/* ====================================================================== */}
-      <section className="relative py-24 bg-[#050505] border-t border-white/[0.06] overflow-hidden">
+      <section className="relative py-24 bg-[#050505] border-t border-white/[0.06] overflow-hidden smooth-section">
         <div className="container mx-auto px-6 max-w-5xl">
           <div className="text-center mb-12 space-y-3">
             <div className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-[#FF4500]/10 border border-[#FF4500]/25 text-[#FF4500] font-mono text-xs uppercase tracking-widest">
@@ -224,7 +225,7 @@ export default function IntegratedLandingPage() {
       {/* ====================================================================== */}
       {/* MISSION / PHILOSOPHY SECTION                                           */}
       {/* ====================================================================== */}
-      <section id="works" className="py-32 relative bg-[#050505] border-t border-white/[0.06]">
+      <section id="works" className="py-32 relative bg-[#050505] border-t border-white/[0.06] smooth-section">
         <div className="container mx-auto px-6 max-w-4xl text-center">
           <motion.div
             initial={{ opacity: 0, y: 30 }}
@@ -250,7 +251,7 @@ export default function IntegratedLandingPage() {
       {/* ====================================================================== */}
       {/* TWO-COLUMN CARDS WITH PARALLAX                                         */}
       {/* ====================================================================== */}
-      <section ref={cardsRef} className="py-32 relative overflow-hidden bg-[#050505]">
+      <section ref={cardsRef} className="py-32 relative overflow-hidden bg-[#050505] smooth-section">
         <div className="container mx-auto px-6 relative z-10 max-w-5xl">
           <motion.div
             initial={{ opacity: 0, y: 30 }}
@@ -331,35 +332,35 @@ export default function IntegratedLandingPage() {
       {/* ====================================================================== */}
       {/* 3 STEPS / HOW IT WORKS                                                 */}
       {/* ====================================================================== */}
-      <div className="border-t border-white/[0.06]">
+      <div className="border-t border-white/[0.06] smooth-section">
         <HowItWorks />
       </div>
 
       {/* ====================================================================== */}
       {/* TEMPLATES SHOWCASE                                                     */}
       {/* ====================================================================== */}
-      <div className="border-t border-white/[0.06]">
+      <div className="border-t border-white/[0.06] smooth-section">
         <TemplateShowcase />
       </div>
 
       {/* ====================================================================== */}
       {/* PRICING (FREE / PRO)                                                   */}
       {/* ====================================================================== */}
-      <div className="border-t border-white/[0.06]">
+      <div className="border-t border-white/[0.06] smooth-section">
         <Pricing />
       </div>
 
       {/* ====================================================================== */}
       {/* FAQ SECTION                                                            */}
       {/* ====================================================================== */}
-      <div className="border-t border-white/[0.06]">
+      <div className="border-t border-white/[0.06] smooth-section">
         <Faq />
       </div>
 
       {/* ====================================================================== */}
       {/* FINAL CALL TO ACTION                                                   */}
       {/* ====================================================================== */}
-      <section className="py-32 relative bg-[#050505] border-t border-white/[0.06] overflow-hidden">
+      <section className="py-32 relative bg-[#050505] border-t border-white/[0.06] overflow-hidden smooth-section">
         {/* Glow backdrop */}
         <div className="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-[600px] h-[350px] bg-[#FF4500]/10 blur-[120px] rounded-full pointer-events-none" />
 
@@ -401,7 +402,7 @@ export default function IntegratedLandingPage() {
       {/* ====================================================================== */}
       {/* FOOTER: Dissolving Centered Watermark & Minimal Navigation            */}
       {/* ====================================================================== */}
-      <footer className="pt-24 pb-0 border-t border-white/[0.06] bg-[#050505] relative overflow-hidden flex flex-col items-center">
+      <footer className="pt-24 pb-0 border-t border-white/[0.06] bg-[#050505] relative overflow-hidden flex flex-col items-center smooth-section">
         {/* Navigation & Copyright Header */}
         <div className="container mx-auto px-6 relative z-10 max-w-6xl mb-16 sm:mb-24">
           <div className="flex flex-col sm:flex-row justify-between items-center gap-8 text-center sm:text-left">

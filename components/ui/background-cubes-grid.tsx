@@ -423,8 +423,23 @@ function IsometricCubes({
   const containerRef = useRef<HTMLDivElement>(null);
   const canvasRef = useRef<HTMLCanvasElement>(null);
   const updateRef = useRef<((delta: number) => void) | null>(null);
+  const isVisibleRef = useRef<boolean>(true);
   const reduceMotion = useReducedMotion();
   const idle = idleRipples && !reduceMotion;
+
+  // Pause WebGL rendering entirely when scrolled out of view to guarantee 60/120fps scroll
+  useEffect(() => {
+    const el = containerRef.current;
+    if (!el || typeof IntersectionObserver === "undefined") return;
+    const observer = new IntersectionObserver(
+      ([entry]) => {
+        isVisibleRef.current = entry.isIntersecting;
+      },
+      { threshold: 0 }
+    );
+    observer.observe(el);
+    return () => observer.disconnect();
+  }, []);
 
   useEffect(() => {
     if (!canvasRef.current || !containerRef.current) return;
@@ -450,6 +465,7 @@ function IsometricCubes({
   }, [cellSize, gap, topColor, leftColor, rightColor, amplitude, speed, damping, idle, idleDelay, glowColor, glow]);
 
   useAnimationFrame((_, delta) => {
+    if (!isVisibleRef.current) return;
     updateRef.current?.(Math.min(delta / 1000, 0.1));
   });
 
@@ -457,10 +473,10 @@ function IsometricCubes({
     <div
       ref={containerRef}
       aria-hidden
-      className={cn("absolute inset-0 overflow-hidden", className)}
+      className={cn("absolute inset-0 overflow-hidden pointer-events-none", className)}
       style={{ backgroundColor: topColor }}
     >
-      <canvas ref={canvasRef} className="block h-full w-full" />
+      <canvas ref={canvasRef} className="block h-full w-full will-change-transform" />
     </div>
   );
 }

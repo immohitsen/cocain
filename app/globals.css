@@ -49,37 +49,48 @@
     overflow-x: hidden;
     -webkit-font-smoothing: antialiased;
     -moz-osx-font-smoothing: grayscale;
+    -webkit-overflow-scrolling: touch;
   }
 }
 
-/* Subtle tactile grain overlay */
+/* Subtle tactile grain overlay - Pure GPU alpha compositing without mix-blend-mode readbacks */
 .noise-overlay {
   position: fixed;
   inset: 0;
   z-index: 50;
   pointer-events: none;
-  opacity: 0.04;
-  mix-blend-mode: overlay;
+  opacity: 0.025;
   background-image: url("https://grainy-gradients.vercel.app/noise.svg");
+  transform: translateZ(0);
 }
 
-/* Surrealist Floating Animations */
+/* Surrealist Floating Animations - Hardware accelerated translate3d */
 @keyframes float-hand-left {
-  0%, 100% { transform: translateY(0) rotate(0deg); }
-  50% { transform: translateY(-18px) rotate(1.5deg); }
+  0%, 100% { transform: translate3d(0, 0, 0) rotate(0deg); }
+  50% { transform: translate3d(0, -18px, 0) rotate(1.5deg); }
 }
 
 @keyframes float-hand-right {
-  0%, 100% { transform: translateY(0) rotate(0deg); }
-  50% { transform: translateY(18px) rotate(-1.5deg); }
+  0%, 100% { transform: translate3d(0, 0, 0) rotate(0deg); }
+  50% { transform: translate3d(0, 18px, 0) rotate(-1.5deg); }
 }
 
 .animate-float-left {
   animation: float-hand-left 12s ease-in-out infinite;
+  backface-visibility: hidden;
+  will-change: transform;
 }
 
 .animate-float-right {
   animation: float-hand-right 14s ease-in-out infinite;
+  backface-visibility: hidden;
+  will-change: transform;
+}
+
+/* Content visibility optimization: skips offscreen paint/layout until near viewport */
+.smooth-section {
+  content-visibility: auto;
+  contain-intrinsic-size: 1px 750px;
 }
 
 /* High-craft radial glow */

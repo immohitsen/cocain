@@ -9,20 +9,28 @@ export function Navbar() {
   const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
 
   useEffect(() => {
+    let ticking = false;
     const handleScroll = () => {
-      setIsScrolled(window.scrollY > 20);
+      if (!ticking) {
+        window.requestAnimationFrame(() => {
+          const scrolled = window.scrollY > 20;
+          setIsScrolled((prev) => (prev !== scrolled ? scrolled : prev));
+          ticking = false;
+        });
+        ticking = true;
+      }
     };
-    window.addEventListener("scroll", handleScroll);
+    window.addEventListener("scroll", handleScroll, { passive: true });
     return () => window.removeEventListener("scroll", handleScroll);
   }, []);
 
   return (
-    <header className="fixed top-0 left-0 right-0 z-50 py-2 sm:py-4 px-3 sm:px-6 pointer-events-none">
+    <header className="fixed top-0 left-0 right-0 z-50 py-2 sm:py-4 px-3 sm:px-6 pointer-events-none will-change-transform transform-gpu">
       <div
         className={`mx-auto pointer-events-auto transition-[background-color,border-color,box-shadow,max-width,padding] duration-300 flex items-center justify-between ${
           isScrolled
-            ? "max-w-5xl rounded-full px-4 sm:px-6 py-2 sm:py-2.5 bg-[#080808]/90 backdrop-blur-2xl border border-white/[0.1] shadow-[inset_0_1px_0_0_rgba(255,255,255,0.14),0_12px_40px_rgba(0,0,0,0.8)]"
-            : "max-w-6xl rounded-full px-4 sm:px-8 py-2.5 sm:py-3 bg-[#080808]/60 backdrop-blur-xl border border-white/[0.07] shadow-[inset_0_1px_0_0_rgba(255,255,255,0.08),0_8px_30px_rgba(0,0,0,0.5)]"
+            ? "max-w-5xl rounded-full px-4 sm:px-6 py-2 sm:py-2.5 bg-[#080808]/92 backdrop-blur-md border border-white/[0.1] shadow-[inset_0_1px_0_0_rgba(255,255,255,0.14),0_12px_40px_rgba(0,0,0,0.8)]"
+            : "max-w-6xl rounded-full px-4 sm:px-8 py-2.5 sm:py-3 bg-[#080808]/75 backdrop-blur-md border border-white/[0.07] shadow-[inset_0_1px_0_0_rgba(255,255,255,0.08),0_8px_30px_rgba(0,0,0,0.5)]"
         }`}
       >
         {/* Brand Logo & YC Badge */}

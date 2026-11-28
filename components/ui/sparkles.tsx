@@ -48,7 +48,14 @@ export const SparklesCore: React.FC<SparklesProps> = ({
       fadeSpeed: 0.01 + Math.random() * 0.02,
     }));
 
+    let isVisible = true;
+    let observer: IntersectionObserver | null = null;
+
     const render = () => {
+      if (!isVisible) {
+        animationFrameId = 0;
+        return;
+      }
       ctx.clearRect(0, 0, width, height);
 
       particles.forEach((p) => {
@@ -75,6 +82,21 @@ export const SparklesCore: React.FC<SparklesProps> = ({
       animationFrameId = requestAnimationFrame(render);
     };
 
+    if (typeof IntersectionObserver !== "undefined") {
+      observer = new IntersectionObserver(([entry]) => {
+        const nextVisible = entry.isIntersecting;
+        if (nextVisible && !isVisible) {
+          isVisible = true;
+          if (!animationFrameId) {
+            animationFrameId = requestAnimationFrame(render);
+          }
+        } else {
+          isVisible = nextVisible;
+        }
+      });
+      observer.observe(canvas);
+    }
+
     render();
 
     const handleResize = () => {
@@ -86,7 +108,8 @@ export const SparklesCore: React.FC<SparklesProps> = ({
     window.addEventListener("resize", handleResize);
 
     return () => {
-      cancelAnimationFrame(animationFrameId);
+      if (observer) observer.disconnect();
+      if (animationFrameId) cancelAnimationFrame(animationFrameId);
       window.removeEventListener("resize", handleResize);
     };
   }, [minSize, maxSize, speed, particleColor, particleDensity]);
