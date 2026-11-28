@@ -26,13 +26,22 @@ import {
 
 export default function IntegratedLandingPage() {
   const shouldReduceMotion = useReducedMotion();
+  const [isDesktop, setIsDesktop] = useState(false);
 
-  // Hero parallax & fade
+  useEffect(() => {
+    const check = () => setIsDesktop(window.innerWidth >= 768);
+    check();
+    window.addEventListener("resize", check);
+    return () => window.removeEventListener("resize", check);
+  }, []);
+
+  // Hero parallax & fade (desktop only for position translation to prevent mobile scroll jitter)
   const { scrollY } = useScroll();
   const heroOpacity = useTransform(scrollY, [0, 500], [1, 0.2]);
   const heroY = useTransform(scrollY, [0, 500], [0, 80]);
+  const activeHeroY = isDesktop && !shouldReduceMotion ? heroY : 0;
 
-  // Two-column opposite parallax cards
+  // Two-column opposite parallax cards (desktop only to prevent mobile scroll hitching)
   const cardsRef = useRef<HTMLDivElement>(null);
   const { scrollYProgress: cardsProgress } = useScroll({
     target: cardsRef,
@@ -41,12 +50,12 @@ export default function IntegratedLandingPage() {
   const parallaxDown = useTransform(
     cardsProgress,
     [0, 1],
-    shouldReduceMotion ? [0, 0] : [-30, 30]
+    shouldReduceMotion || !isDesktop ? [0, 0] : [-30, 30]
   );
   const parallaxUp = useTransform(
     cardsProgress,
     [0, 1],
-    shouldReduceMotion ? [0, 0] : [30, -30]
+    shouldReduceMotion || !isDesktop ? [0, 0] : [30, -30]
   );
 
   return (
@@ -62,7 +71,7 @@ export default function IntegratedLandingPage() {
       {/* ====================================================================== */}
       {/* HERO SECTION: Atmospheric Void with Interactive 3D Cubes Grid          */}
       {/* ====================================================================== */}
-      <section className="relative min-h-[100dvh] flex flex-col items-center justify-center overflow-hidden px-6 bg-[#050505]">
+      <section className="relative min-h-[100svh] sm:min-h-[100dvh] flex flex-col items-center justify-center overflow-hidden px-6 bg-[#050505]">
         {/* Living Interactive 3D Cubes Grid Background - Strictly beneath everything */}
         <div className="absolute inset-0 z-0 pointer-events-none select-none overflow-hidden">
           <BackgroundCubesGrid
@@ -84,9 +93,9 @@ export default function IntegratedLandingPage() {
           <div className="absolute inset-0 bg-gradient-to-b from-[#050505]/40 via-transparent to-[#050505] pointer-events-none" />
         </div>
 
-        {/* Floating Surrealist Hand Left (Above background, below text) */}
+        {/* Floating Surrealist Hand Left (Prominently visible framing mobile & desktop) */}
         {!shouldReduceMotion && (
-          <div className="absolute -left-[10%] top-[-10%] md:left-[-5%] md:top-[-15%] w-[50vw] md:w-[40vw] max-w-[800px] z-10 pointer-events-none opacity-90 drop-shadow-[0_20px_50px_rgba(0,0,0,0.85)] animate-float-left">
+          <div className="absolute left-[-14%] top-[-5%] sm:left-[-5%] sm:top-[-10%] md:top-[-15%] w-[62vw] sm:w-[48vw] md:w-[40vw] max-w-[800px] z-10 pointer-events-none opacity-85 sm:opacity-90 drop-shadow-[0_20px_50px_rgba(0,0,0,0.85)] animate-float-left will-change-transform">
             {/* eslint-disable-next-line @next/next/no-img-element */}
             <img
               src="https://framerusercontent.com/images/KNhiA5A2ykNYqNkj04Hk6BVg5A.png?width=1540&height=1320"
@@ -96,9 +105,9 @@ export default function IntegratedLandingPage() {
           </div>
         )}
 
-        {/* Floating Surrealist Hand Right (Above background, below text) */}
+        {/* Floating Surrealist Hand Right (Prominently visible framing mobile & desktop) */}
         {!shouldReduceMotion && (
-          <div className="absolute -right-[10%] bottom-[-10%] md:right-[-5%] md:bottom-[-5%] w-[45vw] md:w-[35vw] max-w-[700px] z-10 pointer-events-none opacity-90 drop-shadow-[0_20px_50px_rgba(0,0,0,0.85)] animate-float-right">
+          <div className="absolute right-[-14%] bottom-[-5%] sm:right-[-5%] sm:bottom-[-6%] md:bottom-[-5%] w-[58vw] sm:w-[44vw] md:w-[35vw] max-w-[700px] z-10 pointer-events-none opacity-85 sm:opacity-90 drop-shadow-[0_20px_50px_rgba(0,0,0,0.85)] animate-float-right will-change-transform">
             {/* eslint-disable-next-line @next/next/no-img-element */}
             <img
               src="https://framerusercontent.com/images/X89VFCABCEjjZ4oLGa3PjbOmsA.png?width=1542&height=1002"
@@ -112,9 +121,9 @@ export default function IntegratedLandingPage() {
         <motion.div
           style={{
             opacity: heroOpacity,
-            y: heroY,
+            y: activeHeroY,
           }}
-          className="container mx-auto px-6 relative z-30 text-center flex flex-col items-center justify-center max-w-4xl pt-16 sm:pt-20"
+          className="container mx-auto px-4 sm:px-6 relative z-30 text-center flex flex-col items-center justify-center max-w-4xl pt-20 pb-16 sm:pt-24 sm:pb-12 will-change-transform"
         >
           {/* Glowing Display Title */}
           <motion.div
@@ -122,9 +131,9 @@ export default function IntegratedLandingPage() {
             animate={{ opacity: 1, y: 0 }}
             transition={{ duration: 0.8, ease: "easeOut" }}
           >
-            <h1 className="text-5xl md:text-7xl lg:text-8xl font-serif font-medium leading-[1.08] tracking-tight mb-6 text-white hero-glow-text">
+            <h1 className="text-5xl sm:text-6xl md:text-7xl lg:text-8xl font-serif font-medium leading-[1.12] sm:leading-[1.08] tracking-tight mb-3 sm:mb-6 text-white hero-glow-text">
               Cocain<span className="text-[#FF4500]">.</span> <br />
-              <span className="italic font-light text-neutral-200">
+              <span className="text-3xl sm:text-5xl md:text-7xl italic font-light text-neutral-200">
                 The portfolio agent.
               </span>
             </h1>
@@ -136,7 +145,7 @@ export default function IntegratedLandingPage() {
             animate={{ opacity: 1, y: 0 }}
             transition={{ duration: 0.8, delay: 0.2, ease: "easeOut" }}
           >
-            <p className="text-lg sm:text-xl md:text-2xl text-neutral-300 max-w-2xl mx-auto mb-10 font-normal leading-relaxed tracking-[-0.015em]">
+            <p className="text-sm sm:text-lg md:text-xl text-neutral-300 max-w-xl mx-auto mb-6 sm:mb-10 font-normal leading-relaxed tracking-[-0.015em]">
               Turns a resume <span className="text-neutral-400 font-light">(or short form)</span> into a live portfolio website in{" "}
               <span className="text-white font-medium border-b border-[#FF4500]/60 pb-0.5">under 5 minutes</span>.
             </p>
@@ -147,23 +156,25 @@ export default function IntegratedLandingPage() {
             initial={{ opacity: 0, y: 20 }}
             animate={{ opacity: 1, y: 0 }}
             transition={{ duration: 0.8, delay: 0.35, ease: "easeOut" }}
-            className="flex flex-col items-center gap-6"
+            className="flex flex-col items-center gap-4 sm:gap-6"
           >
-            <div className="flex flex-wrap items-center justify-center gap-4">
-              <Link href="/new" className="group relative inline-flex items-center justify-center">
+            <div className="flex flex-row items-center justify-center gap-2.5 sm:gap-4 w-full max-w-sm sm:max-w-none">
+              {/* Primary Button */}
+              <Link href="/new" className="group relative inline-flex items-center justify-center shrink-0">
                 {/* Ambient dynamic glow */}
                 <div className="absolute -inset-1 rounded-full bg-gradient-to-r from-[#FF4500] via-[#FF6B35] to-[#FF4500] opacity-40 blur-lg transition duration-500 group-hover:opacity-80 group-hover:blur-xl" />
 
                 {/* Tactile button surface */}
-                <div className="relative flex items-center gap-3 rounded-full bg-gradient-to-b from-[#FF5514] via-[#FF4500] to-[#DF3B00] px-8 py-4 text-sm md:text-base font-semibold text-white shadow-[0_1px_2px_rgba(0,0,0,0.6),inset_0_1px_1px_rgba(255,255,255,0.45)] transition-all duration-200 group-hover:scale-[1.02] group-hover:shadow-[0_12px_35px_rgba(255,69,0,0.45),inset_0_1px_1px_rgba(255,255,255,0.55)] active:scale-[0.98]">
+                <div className="relative flex items-center gap-1.5 sm:gap-3 rounded-full bg-gradient-to-b from-[#FF5514] via-[#FF4500] to-[#DF3B00] px-4 py-3 sm:px-8 sm:py-4 text-xs sm:text-base font-semibold text-white shadow-[0_1px_2px_rgba(0,0,0,0.6),inset_0_1px_1px_rgba(255,255,255,0.45)] transition-all duration-200 group-hover:scale-[1.02] group-hover:shadow-[0_12px_35px_rgba(255,69,0,0.45),inset_0_1px_1px_rgba(255,255,255,0.55)] active:scale-[0.98] whitespace-nowrap">
                   <span>Build your portfolio</span>
-                  <ArrowRight className="h-4 w-4 transition-transform duration-200 group-hover:translate-x-1" />
+                  <ArrowRight className="h-3.5 w-3.5 sm:h-4 sm:w-4 transition-transform duration-200 group-hover:translate-x-1" />
                 </div>
               </Link>
 
+              {/* Secondary Button */}
               <Link
                 href="/preview"
-                className="group relative flex items-center gap-2.5 rounded-full border border-white/[0.12] bg-[#0c0c0e]/80 px-7 py-4 text-sm md:text-base font-medium text-neutral-300 backdrop-blur-xl transition-all duration-200 hover:border-white/30 hover:bg-white/[0.08] hover:text-white active:scale-[0.98] shadow-[inset_0_1px_0_0_rgba(255,255,255,0.06)]"
+                className="group relative flex items-center gap-1.5 sm:gap-2.5 rounded-full border border-white/[0.12] bg-[#0c0c0e]/80 px-3.5 py-3 sm:px-7 sm:py-4 text-xs sm:text-base font-medium text-neutral-300 backdrop-blur-xl transition-all duration-200 hover:border-white/30 hover:bg-white/[0.08] hover:text-white active:scale-[0.98] shadow-[inset_0_1px_0_0_rgba(255,255,255,0.06)] shrink-0 whitespace-nowrap"
               >
                 <span>Explore templates</span>
                 <span className="text-neutral-500 transition-colors duration-200 group-hover:text-neutral-200">↗</span>

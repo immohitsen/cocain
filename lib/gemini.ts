@@ -32,44 +32,62 @@ export async function callGeminiApi(
     options?.model ||
     process.env.GEMINI_MODEL ||
     process.env.NEXT_PUBLIC_GEMINI_MODEL ||
-    "gemini-2.5-flash";
+    "gemini-3.5-flash-lite";
 
   // Clean model name in case the user specified "models/gemini-..."
   const cleanModel = rawModel.replace(/^models\//, "").trim();
 
-  const endpoint = `https://generativelanguage.googleapis.com/v1beta/models/${cleanModel}:generateContent?key=${apiKey}`;
+  const modelsToTry = Array.from(new Set([cleanModel, "gemini-3.5-flash-lite", "gemini-flash-latest"]));
 
-  const response = await fetch(endpoint, {
-    method: "POST",
-    headers: {
-      "Content-Type": "application/json",
-    },
-    body: JSON.stringify({
-      contents: [
-        {
-          parts,
+  let lastError: Error | null = null;
+
+  for (const currentModel of modelsToTry) {
+    try {
+      const endpoint = `https://generativelanguage.googleapis.com/v1beta/models/${currentModel}:generateContent?key=${apiKey}`;
+
+      const response = await fetch(endpoint, {
+        method: "POST",
+        signal: AbortSignal.timeout(25000),
+        headers: {
+          "Content-Type": "application/json",
         },
-      ],
-      generationConfig: {
-        temperature: options?.temperature ?? 0.2,
-        responseMimeType: options?.responseMimeType ?? "application/json",
-      },
-    }),
-  });
+        body: JSON.stringify({
+          contents: [
+            {
+              parts,
+            },
+          ],
+          generationConfig: {
+            temperature: options?.temperature ?? 0.2,
+            responseMimeType: options?.responseMimeType ?? "application/json",
+          },
+        }),
+      });
 
-  if (!response.ok) {
-    const errorBody = await response.text();
-    console.error(`Gemini API error (${response.status}):`, errorBody);
-    throw new Error(`Gemini API returned status ${response.status}: ${errorBody}`);
+      if (!response.ok) {
+        const errorBody = await response.text();
+        console.warn(`Gemini model ${currentModel} returned ${response.status}:`, errorBody);
+        lastError = new Error(`Gemini API returned status ${response.status}: ${errorBody}`);
+        continue; // try next candidate model
+      }
+
+      const data = await response.json();
+      const rawText = data?.candidates?.[0]?.content?.parts?.[0]?.text;
+
+      if (!rawText) {
+        continue;
+      }
+
+      // Strip possible markdown fences if returned
+      return rawText.replace(/```json/gi, "").replace(/```/g, "").trim();
+    } catch (err: any) {
+      console.warn(`Attempt with ${currentModel} failed:`, err.message);
+      lastError = err;
+    }
   }
 
-  const data = await response.json();
-  const rawText = data?.candidates?.[0]?.content?.parts?.[0]?.text;
-
-  if (!rawText) {
-    return null;
+  if (lastError) {
+    throw lastError;
   }
-
-  // Strip possible markdown fences if returned
-  return rawText.replace(/```json/gi, "").replace(/```/g, "").trim();
+  return null;
 }

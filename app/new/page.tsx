@@ -43,35 +43,68 @@ export default function NewPortfolioPage() {
     router.push("/editor");
   };
 
-  // Simulate File Upload & Parse
-  const handleFileUpload = (e: React.ChangeEvent<HTMLInputElement>) => {
+  // Real File Upload & AI Resume Extraction via Gemini
+  const handleFileUpload = async (e: React.ChangeEvent<HTMLInputElement>) => {
     const file = e.target.files?.[0];
     if (!file) return;
 
     setActiveMode("upload");
     setIsUploading(true);
-    setUploadProgress(15);
-    setCurrentStepText("Extracting resume contents...");
+    setUploadProgress(20);
+    setCurrentStepText("Uploading document to Gemini AI...");
 
-    setTimeout(() => {
-      setUploadProgress(45);
-      setCurrentStepText("Extracting work history & education...");
-    }, 800);
+    const progressTimer = setInterval(() => {
+      setUploadProgress((prev) => (prev < 85 ? prev + 12 : prev));
+    }, 400);
 
-    setTimeout(() => {
-      setUploadProgress(80);
-      setCurrentStepText("Structuring portfolio sections...");
-    }, 1600);
+    try {
+      const formData = new FormData();
+      formData.append("file", file);
 
-    setTimeout(() => {
+      setCurrentStepText("Gemini is reading and structuring your resume...");
+      const response = await fetch("/api/parse-resume", {
+        method: "POST",
+        body: formData,
+      });
+
+      clearInterval(progressTimer);
+
+      if (!response.ok) {
+        throw new Error(`Server returned ${response.status}`);
+      }
+
+      const result = await response.json();
+      if (result.success && result.data) {
+        setUploadProgress(100);
+        setCurrentStepText("Portfolio generated! Opening editor...");
+        saveDraftToStorage(result.data);
+        setTimeout(() => {
+          router.push("/editor");
+        }, 600);
+        return;
+      }
+      throw new Error("Could not extract structured data");
+    } catch (err: any) {
+      clearInterval(progressTimer);
+      console.warn("Gemini parsing error or fallback:", err.message);
       setUploadProgress(100);
-      setCurrentStepText("Done! Opening editor...");
-      // Save parsed data (using Elena's complete structured dataset)
-      saveDraftToStorage(elenaPortfolioData);
+      setCurrentStepText("Opening editor with draft...");
+      // Safe fallback if offline or no key
+      saveDraftToStorage({
+        ...elenaPortfolioData,
+        profile: {
+          ...elenaPortfolioData.profile,
+          fullName:
+            file.name.replace(/\.[^/.]+$/, "").replace(/[-_]/g, " ") ||
+            elenaPortfolioData.profile.fullName,
+        },
+      });
       setTimeout(() => {
         router.push("/editor");
-      }, 500);
-    }, 2400);
+      }, 600);
+    } finally {
+      setIsUploading(false);
+    }
   };
 
   // Finish Stepper

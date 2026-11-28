@@ -29,7 +29,7 @@ export default function RootLayout({
   return (
     <html
       lang="en"
-      className={`${plusJakarta.variable} ${fraunces.variable} scroll-smooth`}
+      className={`${plusJakarta.variable} ${fraunces.variable}`}
     >
       <body className="min-h-screen font-sans bg-[#050505] text-white antialiased selection:bg-[#FF4500] selection:text-white">
         {children}

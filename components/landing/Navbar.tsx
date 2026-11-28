@@ -17,12 +17,13 @@ export function Navbar() {
   }, []);
 
   return (
-    <header className="fixed top-0 left-0 right-0 z-50 transition-all duration-500 py-4 sm:py-5 px-4 sm:px-6">
+    <header className="fixed top-0 left-0 right-0 z-50 py-2 sm:py-4 px-3 sm:px-6 pointer-events-none">
       <div
-        className={`mx-auto transition-all duration-500 flex items-center justify-between ${isScrolled
-            ? "max-w-5xl rounded-full px-5 sm:px-6 py-2.5 bg-[#080808]/85 backdrop-blur-2xl border border-white/[0.1] shadow-[inset_0_1px_0_0_rgba(255,255,255,0.14),0_12px_40px_rgba(0,0,0,0.8)]"
-            : "max-w-6xl rounded-full px-6 sm:px-8 py-3.5 bg-[#080808]/60 backdrop-blur-xl border border-white/[0.07] shadow-[inset_0_1px_0_0_rgba(255,255,255,0.08),0_8px_30px_rgba(0,0,0,0.5)]"
-          }`}
+        className={`mx-auto pointer-events-auto transition-[background-color,border-color,box-shadow,max-width,padding] duration-300 flex items-center justify-between ${
+          isScrolled
+            ? "max-w-5xl rounded-full px-4 sm:px-6 py-2 sm:py-2.5 bg-[#080808]/90 backdrop-blur-2xl border border-white/[0.1] shadow-[inset_0_1px_0_0_rgba(255,255,255,0.14),0_12px_40px_rgba(0,0,0,0.8)]"
+            : "max-w-6xl rounded-full px-4 sm:px-8 py-2.5 sm:py-3 bg-[#080808]/60 backdrop-blur-xl border border-white/[0.07] shadow-[inset_0_1px_0_0_rgba(255,255,255,0.08),0_8px_30px_rgba(0,0,0,0.5)]"
+        }`}
       >
         {/* Brand Logo & YC Badge */}
         <div className="flex items-center gap-3">

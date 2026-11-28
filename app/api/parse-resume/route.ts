@@ -81,7 +81,76 @@ Strict Rules:
       ]);
 
       if (aiText) {
-        const parsed = JSON.parse(aiText);
+        let parsed: any;
+        try {
+          parsed = JSON.parse(aiText);
+        } catch (jsonErr) {
+          // Attempt to extract JSON from markdown block if any
+          const match = aiText.match(/\{[\s\S]*\}/);
+          if (match) {
+            parsed = JSON.parse(match[0]);
+          } else {
+            throw jsonErr;
+          }
+        }
+
+        // Guarantee ID fields exist for array items to satisfy schema
+        if (Array.isArray(parsed.experience)) {
+          parsed.experience = parsed.experience.map((item: any, idx: number) => ({
+            id: item.id || `exp_${idx + 1}`,
+            role: item.role || "Role",
+            company: item.company || "Company",
+            start: item.start || "2023",
+            end: item.end ?? null,
+            description: item.description || "",
+            highlights: Array.isArray(item.highlights) ? item.highlights : [],
+          }));
+        }
+
+        if (Array.isArray(parsed.education)) {
+          parsed.education = parsed.education.map((item: any, idx: number) => ({
+            id: item.id || `edu_${idx + 1}`,
+            school: item.school || "School / University",
+            degree: item.degree || "Degree",
+            field: item.field || "",
+            start: item.start || "2020",
+            end: item.end ?? null,
+            notes: item.notes || "",
+          }));
+        }
+
+        if (Array.isArray(parsed.projects)) {
+          parsed.projects = parsed.projects.map((item: any, idx: number) => ({
+            id: item.id || `proj_${idx + 1}`,
+            title: item.title || "Project",
+            role: item.role || "",
+            summary: item.summary || "",
+            link: item.link || "",
+            tags: Array.isArray(item.tags) ? item.tags : [],
+          }));
+        }
+
+        if (Array.isArray(parsed.skills)) {
+          parsed.skills = parsed.skills.map((item: any, idx: number) => ({
+            id: item.id || `skill_${idx + 1}`,
+            name: typeof item === "string" ? item : item.name || "Skill",
+            group: typeof item === "string" ? "" : item.group || "",
+          }));
+        }
+
+        if (Array.isArray(parsed.extras)) {
+          parsed.extras = parsed.extras.map((item: any, idx: number) => ({
+            id: item.id || `extra_${idx + 1}`,
+            type: ["certification", "award", "volunteering", "publication"].includes(item.type)
+              ? item.type
+              : "award",
+            title: item.title || "Recognition",
+            subtitle: item.subtitle || "",
+            date: item.date || "",
+            link: item.link || "",
+          }));
+        }
+
         const validated = ResumeParsedDataSchema.safeParse(parsed);
         if (validated.success) {
           return NextResponse.json({
@@ -91,6 +160,8 @@ Strict Rules:
               settings: defaultPortfolioData.settings,
             },
           });
+        } else {
+          console.warn("Schema validation issues:", validated.error.format());
         }
       }
     } catch (err) {

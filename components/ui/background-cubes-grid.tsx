@@ -203,9 +203,19 @@ function createIsometricScene(
   };
 
   let awake = true;
+  let lastW = 0;
+  let lastH = 0;
   const resize = () => {
     const width = container.clientWidth;
     const viewHeight = container.clientHeight;
+
+    // Ignore micro-resizes on mobile address bar collapse/expand
+    if (lastW > 0 && Math.abs(width - lastW) < 5 && Math.abs(viewHeight - lastH) < 100) {
+      return;
+    }
+    lastW = width;
+    lastH = viewHeight;
+
     renderer.setPixelRatio(Math.min(window.devicePixelRatio, 2));
     renderer.setSize(width, viewHeight, false);
 
@@ -803,9 +813,18 @@ function createPerspectiveScene(
     randomPointTimer = 0;
   };
 
+  let lastPW = 0;
+  let lastPH = 0;
   const resizeObserver = new ResizeObserver(() => {
-    width = container.clientWidth;
-    height = container.clientHeight;
+    const newW = container.clientWidth;
+    const newH = container.clientHeight;
+    if (lastPW > 0 && Math.abs(newW - lastPW) < 5 && Math.abs(newH - lastPH) < 100) {
+      return;
+    }
+    lastPW = newW;
+    lastPH = newH;
+    width = newW;
+    height = newH;
     pixelRatio = Math.min(window.devicePixelRatio, 2);
     camera.aspect = width / height;
     camera.updateProjectionMatrix();

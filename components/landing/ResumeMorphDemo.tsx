@@ -1,313 +1,264 @@
 "use client";
 
-import React, { useState, useEffect, useRef } from "react";
-import { motion, useScroll, useTransform, useReducedMotion } from "motion/react";
-import { Badge } from "@/components/ui/badge";
-import { Globe, FileText, ExternalLink, MapPin, Mail, CheckCircle2, Sparkles } from "lucide-react";
+import React from "react";
+import { Compare } from "@/components/ui/compare";
+import { Globe, FileText, Sparkles, ExternalLink, ArrowRight, ChevronsLeftRight } from "lucide-react";
 
 export function ResumeMorphDemo() {
-  const containerRef = useRef<HTMLDivElement>(null);
-  const shouldReduceMotion = useReducedMotion();
-  const [sliderVal, setSliderVal] = useState<number>(0.85); // 0 = standard resume, 1 = live portfolio
-  const [isInteracting, setIsInteracting] = useState(false);
-
-  // Scroll-reactive morph
-  const { scrollYProgress } = useScroll({
-    target: containerRef,
-    offset: ["start end", "center center"],
-  });
-
-  const scrollMorphVal = useTransform(scrollYProgress, [0.15, 0.85], [0, 1]);
-
-  useEffect(() => {
-    if (shouldReduceMotion || isInteracting) return;
-    const unsubscribe = scrollMorphVal.on("change", (latest) => {
-      setSliderVal(Math.max(0, Math.min(1, latest)));
-    });
-    return () => unsubscribe();
-  }, [scrollMorphVal, isInteracting, shouldReduceMotion]);
-
-  // Morph weights
-  const resumeOpacity = 1 - Math.min(1, sliderVal * 1.5);
-  const portfolioOpacity = Math.min(1, sliderVal * 1.4);
-
   return (
-    <div ref={containerRef} className="relative w-full max-w-5xl mx-auto pt-4 pb-12">
-      {/* Morph Mode Controls Bar */}
-      <div className="flex flex-col sm:flex-row items-center justify-between gap-4 mb-5 px-2">
-        <div className="flex items-center gap-2.5">
-          <span className="text-[11px] font-mono uppercase tracking-widest text-neutral-400">
-            Transformation Preview
-          </span>
-          <span className="inline-flex items-center gap-1 text-[11px] font-mono text-[#FF4500] bg-[#FF4500]/10 px-2.5 py-0.5 rounded-full border border-[#FF4500]/25">
-            <span className="h-1.5 w-1.5 rounded-full bg-[#FF4500] animate-pulse" />
-            Sample resume
-          </span>
-        </div>
+    <div className="relative w-full max-w-5xl mx-auto pt-2 pb-10">
+      {/* Ambient Backdrop Aura */}
+      <div className="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-[650px] h-[340px] bg-[#FF4500]/10 blur-[130px] rounded-full pointer-events-none" />
 
-        {/* Interactive Scrub Slider */}
-        <div className="flex items-center gap-3 bg-[#0E0E0E] px-4 py-2 rounded-full border border-white/[0.08] text-xs text-neutral-400">
-          <button
-            onClick={() => {
-              setIsInteracting(true);
-              setSliderVal(0);
-            }}
-            className={`transition-colors font-mono text-[11px] ${
-              sliderVal < 0.3 ? "text-white font-semibold" : "hover:text-white"
-            }`}
-          >
-            Raw Resume (0%)
-          </button>
-
-          <input
-            type="range"
-            min="0"
-            max="1"
-            step="0.01"
-            value={sliderVal}
-            onChange={(e) => {
-              setIsInteracting(true);
-              setSliderVal(parseFloat(e.target.value));
-            }}
-            className="w-28 sm:w-40 accent-[#FF4500] cursor-pointer h-1 bg-white/10 rounded-lg"
-            aria-label="Morph progress between resume and live portfolio"
-          />
-
-          <button
-            onClick={() => {
-              setIsInteracting(true);
-              setSliderVal(1);
-            }}
-            className={`transition-colors font-mono text-[11px] ${
-              sliderVal > 0.7 ? "text-[#FF4500] font-semibold" : "hover:text-white"
-            }`}
-          >
-            Live Site (100%)
-          </button>
-        </div>
-      </div>
-
-      {/* Main Visual Stage */}
-      <div className="relative rounded-[28px] border border-white/[0.08] bg-[#0A0A0A] shadow-[0_25px_60px_rgba(0,0,0,0.85)] overflow-hidden transition-all duration-300">
+      {/* Main Container Card */}
+      <div className="relative p-2.5 sm:p-4 rounded-[32px] bg-[#0c0c0e]/95 border border-white/[0.1] shadow-[0_30px_90px_rgba(0,0,0,0.85),inset_0_1px_0_rgba(255,255,255,0.12)] overflow-hidden backdrop-blur-2xl">
         {/* Browser Chrome Header */}
-        <div
-          className="border-b border-white/[0.06] bg-[#070707] px-5 py-3.5 flex items-center justify-between"
-          style={{ opacity: 0.4 + sliderVal * 0.6 }}
-        >
-          <div className="flex items-center gap-3">
-            <div className="flex gap-1.5">
-              <div className="h-2.5 w-2.5 rounded-full bg-white/20" />
-              <div className="h-2.5 w-2.5 rounded-full bg-white/20" />
-              <div className="h-2.5 w-2.5 rounded-full bg-white/20" />
-            </div>
-            <div className="hidden sm:flex items-center gap-2 ml-3 px-3 py-1 bg-white/[0.04] rounded-full border border-white/[0.06] text-xs text-neutral-400">
-              <Globe className="h-3 w-3 text-[#FF4500]" />
-              <span className="font-mono text-[11px] text-neutral-200">elena.folio.app</span>
-            </div>
+        <div className="border-b border-white/[0.07] bg-[#08080a] px-4 sm:px-6 py-3.5 rounded-t-[24px] flex items-center justify-between gap-4">
+          {/* macOS Window Controls */}
+          <div className="flex items-center gap-2">
+            <div className="h-3 w-3 rounded-full bg-[#FF5F56]/80 border border-[#E0443E]/50" />
+            <div className="h-3 w-3 rounded-full bg-[#FFBD2E]/80 border border-[#DEA123]/50" />
+            <div className="h-3 w-3 rounded-full bg-[#27C93F]/80 border border-[#1AAB29]/50" />
           </div>
 
-          <div className="flex items-center gap-2 text-xs">
-            <span className="inline-flex items-center gap-1.5 text-[11px] font-mono text-emerald-400 bg-emerald-500/10 px-2.5 py-0.5 rounded-full border border-emerald-500/20">
+          {/* Interactive Hint Pill */}
+          <div className="hidden sm:inline-flex items-center gap-2 px-3.5 py-1 rounded-full bg-white/[0.04] border border-white/[0.08] text-xs text-neutral-300 font-sans">
+            <ChevronsLeftRight className="h-3.5 w-3.5 text-[#FF4500] animate-pulse" />
+            <span>Hover or drag slider to compare</span>
+          </div>
+
+          {/* Right Live URL Badge */}
+          <div className="flex items-center gap-2">
+            <div className="flex items-center gap-1.5 px-3 py-1 bg-white/[0.04] rounded-full border border-white/[0.08] text-xs font-mono text-neutral-300">
+              <Globe className="h-3 w-3 text-[#FF4500]" />
+              <span className="text-[11px] text-neutral-200">cocain.in/elena</span>
+            </div>
+            <span className="hidden md:inline-flex items-center gap-1 text-[11px] font-mono text-emerald-400 bg-emerald-500/10 px-2.5 py-0.5 rounded-full border border-emerald-500/20">
               <span className="h-1.5 w-1.5 rounded-full bg-emerald-400 animate-pulse" />
-              Online
+              Live
             </span>
           </div>
         </div>
 
-        {/* Viewport Content Canvas */}
-        <div className="relative min-h-[500px] p-6 sm:p-10 transition-colors duration-500 bg-[#090909]">
-          {/* STATE A: Raw Resume Sheet Representation */}
-          <div
-            className="absolute inset-0 p-6 sm:p-10 overflow-hidden transition-opacity duration-300 pointer-events-none"
-            style={{
-              opacity: resumeOpacity,
-              display: resumeOpacity < 0.05 ? "none" : "block",
-            }}
-          >
-            <div className="max-w-2xl mx-auto bg-white p-8 rounded-xl border border-neutral-300 shadow-xl font-sans text-neutral-900 space-y-6">
-              <div className="border-b border-neutral-300 pb-4">
-                <div className="flex justify-between items-start">
-                  <div>
-                    <h2 className="text-2xl font-bold tracking-tight text-neutral-900">
-                      ELENA ROSTOVA
-                    </h2>
-                    <p className="text-xs text-neutral-600 mt-0.5">
-                      elena@example.com • (555) 019-2834 • San Francisco, CA
-                    </p>
-                  </div>
-                  <span className="text-[10px] font-mono font-medium px-2 py-0.5 rounded border border-neutral-300 text-neutral-500 bg-neutral-50">
-                    Sample resume.pdf
-                  </span>
-                </div>
-                <p className="text-xs text-neutral-700 mt-2 leading-relaxed">
-                  Product marketing manager with 4+ years scaling tech startups and developer infrastructure.
-                </p>
-              </div>
+        {/* Aceternity Compare Canvas */}
+        <div className="relative rounded-[20px] overflow-hidden bg-[#070709] border border-white/[0.04] mt-2">
+          <Compare
+            className="w-full h-[520px] sm:h-[580px] md:h-[620px]"
+            slideMode="hover"
+            initialSliderPercentage={50}
+            autoplay={true}
+            autoplayDuration={2800}
+            accentColor="#FF4500"
+            firstContent={<RawResumeView />}
+            secondContent={<LivePortfolioView />}
+          />
+        </div>
 
-              <div>
-                <h3 className="text-xs font-bold tracking-wider uppercase text-neutral-500 mb-2 border-b border-neutral-200 pb-1 font-mono">
-                  WORK EXPERIENCE
-                </h3>
-                <div className="space-y-3">
-                  <div>
-                    <div className="flex justify-between text-xs font-semibold text-neutral-900">
-                      <span>Lead Product Marketer — Aether Labs</span>
-                      <span className="text-neutral-500">2023 – Present</span>
-                    </div>
-                    <ul className="list-disc list-inside text-[11px] text-neutral-600 space-y-1 mt-1">
-                      <li>Led go-to-market messaging and self-serve onboarding funnels.</li>
-                      <li>Increased organic signups by 180% in 6 months with high-intent landing pages.</li>
-                    </ul>
-                  </div>
-
-                  <div>
-                    <div className="flex justify-between text-xs font-semibold text-neutral-900">
-                      <span>Growth Marketing Manager — Novus Commerce</span>
-                      <span className="text-neutral-500">2021 – 2023</span>
-                    </div>
-                    <ul className="list-disc list-inside text-[11px] text-neutral-600 space-y-1 mt-1">
-                      <li>Managed customer lifecycle and multi-channel acquisition across NA and EU.</li>
-                    </ul>
-                  </div>
-                </div>
-              </div>
-
-              <div>
-                <h3 className="text-xs font-bold tracking-wider uppercase text-neutral-500 mb-2 border-b border-neutral-200 pb-1 font-mono">
-                  SKILLS &amp; TOOLS
-                </h3>
-                <p className="text-[11px] text-neutral-600">
-                  Product Positioning, Customer Research, GTM Strategy, Lifecycle Funnels, Web Analytics, Copywriting
-                </p>
-              </div>
-            </div>
+        {/* Bottom Context Bar */}
+        <div className="mt-3.5 px-3 py-2 flex flex-col sm:flex-row items-center justify-between gap-3 text-xs text-neutral-400 font-sans">
+          <div className="flex items-center gap-2">
+            <span className="px-2 py-0.5 rounded bg-white/[0.05] border border-white/[0.08] font-mono text-[11px] text-neutral-300">
+              LEFT: RAW RESUME
+            </span>
+            <span className="text-neutral-400">Flat text file, lost in applicant tracking systems</span>
           </div>
 
-          {/* STATE B: Live Published Portfolio (Dark Obsidian Elegance) */}
-          <div
-            className="relative z-10 transition-opacity duration-300"
-            style={{
-              opacity: portfolioOpacity,
-              display: portfolioOpacity < 0.05 ? "none" : "block",
-            }}
-          >
-            {/* Portfolio Profile Header */}
-            <div className="flex flex-col sm:flex-row items-start sm:items-center justify-between gap-6 pb-8 border-b border-white/[0.08]">
-              <div className="flex items-center gap-5">
-                {/* eslint-disable-next-line @next/next/no-img-element */}
-                <img
-                  src="https://images.unsplash.com/photo-1534528741775-53994a69daeb?auto=format&fit=crop&w=180&h=180&q=80"
-                  alt="Elena Rostova"
-                  className="h-20 w-20 rounded-2xl object-cover border border-white/20 shadow-xl"
-                />
-                <div>
-                  <div className="flex items-center gap-2.5">
-                    <h2 className="font-serif text-3xl sm:text-4xl font-normal tracking-tight text-white">
-                      Elena Rostova
-                    </h2>
-                    <span className="text-[10px] font-mono text-[#FF4500] bg-[#FF4500]/10 px-2 py-0.5 rounded-full border border-[#FF4500]/30 font-semibold uppercase">
-                      Available
-                    </span>
-                  </div>
-                  <p className="text-sm font-medium text-[#FF4500] mt-1">
-                    Product Marketing &amp; Growth Strategist
-                  </p>
-                  <p className="text-xs text-neutral-400 flex items-center gap-3 mt-1.5 font-mono">
-                    <span className="flex items-center gap-1">
-                      <MapPin className="h-3 w-3 text-neutral-500" /> San Francisco, CA
-                    </span>
-                    <span className="flex items-center gap-1">
-                      <Mail className="h-3 w-3 text-neutral-500" /> elena@example.com
-                    </span>
-                  </p>
-                </div>
-              </div>
+          <div className="flex items-center gap-2">
+            <span className="px-2 py-0.5 rounded bg-[#FF4500]/15 border border-[#FF4500]/30 font-mono text-[11px] text-[#FF4500]">
+              RIGHT: LIVE PORTFOLIO
+            </span>
+            <span className="text-neutral-200 font-medium">Interactive website, published in &lt; 5 mins</span>
+          </div>
+        </div>
+      </div>
+    </div>
+  );
+}
 
-              <div className="flex items-center gap-2">
-                <span className="text-xs font-mono px-3.5 py-1.5 rounded-full bg-white/[0.06] border border-white/[0.1] text-white hover:bg-white/[0.1] transition-colors cursor-pointer">
-                  LinkedIn ↗
-                </span>
-                <span className="text-xs font-mono px-3.5 py-1.5 rounded-full bg-white text-black font-semibold hover:bg-neutral-200 transition-colors cursor-pointer">
-                  Contact
-                </span>
-              </div>
+/**
+ * Left Side: Realistic Plain Paper Resume Sheet
+ */
+function RawResumeView() {
+  return (
+    <div className="w-full h-full bg-[#FAF8F5] text-neutral-900 p-6 sm:p-10 font-sans flex flex-col justify-start overflow-hidden select-none border-r border-neutral-300/40">
+      {/* Document Watermark / Stamp */}
+      <div className="flex items-center justify-between pb-4 border-b border-neutral-300 mb-6">
+        <div>
+          <h2 className="text-2xl sm:text-3xl font-bold tracking-tight text-neutral-950 font-serif">
+            ELENA ROSTOVA
+          </h2>
+          <p className="text-xs text-neutral-600 mt-1 font-mono">
+            elena.rostova@gmail.com • (415) 890-2341 • San Francisco, CA
+          </p>
+        </div>
+        <div className="flex flex-col items-end gap-1">
+          <span className="px-2.5 py-1 rounded bg-neutral-200/80 border border-neutral-300 text-[11px] font-mono font-medium text-neutral-700">
+            Sample resume.pdf
+          </span>
+          <span className="text-[10px] text-neutral-500 font-mono">Standard ATS format</span>
+        </div>
+      </div>
+
+      {/* Profile Bio */}
+      <div className="mb-6">
+        <h3 className="text-xs font-bold font-mono tracking-wider text-neutral-500 uppercase mb-1">
+          SUMMARY
+        </h3>
+        <p className="text-xs sm:text-sm text-neutral-700 leading-relaxed">
+          Product marketing specialist with 4+ years scaling high-velocity SaaS and developer platforms. Passionate about turning complex technical architectures into compelling customer narratives.
+        </p>
+      </div>
+
+      {/* Work Experience */}
+      <div className="mb-6 space-y-4">
+        <h3 className="text-xs font-bold font-mono tracking-wider text-neutral-500 uppercase border-b border-neutral-200 pb-1">
+          WORK EXPERIENCE
+        </h3>
+
+        <div>
+          <div className="flex justify-between items-baseline">
+            <h4 className="text-xs sm:text-sm font-semibold text-neutral-900">
+              Senior Product Marketer — Veloce Infrastructure
+            </h4>
+            <span className="text-[11px] font-mono text-neutral-500">2022 — Present</span>
+          </div>
+          <ul className="list-disc list-inside text-xs text-neutral-700 mt-1.5 space-y-1 leading-relaxed">
+            <li>Led core developer GTM motions increasing active developer accounts by 38% in Q3.</li>
+            <li>Authored 14 in-depth technical case studies and developer teardowns with 50k+ reads.</li>
+            <li>Collaborated with product teams to revamp CLI onboarding workflows.</li>
+          </ul>
+        </div>
+
+        <div>
+          <div className="flex justify-between items-baseline">
+            <h4 className="text-xs sm:text-sm font-semibold text-neutral-900">
+              Product Marketing Specialist — CloudFlow
+            </h4>
+            <span className="text-[11px] font-mono text-neutral-500">2020 — 2022</span>
+          </div>
+          <ul className="list-disc list-inside text-xs text-neutral-700 mt-1.5 space-y-1 leading-relaxed">
+            <li>Produced sales enablement decks and competitor matrix for enterprise reps.</li>
+            <li>Conducted 40+ user interviews to identify pricing barriers.</li>
+          </ul>
+        </div>
+      </div>
+
+      {/* Education & Skills */}
+      <div className="mt-auto pt-4 border-t border-neutral-300/60 grid grid-cols-1 sm:grid-cols-2 gap-4">
+        <div>
+          <h3 className="text-xs font-bold font-mono tracking-wider text-neutral-500 uppercase mb-1">
+            EDUCATION
+          </h3>
+          <p className="text-xs text-neutral-800 font-medium">B.S. Cognitive Science & Design</p>
+          <p className="text-[11px] text-neutral-500 font-mono">UC Berkeley • 2016 – 2020</p>
+        </div>
+        <div>
+          <h3 className="text-xs font-bold font-mono tracking-wider text-neutral-500 uppercase mb-1">
+            SKILLS
+          </h3>
+          <p className="text-xs text-neutral-700 leading-snug">
+            Positioning, GTM Strategy, User Research, Technical Writing, SQL, Figma
+          </p>
+        </div>
+      </div>
+    </div>
+  );
+}
+
+/**
+ * Right Side: High-End Live Interactive Portfolio Website
+ */
+function LivePortfolioView() {
+  return (
+    <div className="w-full h-full bg-[#08080a] text-white p-6 sm:p-10 font-sans flex flex-col justify-between overflow-hidden select-none relative">
+      {/* Subtle Ambient Mesh Glow */}
+      <div className="absolute -top-12 -right-12 w-80 h-80 bg-[#FF4500]/15 blur-[90px] rounded-full pointer-events-none" />
+
+      {/* Live Site Header Bar */}
+      <div className="relative z-10 flex items-center justify-between pb-5 border-b border-white/[0.08]">
+        <div className="flex items-center gap-3">
+          <div className="h-10 w-10 rounded-full bg-gradient-to-tr from-[#FF4500] to-[#FFA07A] p-0.5 shadow-[0_0_15px_rgba(255,69,0,0.4)]">
+            <div className="h-full w-full rounded-full bg-[#08080a] flex items-center justify-center font-serif font-bold text-sm text-[#FF4500]">
+              ER
             </div>
-
-            {/* Bio Narrative */}
-            <div className="py-6 border-b border-white/[0.08]">
-              <p className="text-base sm:text-lg text-neutral-200 font-serif italic leading-relaxed">
-                &ldquo;Specializing in early-stage SaaS go-to-market and positioning. Passionate about turning complex technical capabilities into clear, compelling customer value stories.&rdquo;
-              </p>
-            </div>
-
-            {/* Highlights Grid */}
-            <div className="grid grid-cols-1 md:grid-cols-2 gap-5 pt-6">
-              {/* Experience Card */}
-              <div className="rounded-2xl border border-white/[0.08] bg-[#0E0E0E] p-5 space-y-3 shadow-md hover:border-white/20 transition-colors">
-                <div className="flex items-center justify-between">
-                  <div>
-                    <h4 className="font-serif text-lg font-normal text-white">
-                      Lead Product Marketer
-                    </h4>
-                    <p className="text-xs font-medium text-[#FF4500]">Aether Labs • 2023 – Present</p>
-                  </div>
-                  <span className="text-[10px] font-mono px-2 py-0.5 rounded bg-white/[0.06] text-neutral-400">
-                    Full-time
-                  </span>
-                </div>
-                <ul className="text-xs text-neutral-400 space-y-1.5">
-                  <li className="flex items-start gap-1.5">
-                    <span className="text-[#FF4500] mt-0.5">•</span>
-                    Scaled self-serve signups by +180% with high-intent landing pages.
-                  </li>
-                  <li className="flex items-start gap-1.5">
-                    <span className="text-[#FF4500] mt-0.5">•</span>
-                    Spearheaded 4 major launches featured on TechCrunch &amp; Hacker News.
-                  </li>
-                </ul>
-              </div>
-
-              {/* Featured Project Card */}
-              <div className="rounded-2xl border border-white/[0.08] bg-[#0E0E0E] p-5 space-y-3 shadow-md hover:border-white/20 transition-colors">
-                <div className="flex items-center justify-between">
-                  <div>
-                    <h4 className="font-serif text-lg font-normal text-white">
-                      GTM Playbook for DevTools
-                    </h4>
-                    <p className="text-xs font-medium text-[#FF4500]">Research &amp; Interactive Guide</p>
-                  </div>
-                  <span className="text-xs text-neutral-400 flex items-center gap-0.5 hover:text-white cursor-pointer font-mono">
-                    Live Demo <ExternalLink className="h-3 w-3" />
-                  </span>
-                </div>
-                <p className="text-xs text-neutral-400 leading-relaxed">
-                  Interactive teardown and benchmark of launch funnels across 50 developer platforms.
-                </p>
-                <div className="flex flex-wrap gap-1.5 pt-1">
-                  <span className="text-[10px] font-mono px-2.5 py-0.5 rounded-full bg-white/[0.05] text-neutral-300 border border-white/[0.06]">
-                    Positioning
-                  </span>
-                  <span className="text-[10px] font-mono px-2.5 py-0.5 rounded-full bg-white/[0.05] text-neutral-300 border border-white/[0.06]">
-                    CRO
-                  </span>
-                  <span className="text-[10px] font-mono px-2.5 py-0.5 rounded-full bg-[#FF4500]/10 text-[#FF4500] border border-[#FF4500]/25">
-                    Analytics
-                  </span>
-                </div>
-              </div>
-            </div>
+          </div>
+          <div>
+            <h2 className="text-base sm:text-lg font-bold font-serif tracking-tight text-white flex items-center gap-1.5">
+              Elena Rostova
+              <span className="h-1.5 w-1.5 rounded-full bg-[#FF4500]" />
+            </h2>
+            <p className="text-xs text-neutral-400 font-sans">Product Marketing & Developer GTM</p>
           </div>
         </div>
 
-        {/* Footer Ribbon on Canvas */}
-        <div className="px-6 py-3.5 bg-[#070707] border-t border-white/[0.06] flex items-center justify-between text-xs text-neutral-400 font-mono">
-          <div className="flex items-center gap-2">
-            <CheckCircle2 className="h-3.5 w-3.5 text-[#FF4500]" />
-            <span>Structured automatically from uploaded PDF</span>
-          </div>
-          <span className="text-[11px] text-neutral-500">
-            {sliderVal > 0.5 ? "Quiet Template • Obsidian & Terracotta" : "Raw PDF Input"}
+        <div className="flex items-center gap-2">
+          <span className="hidden sm:inline-flex items-center gap-1 px-3 py-1 rounded-full bg-[#FF4500]/15 border border-[#FF4500]/30 text-xs text-[#FF4500] font-medium">
+            <Sparkles className="h-3 w-3" />
+            Live Website
           </span>
+          <div className="px-3.5 py-1.5 rounded-full bg-white text-black text-xs font-semibold hover:bg-neutral-200 transition-colors flex items-center gap-1.5 shadow-sm">
+            <span>Get in touch</span>
+            <ArrowRight className="h-3 w-3" />
+          </div>
+        </div>
+      </div>
+
+      {/* Hero Statement */}
+      <div className="relative z-10 my-5">
+        <h3 className="text-xl sm:text-2xl md:text-3xl font-serif font-normal text-white leading-snug">
+          I shape narratives for <span className="italic font-light text-[#FF4500]">developer platforms</span> and high-velocity cloud products.
+        </h3>
+        <p className="text-xs sm:text-sm text-neutral-400 mt-2 max-w-xl leading-relaxed">
+          Based in San Francisco. 4+ years turning complex technical infrastructure into clear messaging that converts engineers and executive buyers.
+        </p>
+      </div>
+
+      {/* Bento Showcase Cards */}
+      <div className="relative z-10 grid grid-cols-1 sm:grid-cols-2 gap-3.5 my-auto">
+        {/* Project Card 1 */}
+        <div className="p-4 rounded-2xl bg-white/[0.03] border border-white/[0.08] hover:border-white/20 transition-colors backdrop-blur-md">
+          <div className="flex items-center justify-between mb-2">
+            <span className="px-2 py-0.5 rounded-md bg-[#FF4500]/10 text-[#FF4500] text-[10px] font-mono uppercase tracking-wider border border-[#FF4500]/20">
+              GTM Case Study
+            </span>
+            <ExternalLink className="h-3.5 w-3.5 text-neutral-500" />
+          </div>
+          <h4 className="text-sm font-semibold text-white">Veloce CLI & Cloud Platform</h4>
+          <p className="text-xs text-neutral-400 mt-1 line-clamp-2">
+            Orchestrated product launch driving +38% active dev adoption in 90 days.
+          </p>
+        </div>
+
+        {/* Project Card 2 */}
+        <div className="p-4 rounded-2xl bg-white/[0.03] border border-white/[0.08] hover:border-white/20 transition-colors backdrop-blur-md">
+          <div className="flex items-center justify-between mb-2">
+            <span className="px-2 py-0.5 rounded-md bg-white/[0.06] text-neutral-300 text-[10px] font-mono uppercase tracking-wider border border-white/10">
+              Publication
+            </span>
+            <ExternalLink className="h-3.5 w-3.5 text-neutral-500" />
+          </div>
+          <h4 className="text-sm font-semibold text-white">DevTools Positioning Report</h4>
+          <p className="text-xs text-neutral-400 mt-1 line-clamp-2">
+            Comprehensive teardown of 40 developer tools read by 50,000+ founders.
+          </p>
+        </div>
+      </div>
+
+      {/* Skills & Experience Tags Footer */}
+      <div className="relative z-10 pt-4 border-t border-white/[0.08] flex flex-wrap items-center justify-between gap-3">
+        <div className="flex flex-wrap items-center gap-1.5">
+          {["GTM Strategy", "Positioning", "Developer Relations", "User Research", "Figma"].map((skill) => (
+            <span
+              key={skill}
+              className="px-2.5 py-1 rounded-full bg-white/[0.04] border border-white/[0.08] text-[11px] font-mono text-neutral-300"
+            >
+              {skill}
+            </span>
+          ))}
+        </div>
+
+        <div className="text-[11px] font-mono text-neutral-500">
+          Built with <span className="text-[#FF4500]">Cocain</span>
         </div>
       </div>
     </div>
