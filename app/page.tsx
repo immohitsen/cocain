@@ -350,7 +350,7 @@ export default function IntegratedLandingPage() {
       {/* ====================================================================== */}
       {/* EDITORIAL GALLERY: The New Generation (Less Text, Corner Motion Art)   */}
       {/* ====================================================================== */}
-      <section id="colophon" className="py-24 sm:py-32 relative bg-[#FAF9F6] text-[#121214] border-y border-[#121214]/10 smooth-section overflow-hidden selection:bg-[#FF4500] selection:text-white">
+      <section id="colophon" data-theme="light" className="py-24 sm:py-32 relative bg-[#FAF9F6] text-[#121214] border-y border-[#121214]/10 smooth-section overflow-hidden selection:bg-[#FF4500] selection:text-white">
         {/* Subtle architectural background grid */}
         <div
           className="absolute inset-0 opacity-[0.035] pointer-events-none"
@@ -561,7 +561,7 @@ export default function IntegratedLandingPage() {
       </div>
 
       {/* ====================================================================== */}
-      {/* TEMPLATES SHOWCASE                                                     */}
+      {/* TEMPLATE MARKETPLACE SHOWCASE                                          */}
       {/* ====================================================================== */}
       <div className="border-t border-white/[0.06] smooth-section">
         <TemplateShowcase />

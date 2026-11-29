@@ -6,75 +6,151 @@ import { ArrowRight, Menu, X, Sparkles } from "lucide-react";
 
 export function Navbar() {
   const [isScrolled, setIsScrolled] = useState(false);
+  const [isLightSection, setIsLightSection] = useState(false);
   const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
 
   useEffect(() => {
     let ticking = false;
+
+    const checkLight = () => {
+      const lightElements = document.querySelectorAll('[data-theme="light"]');
+      let overLight = false;
+      lightElements.forEach((el) => {
+        const rect = el.getBoundingClientRect();
+        // Navbar occupies top: 0 to ~72px
+        if (rect.top <= 72 && rect.bottom >= 24) {
+          overLight = true;
+        }
+      });
+      setIsLightSection(overLight);
+    };
+
     const handleScroll = () => {
       if (!ticking) {
         window.requestAnimationFrame(() => {
           const scrolled = window.scrollY > 20;
           setIsScrolled((prev) => (prev !== scrolled ? scrolled : prev));
+          checkLight();
           ticking = false;
         });
         ticking = true;
       }
     };
+
+    // Initial check
+    checkLight();
+
+    // IntersectionObserver for passive detection
+    const lightSections = document.querySelectorAll('[data-theme="light"]');
+    const observer = new IntersectionObserver(
+      () => {
+        checkLight();
+      },
+      {
+        rootMargin: "0px 0px -85% 0px",
+        threshold: [0, 0.1, 0.5, 1],
+      }
+    );
+
+    lightSections.forEach((el) => observer.observe(el));
     window.addEventListener("scroll", handleScroll, { passive: true });
-    return () => window.removeEventListener("scroll", handleScroll);
+    window.addEventListener("resize", checkLight, { passive: true });
+
+    return () => {
+      observer.disconnect();
+      window.removeEventListener("scroll", handleScroll);
+      window.removeEventListener("resize", checkLight);
+    };
   }, []);
 
   return (
     <header className="fixed top-0 left-0 right-0 z-50 py-2 sm:py-4 px-3 sm:px-6 pointer-events-none will-change-transform transform-gpu">
       <div
         style={{
-          backgroundColor: isScrolled ? "rgba(10, 10, 14, 0.82)" : "rgba(10, 10, 14, 0.72)",
+          backgroundColor: isLightSection
+            ? isScrolled
+              ? "rgba(250, 249, 246, 0.88)"
+              : "rgba(250, 249, 246, 0.78)"
+            : isScrolled
+            ? "rgba(10, 10, 14, 0.82)"
+            : "rgba(10, 10, 14, 0.72)",
           backdropFilter: "blur(20px)",
           WebkitBackdropFilter: "blur(20px)",
         }}
-        className={`mx-auto pointer-events-auto transition-[border-color,box-shadow,max-width,padding] duration-300 flex items-center justify-between ${isScrolled
-          ? "max-w-5xl rounded-full px-4 sm:px-6 py-2 sm:py-2.5 border border-white/25 shadow-[0_16px_45px_rgba(0,0,0,0.5),inset_0_1px_1px_rgba(255,255,255,0.22)]"
-          : "max-w-6xl rounded-full px-4 sm:px-8 py-2.5 sm:py-3 border border-white/20 shadow-[0_12px_36px_rgba(0,0,0,0.4),inset_0_1px_1px_rgba(255,255,255,0.18)]"
-          }`}
+        className={`mx-auto pointer-events-auto transition-[background-color,border-color,box-shadow,max-width,padding] duration-300 flex items-center justify-between ${
+          isLightSection
+            ? isScrolled
+              ? "max-w-5xl rounded-full px-4 sm:px-6 py-2 sm:py-2.5 border border-black/15 shadow-[0_16px_40px_rgba(0,0,0,0.08),inset_0_1px_1px_rgba(255,255,255,0.9)]"
+              : "max-w-6xl rounded-full px-4 sm:px-8 py-2.5 sm:py-3 border border-black/10 shadow-[0_12px_32px_rgba(0,0,0,0.06),inset_0_1px_1px_rgba(255,255,255,0.85)]"
+            : isScrolled
+            ? "max-w-5xl rounded-full px-4 sm:px-6 py-2 sm:py-2.5 border border-white/25 shadow-[0_16px_45px_rgba(0,0,0,0.5),inset_0_1px_1px_rgba(255,255,255,0.22)]"
+            : "max-w-6xl rounded-full px-4 sm:px-8 py-2.5 sm:py-3 border border-white/20 shadow-[0_12px_36px_rgba(0,0,0,0.4),inset_0_1px_1px_rgba(255,255,255,0.18)]"
+        }`}
       >
         {/* Brand Logo */}
         <div className="flex items-center gap-3">
           <Link href="/" className="flex items-center gap-2 group">
-            <span className="font-serif text-2xl sm:text-2xl font-bold tracking-tight text-white [text-shadow:0_1px_3px_rgba(0,0,0,0.85)] group-hover:text-neutral-200 transition-colors">
+            <span
+              className={`font-serif text-2xl sm:text-2xl font-bold tracking-tight transition-colors duration-200 ${
+                isLightSection
+                  ? "text-[#121214] group-hover:text-black"
+                  : "text-white group-hover:text-neutral-200 [text-shadow:0_1px_3px_rgba(0,0,0,0.85)]"
+              }`}
+            >
               Cocain<span className="text-[#FF4500]">.</span>
             </span>
           </Link>
         </div>
 
-        {/* Desktop Navigation Links - High-contrast text with protective micro-shadow */}
+        {/* Desktop Navigation Links */}
         <nav className="hidden md:flex items-center space-x-7 text-xs font-mono uppercase tracking-wider font-semibold">
           <a
             href="#how-it-works"
-            className="text-white hover:text-white/80 [text-shadow:0_1px_2px_rgba(0,0,0,0.85)] transition-colors duration-200"
+            className={`transition-colors duration-200 ${
+              isLightSection
+                ? "text-[#121214]/80 hover:text-black"
+                : "text-neutral-200 hover:text-white [text-shadow:0_1px_2px_rgba(0,0,0,0.85)]"
+            }`}
           >
             Process
           </a>
           <a
             href="#works"
-            className="text-white hover:text-white/80 [text-shadow:0_1px_2px_rgba(0,0,0,0.85)] transition-colors duration-200"
+            className={`transition-colors duration-200 ${
+              isLightSection
+                ? "text-[#121214]/80 hover:text-black"
+                : "text-neutral-200 hover:text-white [text-shadow:0_1px_2px_rgba(0,0,0,0.85)]"
+            }`}
           >
             Philosophy
           </a>
           <a
             href="#templates"
-            className="text-white hover:text-white/80 [text-shadow:0_1px_2px_rgba(0,0,0,0.85)] transition-colors duration-200"
+            className={`transition-colors duration-200 ${
+              isLightSection
+                ? "text-[#121214]/80 hover:text-black"
+                : "text-neutral-200 hover:text-white [text-shadow:0_1px_2px_rgba(0,0,0,0.85)]"
+            }`}
           >
             Templates
           </a>
           <a
             href="#pricing"
-            className="text-white hover:text-white/80 [text-shadow:0_1px_2px_rgba(0,0,0,0.85)] transition-colors duration-200"
+            className={`transition-colors duration-200 ${
+              isLightSection
+                ? "text-[#121214]/80 hover:text-black"
+                : "text-neutral-200 hover:text-white [text-shadow:0_1px_2px_rgba(0,0,0,0.85)]"
+            }`}
           >
             Pricing
           </a>
           <a
             href="#faq"
-            className="text-white hover:text-white/80 [text-shadow:0_1px_2px_rgba(0,0,0,0.85)] transition-colors duration-200"
+            className={`transition-colors duration-200 ${
+              isLightSection
+                ? "text-[#121214]/80 hover:text-black"
+                : "text-neutral-200 hover:text-white [text-shadow:0_1px_2px_rgba(0,0,0,0.85)]"
+            }`}
           >
             FAQ
           </a>
@@ -84,7 +160,11 @@ export function Navbar() {
         <div className="hidden sm:flex items-center gap-3">
           <Link
             href="/preview"
-            className="text-xs font-mono text-white hover:text-white/80 [text-shadow:0_1px_2px_rgba(0,0,0,0.85)] transition-colors px-3 py-1.5 font-medium"
+            className={`text-xs font-mono transition-colors px-3 py-1.5 font-medium ${
+              isLightSection
+                ? "text-[#121214]/80 hover:text-black"
+                : "text-neutral-200 hover:text-white [text-shadow:0_1px_2px_rgba(0,0,0,0.85)]"
+            }`}
           >
             Preview ↗
           </Link>
@@ -100,7 +180,9 @@ export function Navbar() {
         {/* Mobile Menu Button */}
         <button
           onClick={() => setMobileMenuOpen(!mobileMenuOpen)}
-          className="md:hidden p-1.5 text-neutral-300 hover:text-white focus:outline-none"
+          className={`md:hidden p-1.5 focus:outline-none transition-colors ${
+            isLightSection ? "text-[#121214] hover:text-black" : "text-neutral-300 hover:text-white"
+          }`}
           aria-label="Toggle navigation menu"
         >
           {mobileMenuOpen ? <X className="h-5 w-5" /> : <Menu className="h-5 w-5" />}

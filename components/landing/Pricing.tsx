@@ -28,9 +28,8 @@ export function Pricing() {
           <div className="pt-4 flex items-center justify-center">
             <div className="inline-flex items-center gap-3 bg-[#0D0D0D] border border-white/[0.08] px-4 py-2 rounded-full shadow-[inset_0_1px_0_0_rgba(255,255,255,0.06)]">
               <span
-                className={`text-xs font-mono uppercase tracking-wider cursor-pointer ${
-                  !annual ? "text-white font-semibold" : "text-neutral-500"
-                }`}
+                className={`text-xs font-mono uppercase tracking-wider cursor-pointer ${!annual ? "text-white font-semibold" : "text-neutral-500"
+                  }`}
                 onClick={() => setAnnual(false)}
               >
                 Monthly
@@ -41,15 +40,13 @@ export function Pricing() {
                 aria-label="Toggle annual or monthly pricing"
               >
                 <span
-                  className={`inline-block h-5 w-5 transform rounded-full bg-[#FF4500] shadow-[0_0_10px_#FF4500] transition-transform ${
-                    annual ? "translate-x-5" : "translate-x-0"
-                  }`}
+                  className={`inline-block h-5 w-5 transform rounded-full bg-[#FF4500] shadow-[0_0_10px_#FF4500] transition-transform ${annual ? "translate-x-5" : "translate-x-0"
+                    }`}
                 />
               </button>
               <span
-                className={`text-xs font-mono uppercase tracking-wider flex items-center gap-2 cursor-pointer ${
-                  annual ? "text-white font-semibold" : "text-neutral-500"
-                }`}
+                className={`text-xs font-mono uppercase tracking-wider flex items-center gap-2 cursor-pointer ${annual ? "text-white font-semibold" : "text-neutral-500"
+                  }`}
                 onClick={() => setAnnual(true)}
               >
                 Yearly
@@ -76,7 +73,7 @@ export function Pricing() {
               </div>
 
               <div className="flex items-baseline gap-1">
-                <span className="font-serif text-5xl font-normal text-white">$0</span>
+                <span className="font-serif text-5xl font-normal text-white">₹0</span>
                 <span className="text-xs text-neutral-500 font-mono">/ forever</span>
               </div>
 
@@ -88,7 +85,7 @@ export function Pricing() {
                 <li className="flex items-center gap-3">
                   <Check className="h-4 w-4 text-[#FF4500] shrink-0" />
                   <span>
-                    Permanent <code className="text-xs font-mono text-white bg-white/[0.05] px-1.5 py-0.5 rounded">folio.app/yourname</code> link
+                    Permanent <code className="text-xs font-mono text-white bg-white/[0.05] px-1.5 py-0.5 rounded">cocain.in/yourname</code> link
                   </span>
                 </li>
                 <li className="flex items-center gap-3">
@@ -136,10 +133,10 @@ export function Pricing() {
 
               <div className="flex items-baseline gap-1">
                 <span className="font-serif text-5xl font-normal text-white">
-                  {annual ? "$6" : "$8"}
+                  {annual ? "₹6" : "₹8"}
                 </span>
                 <span className="text-xs text-neutral-400 font-mono">
-                  {annual ? "/ month ($72 billed annually)" : "/ month billed monthly"}
+                  {annual ? "/ month (₹72 billed annually)" : "/ month billed monthly"}
                 </span>
               </div>
 
