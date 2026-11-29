@@ -210,7 +210,7 @@ function TemplatePlaceholder({ item }: { item: MarketplaceTemplate }) {
         {item.previewType === "mono" && (
           <div className="space-y-2 font-mono text-[9px] text-neutral-500">
             <div className="flex items-center justify-between border-b border-white/[0.06] pb-1">
-              <span className="text-neutral-400">// SPEC_LAYOUT</span>
+              <span className="text-neutral-400">{"// SPEC_LAYOUT"}</span>
               <span className="text-[#FF4500]">SYSTEM_READY</span>
             </div>
             <div className="space-y-1 pt-0.5">

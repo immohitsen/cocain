@@ -6,6 +6,8 @@ import { isReservedSlug } from "@/lib/reserved-slugs";
 import { samplePortfolios } from "@/lib/mock-data";
 import { TemplateRenderer } from "@/components/templates/TemplateRenderer";
 
+export const dynamic = "force-dynamic";
+
 interface PageProps {
   params: Promise<{ slug: string }>;
 }
@@ -24,30 +26,24 @@ async function getPortfolio(slug: string): Promise<PortfolioData | null> {
     return sample.data;
   }
 
-  // 3. In live environment with Supabase credentials:
-  // Query Supabase published portfolios table
+  // 3. Query Supabase published portfolios table
   try {
-    const supabaseUrl = process.env.NEXT_PUBLIC_SUPABASE_URL;
-    const supabaseAnonKey = process.env.NEXT_PUBLIC_SUPABASE_ANON_KEY;
-    if (supabaseUrl && supabaseAnonKey) {
-      const { createClient } = await import("@supabase/supabase-js");
-      const supabase = createClient(supabaseUrl, supabaseAnonKey);
-      const { data, error } = await supabase
-        .from("portfolios")
-        .select("data")
-        .eq("slug", cleanSlug)
-        .eq("published", true)
-        .maybeSingle();
+    const { createAdminClient } = await import("@/lib/supabase/admin");
+    const supabase = createAdminClient();
+    const { data, error } = await supabase
+      .from("portfolios")
+      .select("data")
+      .eq("slug", cleanSlug)
+      .eq("published", true)
+      .maybeSingle();
 
-      if (!error && data?.data) {
-        return data.data as PortfolioData;
-      }
+    if (!error && data?.data) {
+      return data.data as PortfolioData;
     }
-  } catch {
-    // Graceful fallback if database is not reachable
+  } catch (e) {
+    console.warn("Supabase query error for slug:", cleanSlug, e);
   }
 
-  // Fallback demo for any other valid slug
   return null;
 }
 

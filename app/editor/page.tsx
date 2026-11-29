@@ -80,6 +80,8 @@ export default function EditorPage() {
   const [showPublishModal, setShowPublishModal] = useState(false);
   const [slugInput, setSlugInput] = useState("");
   const [publishSuccess, setPublishSuccess] = useState(false);
+  const [isPublishing, setIsPublishing] = useState(false);
+  const [publishError, setPublishError] = useState<string | null>(null);
   const [copiedLink, setCopiedLink] = useState(false);
 
   // Load draft on mount
@@ -145,9 +147,29 @@ export default function EditorPage() {
   const isValidFormat = isValidSlugFormat(cleanedSlug);
   const isSlugValid = isValidFormat && !isReserved;
 
-  const handlePublish = () => {
-    if (!isSlugValid) return;
-    setPublishSuccess(true);
+  const handlePublish = async () => {
+    if (!isSlugValid || isPublishing) return;
+    setIsPublishing(true);
+    setPublishError(null);
+
+    try {
+      const res = await fetch("/api/publish", {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({ slug: cleanedSlug, data }),
+      });
+
+      const json = await res.json();
+      if (!res.ok || !json.success) {
+        throw new Error(json.error || "Failed to publish portfolio.");
+      }
+
+      setPublishSuccess(true);
+    } catch (err: any) {
+      setPublishError(err.message || "Failed to publish. Please try again.");
+    } finally {
+      setIsPublishing(false);
+    }
   };
 
   const publishedUrl = `https://${cleanedSlug}.cocain.in`;
@@ -317,22 +339,33 @@ export default function EditorPage() {
                       </span>
                     )}
                   </div>
+
+                  {/* Server publish error */}
+                  {publishError && (
+                    <div className="p-3 rounded-xl bg-red-500/10 border border-red-500/20 text-xs text-red-400 font-mono">
+                      {publishError}
+                    </div>
+                  )}
                 </div>
 
                 <div className="pt-2 flex items-center justify-end gap-3">
                   <Button
                     variant="outline"
-                    onClick={() => setShowPublishModal(false)}
+                    onClick={() => {
+                      setShowPublishModal(false);
+                      setPublishError(null);
+                    }}
+                    disabled={isPublishing}
                     className="rounded-full border-white/15 text-xs text-neutral-300"
                   >
                     Cancel
                   </Button>
                   <Button
                     onClick={handlePublish}
-                    disabled={!isSlugValid}
-                    className="rounded-full bg-[#FF4500] hover:bg-[#E03E00] text-white text-xs font-semibold uppercase tracking-wider px-6 shadow-[0_0_20px_rgba(255,69,0,0.35)]"
+                    disabled={!isSlugValid || isPublishing}
+                    className="rounded-full bg-[#FF4500] hover:bg-[#E03E00] text-white text-xs font-semibold uppercase tracking-wider px-6 shadow-[0_0_20px_rgba(255,69,0,0.35)] disabled:opacity-50"
                   >
-                    Publish Now
+                    {isPublishing ? "Publishing..." : "Publish Now"}
                   </Button>
                 </div>
               </>
