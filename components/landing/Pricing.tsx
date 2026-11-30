@@ -83,7 +83,7 @@ export function Pricing() {
             One month free, <br className="hidden sm:inline" />
             <span className="italic font-light text-[#FF4500]">then simple pricing</span>.
           </h2>
-          <p className="text-base sm:text-lg text-neutral-400 leading-relaxed font-light">
+          <p className="text-base sm:text-md text-neutral-400 leading-relaxed font-light">
             Every account starts with 1 month completely free. All features are identical across plans; choose the duration that fits your career goals.
           </p>
         </div>
@@ -155,12 +155,12 @@ export function Pricing() {
               <div className="pt-6 mt-6 border-t border-white/[0.04]">
                 <Link href="/new" className="block w-full">
                   {plan.isPopular ? (
-                    <Button className="w-full rounded-full bg-[#FF4500] hover:bg-[#E03E00] text-white text-xs font-mono uppercase tracking-wider py-2.5 sm:py-3 font-semibold shadow-[0_0_25px_rgba(255,69,0,0.4)] gap-1.5 transition-all hover:scale-[1.02]">
+                    <Button className="w-full rounded-full bg-[#FF4500] hover:bg-[#E03E00] text-white text-xs uppercase tracking-wider py-2.5 sm:py-3 font-semibold shadow-[0_0_25px_rgba(255,69,0,0.4)] gap-1.5 transition-all hover:scale-[1.02]">
                       <span>{plan.ctaText}</span>
                       <ArrowRight className="h-3.5 w-3.5" />
                     </Button>
                   ) : (
-                    <Button className="w-full rounded-full border border-white/15 bg-white/[0.04] text-white hover:bg-white/10 hover:border-white/30 text-xs font-mono uppercase tracking-wider py-2.5 sm:py-3 gap-1.5 transition-all">
+                    <Button className="w-full rounded-full border border-white/15 bg-white/[0.04] text-white hover:bg-white/10 hover:border-white/30 text-xs uppercase tracking-wider py-2.5 sm:py-3 gap-1.5 transition-all">
                       <span>{plan.ctaText}</span>
                       <ArrowRight className="h-3.5 w-3.5" />
                     </Button>
@@ -172,7 +172,7 @@ export function Pricing() {
         </div>
 
         {/* Reassurance Microcopy */}
-        <p className="text-center text-xs font-mono text-neutral-500 mt-14 tracking-wide">
+        <p className="text-center text-sm font-mono text-neutral-400 mt-14 tracking-wide">
           1 month 100% free for all creators • No credit card required to begin • One-time payments never auto-renew unexpectedly
         </p>
       </div>

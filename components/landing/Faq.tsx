@@ -26,11 +26,7 @@ export function Faq() {
     {
       q: "Can I change templates or edit my information after publishing?",
       a: "Yes, at any time. You can switch between Quiet, Bento, and Timeline with one click without losing any data. Any edits you make are published live to your link immediately.",
-    },
-    {
-      q: "Can I connect my own custom domain?",
-      a: "Yes! While all users receive a clean folio.app/yourname link on the Free plan, Pro users can easily connect their own custom domain (e.g. yourname.com) with automated SSL.",
-    },
+    }
   ];
 
   return (
@@ -45,7 +41,7 @@ export function Faq() {
           <h2 className="font-serif text-4xl sm:text-5xl lg:text-6xl font-normal tracking-tight text-white leading-tight">
             Frequently asked <span className="italic font-light text-[#FF4500]">questions</span>.
           </h2>
-          <p className="text-base sm:text-lg text-neutral-400 leading-relaxed font-light">
+          <p className="text-md sm:text-md text-neutral-400 leading-relaxed font-light">
             Everything you need to know about the builder, privacy, and sharing your portfolio.
           </p>
         </div>
