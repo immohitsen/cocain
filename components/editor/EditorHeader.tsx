@@ -1,18 +1,8 @@
 "use client";
 
-import React from "react";
 import Link from "next/link";
 import { TemplateId } from "@/lib/schema";
-import {
-  ArrowLeft,
-  Check,
-  Smartphone,
-  Tablet,
-  Monitor,
-  Share2,
-  ExternalLink,
-  Sparkles,
-} from "lucide-react";
+import { ArrowLeft, Check, Smartphone, Tablet, Monitor, Share2, ExternalLink, Sparkles } from "lucide-react";
 
 interface EditorHeaderProps {
   template: TemplateId;

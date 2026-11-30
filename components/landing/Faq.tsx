@@ -1,6 +1,6 @@
 "use client";
 
-import React, { useState } from "react";
+import { useState } from "react";
 import { ChevronDown } from "lucide-react";
 
 export function Faq() {
@@ -9,7 +9,7 @@ export function Faq() {
   const faqs = [
     {
       q: "Do I need any coding, hosting, or design experience?",
-      a: "None at all. Folio was created specifically for non-technical professionals—marketers, operations leads, designers, finance analysts, and students. We handle typography pairings, responsive layouts, hosting, and SSL certificates automatically.",
+      a: "None at all. Cocain was created specifically for non-technical professionals: marketers, operations leads, designers, finance analysts, and students. We handle typography pairings, responsive layouts, hosting, and SSL certificates automatically.",
     },
     {
       q: "What file formats can I upload?",
@@ -57,22 +57,21 @@ export function Faq() {
             return (
               <div
                 key={idx}
-                className="rounded-[24px] border border-white/[0.08] bg-[#0B0B0B] p-6 sm:p-7 shadow-[inset_0_1px_0_0_rgba(255,255,255,0.06),0_8px_24px_rgba(0,0,0,0.5)] hover:border-white/20 transition-all duration-300"
+                className="rounded-[24px] border border-white/[0.08] bg-[#0B0B0B] p-4 sm:p-5 shadow-[inset_0_1px_0_0_rgba(255,255,255,0.06),0_8px_24px_rgba(0,0,0,0.5)] hover:border-white/20 transition-all duration-300"
               >
                 <button
                   onClick={() => setOpenIdx(isOpen ? null : idx)}
                   className="w-full flex items-center justify-between text-left gap-4 focus:outline-none cursor-pointer"
                   aria-expanded={isOpen}
                 >
-                  <span className="font-serif text-xl sm:text-2xl font-normal text-white">
+                  <span className="font-serif text-xl sm:text-xl font-normal text-white">
                     {faq.q}
                   </span>
                   <div
-                    className={`h-9 w-9 rounded-full bg-white/[0.04] border border-white/[0.08] flex items-center justify-center shrink-0 text-neutral-400 transition-all duration-300 ${
-                      isOpen
-                        ? "rotate-180 text-[#FF4500] bg-[#FF4500]/15 border-[#FF4500]/30 shadow-[0_0_12px_rgba(255,69,0,0.3)]"
-                        : "hover:text-white hover:border-white/20"
-                    }`}
+                    className={`h-9 w-9 rounded-full bg-white/[0.04] border border-white/[0.08] flex items-center justify-center shrink-0 text-neutral-400 transition-all duration-300 ${isOpen
+                      ? "rotate-180 text-[#FF4500] bg-[#FF4500]/15 border-[#FF4500]/30 shadow-[0_0_12px_rgba(255,69,0,0.3)]"
+                      : "hover:text-white hover:border-white/20"
+                      }`}
                   >
                     <ChevronDown className="h-4 w-4" />
                   </div>

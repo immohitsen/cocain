@@ -1,4 +1,3 @@
-import React from "react";
 import { PortfolioData } from "@/lib/schema";
 import { MapPin, Mail, ExternalLink, ArrowUpRight, Award, GraduationCap, Briefcase, Sparkles } from "lucide-react";
 
@@ -370,7 +369,7 @@ export function BentoTemplate({ data }: TemplateProps) {
         {/* Bento Footer */}
         <footer className="pt-12 pb-6 flex items-center justify-between text-xs text-gray-400 font-mono">
           <span>{profile.fullName}</span>
-          <span>Built with Folio Bento</span>
+          <span>Built with Cocain Bento</span>
         </footer>
       </div>
     </div>

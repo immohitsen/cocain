@@ -8,15 +8,12 @@
     "start": "next start",
     "lint": "eslint app lib components tests",
     "typecheck": "tsc --noEmit",
-    "test": "tsx tests/schema.test.ts && tsx tests/templates.test.tsx"
+    "test": "tsx --tsconfig tsconfig.test.json tests/schema.test.ts && tsx --tsconfig tsconfig.test.json tests/templates.test.tsx"
   },
   "dependencies": {
     "@supabase/ssr": "^0.5.2",
     "@supabase/supabase-js": "^2.48.1",
     "@tabler/icons-react": "^3.53.0",
-    "@tsparticles/engine": "^4.6.0",
-    "@tsparticles/react": "^4.6.0",
-    "@tsparticles/slim": "^4.6.0",
     "class-variance-authority": "^0.7.1",
     "clsx": "^2.1.1",
     "lucide-react": "^0.475.0",

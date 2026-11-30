@@ -1,7 +1,8 @@
 "use client";
 
-import React, { useState, useEffect, useRef } from "react";
+import { useState, useEffect } from "react";
 import Link from "next/link";
+import Image from "next/image";
 import { motion, useScroll, useTransform, useReducedMotion } from "motion/react";
 import { Navbar } from "@/components/landing/Navbar";
 import { ResumeMorphDemo } from "@/components/landing/ResumeMorphDemo";
@@ -12,17 +13,7 @@ import { Faq } from "@/components/landing/Faq";
 import { Button } from "@/components/ui/button";
 import { BackgroundCubesGrid } from "@/components/ui/background-cubes-grid";
 
-import {
-  Sparkles,
-  ArrowRight,
-  UploadCloud,
-  Star,
-  ExternalLink,
-  ChevronDown,
-  Check,
-  Shield,
-  Zap,
-} from "lucide-react";
+import { Sparkles, ArrowRight, UploadCloud, Star, ExternalLink, ChevronDown, Check, Shield, Zap } from "lucide-react";
 
 export default function IntegratedLandingPage() {
   const shouldReduceMotion = useReducedMotion();
@@ -44,9 +35,6 @@ export default function IntegratedLandingPage() {
 
   return (
     <div className="min-h-screen bg-[#050505] text-white selection:bg-[#FF4500] selection:text-white relative overflow-x-hidden font-sans">
-      {/* Global Grain/Noise Overlay */}
-      <div className="noise-overlay" />
-
       {/* ====================================================================== */}
       {/* UNIFIED YC-GRADE FLOATING NAVBAR                                       */}
       {/* ====================================================================== */}
@@ -80,13 +68,15 @@ export default function IntegratedLandingPage() {
         {/* Floating Surrealist Hand Left (Prominently visible framing mobile & desktop) */}
         {!shouldReduceMotion && (
           <div className="absolute left-[-14%] top-[-5%] sm:left-[-5%] sm:top-[-10%] md:top-[-15%] w-[62vw] sm:w-[48vw] md:w-[40vw] max-w-[800px] z-10 pointer-events-none opacity-85 sm:opacity-90 drop-shadow-[0_20px_50px_rgba(0,0,0,0.85)] animate-float-left will-change-transform transform-gpu">
-            {/* eslint-disable-next-line @next/next/no-img-element */}
-            <img
-              src="https://framerusercontent.com/images/KNhiA5A2ykNYqNkj04Hk6BVg5A.png?width=1540&height=1320"
-              alt="Hand Reaching"
+            <Image
+              src="/hand-reaching.png"
+              alt=""
+              aria-hidden="true"
+              width={1540}
+              height={1320}
+              priority
+              sizes="(max-width: 640px) 62vw, (max-width: 768px) 48vw, 40vw"
               className="w-full h-auto object-contain"
-              loading="eager"
-              decoding="async"
             />
           </div>
         )}
@@ -94,13 +84,15 @@ export default function IntegratedLandingPage() {
         {/* Floating Surrealist Hand Right (Prominently visible framing mobile & desktop) */}
         {!shouldReduceMotion && (
           <div className="absolute right-[-14%] bottom-[-5%] sm:right-[-5%] sm:bottom-[-6%] md:bottom-[-5%] w-[58vw] sm:w-[44vw] md:w-[35vw] max-w-[700px] z-10 pointer-events-none opacity-85 sm:opacity-90 drop-shadow-[0_20px_50px_rgba(0,0,0,0.85)] animate-float-right will-change-transform transform-gpu">
-            {/* eslint-disable-next-line @next/next/no-img-element */}
-            <img
-              src="https://framerusercontent.com/images/X89VFCABCEjjZ4oLGa3PjbOmsA.png?width=1542&height=1002"
-              alt="Hand Receiving"
+            <Image
+              src="/hand-receiving.png"
+              alt=""
+              aria-hidden="true"
+              width={1542}
+              height={1002}
+              priority
+              sizes="(max-width: 640px) 58vw, (max-width: 768px) 44vw, 35vw"
               className="w-full h-auto object-contain"
-              loading="eager"
-              decoding="async"
             />
           </div>
         )}
@@ -218,70 +210,9 @@ export default function IntegratedLandingPage() {
           }}
         />
 
-        {/* ------------------------------------------------------------------ */}
-        {/* CORNER MOTION ARTWORK 1: Top-Right Kinetic Orbital Wireframe Rings  */}
-        {/* ------------------------------------------------------------------ */}
-        <div className="absolute -top-12 -right-12 sm:-top-8 sm:-right-8 w-48 h-48 sm:w-64 sm:h-64 pointer-events-none select-none">
-          <div className="relative w-full h-full flex items-center justify-center">
-            {/* Outer rotating dashed ring */}
-            <div className="absolute inset-0 rounded-full border border-dashed border-[#121214]/20 animate-[spin_40s_linear_infinite]" />
-            {/* Middle counter-rotating ring with terracotta ember */}
-            <div className="absolute inset-5 rounded-full border border-[#FF4500]/30 animate-[spin_24s_linear_infinite_reverse]">
-              <span className="absolute top-0 left-1/2 -translate-x-1/2 -translate-y-1/2 h-2 w-2 rounded-full bg-[#FF4500] shadow-[0_0_8px_#FF4500]" />
-            </div>
-            {/* Inner kinetic core */}
-            <div className="absolute inset-12 rounded-full border border-[#121214]/15 bg-white/40 backdrop-blur-sm flex items-center justify-center shadow-sm">
-              <span className="font-mono text-[9px] uppercase tracking-widest text-[#121214]/70 font-semibold">
-                NEW GEN
-              </span>
-            </div>
-          </div>
-        </div>
-
-        {/* ------------------------------------------------------------------ */}
-        {/* CORNER MOTION ARTWORK 2: Bottom-Left Kinetic Coordinate Badge       */}
-        {/* ------------------------------------------------------------------ */}
-        <div className="absolute -bottom-8 -left-8 sm:-bottom-4 sm:-left-4 w-40 h-40 sm:w-52 sm:h-52 pointer-events-none select-none opacity-85">
-          <div className="relative w-full h-full flex items-center justify-center animate-float-left will-change-transform">
-            <div className="absolute inset-4 rounded-3xl border border-[#121214]/15 rotate-6" />
-            <div className="absolute inset-4 rounded-3xl border border-[#FF4500]/30 -rotate-3 bg-white/30 backdrop-blur-sm" />
-            <div className="flex flex-col items-center gap-1 z-10">
-              <span className="font-mono text-[9px] tracking-widest text-[#121214]/60 uppercase">
-                [ 2026 // LIVE ]
-              </span>
-              <span className="flex items-center gap-1 text-[9px] font-mono text-[#FF4500]">
-                <span className="h-1 w-1 rounded-full bg-[#FF4500] animate-ping" />
-                VERIFIED
-              </span>
-            </div>
-          </div>
-        </div>
-
-        {/* Framing Architectural Crosshairs */}
-        <div className="absolute top-6 left-6 font-mono text-[10px] text-[#121214]/30 pointer-events-none select-none hidden sm:block">
-          + 01 // ORIGIN
-        </div>
-        <div className="absolute bottom-6 right-6 font-mono text-[10px] text-[#121214]/30 pointer-events-none select-none hidden sm:block">
-          + 02 // CRAFT
-        </div>
-
         <div className="container mx-auto px-6 max-w-6xl relative z-10">
           {/* Badge & Top Meta */}
-          <motion.div
-            initial={{ opacity: 0, y: 15 }}
-            whileInView={{ opacity: 1, y: 0 }}
-            viewport={{ once: true, margin: "-60px" }}
-            transition={{ duration: 0.6, ease: "easeOut" }}
-            className="flex items-center justify-between gap-4 pb-6 mb-10 sm:mb-14 border-b border-[#121214]/10"
-          >
-            {/* <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-[#121214]/[0.05] border border-[#121214]/10 text-[#121214] font-mono text-xs uppercase tracking-widest">
-              <span className="h-1.5 w-1.5 rounded-full bg-[#FF4500]" />
-              The New Generation
-            </div> */}
-            <span className="font-mono text-xs text-[#5A5854] tracking-wider uppercase hidden sm:inline">
-              Built by operators who just lived the grind
-            </span>
-          </motion.div>
+
 
           {/* Main Punchy Display Headline */}
           <motion.div
@@ -295,7 +226,7 @@ export default function IntegratedLandingPage() {
               Built by people who just entered the industry and <span className="italic font-light text-[#FF4500]">know the game</span>.
             </h2>
             <p className="text-base sm:text-lg text-[#5A5854] font-normal leading-relaxed">
-              We just lived through the modern hiring grind. Traditional 2-page Word documents and bloated website builders failed us. Here is what modern recruiters actually decide on.
+              We just lived through the modern hiring grind. Traditional 2-page Word documents and bloated website builders failed us. Here is what modern recruiters decide on.
             </p>
           </motion.div>
 
@@ -362,7 +293,7 @@ export default function IntegratedLandingPage() {
                 </div>
 
                 <h3 className="font-serif text-2xl sm:text-3xl text-[#121214] font-normal mb-3">
-                  One live link. Instant credibility.
+                  One live link recruiters can open anywhere.
                 </h3>
                 <p className="text-sm text-[#5A5854] leading-relaxed mb-6">
                   High-contrast typography, interactive project links, and quantifiable outcomes. Paced for hiring managers opening links on their iPhone between meetings.
@@ -421,9 +352,9 @@ export default function IntegratedLandingPage() {
       {/* ====================================================================== */}
       {/* TEMPLATE MARKETPLACE SHOWCASE                                          */}
       {/* ====================================================================== */}
-      <div className="border-t border-white/[0.06] smooth-section">
+      {/* <div className="border-t border-white/[0.06] smooth-section">
         <TemplateShowcase />
-      </div>
+      </div> */}
 
       {/* ====================================================================== */}
       {/* PRICING (FREE / PRO)                                                   */}
@@ -440,43 +371,83 @@ export default function IntegratedLandingPage() {
       </div>
 
       {/* ====================================================================== */}
-      {/* FINAL CALL TO ACTION                                                   */}
+      {/* FINAL CALL TO ACTION: Soft-Focus Background + Minimal Glass Bar         */}
       {/* ====================================================================== */}
-      <section className="py-32 relative bg-[#050505] border-t border-white/[0.06] overflow-hidden smooth-section">
-        {/* Glow backdrop */}
-        <div className="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-[600px] h-[350px] bg-[#FF4500]/10 blur-[120px] rounded-full pointer-events-none" />
+      <section className="relative isolate w-full overflow-hidden border-t border-white/[0.06] bg-[#050505] smooth-section">
+        <div className="relative min-h-[34rem] w-full overflow-hidden bg-[#050505] sm:min-h-[38rem]">
+          {/* Layer 1: Base image — soft-focus, desaturated toward the page black */}
+          <Image
+            src="/bg-img.jpg"
+            alt=""
+            aria-hidden="true"
+            fill
+            priority
+            sizes="100vw"
+            className="scale-[1] object-cover object-center blur-[0px] brightness-[1] contrast-[0.92] saturate-[1.15]"
+          />
 
-        <div className="container mx-auto px-6 max-w-4xl text-center relative z-10 space-y-8">
-          <div className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-[#FF4500]/10 border border-[#FF4500]/25 text-[#FF4500] font-mono text-xs uppercase tracking-widest">
-            <span className="h-1.5 w-1.5 rounded-full bg-[#FF4500]" />
-            Launch in minutes
+          {/* Layer 2: Bloom — blurred, brightened copy screened back over the base.
+              This is the diffusion/Pro-Mist look: highlights bleed, shadows stay put. */}
+          <div className="pointer-events-none absolute inset-0 mix-blend-screen animate-dreamy-bloom select-none">
+            <Image
+              src="/bg-img.jpg"
+              alt=""
+              aria-hidden="true"
+              fill
+              sizes="100vw"
+              className="scale-[1] object-cover object-center blur-[10px] brightness-[1.25] saturate-[1.2]"
+            />
           </div>
 
-          <h2 className="text-4xl md:text-6xl font-serif text-white font-normal tracking-tight leading-tight">
-            Your career deserves more than <br />
-            <span className="italic font-light text-neutral-300">a flat PDF attachment</span>.
-          </h2>
+          {/* Layer 4: Vignette — pulls the corners into the page black */}
+          <div className="pointer-events-none absolute inset-0 bg-[radial-gradient(ellipse_at_center,transparent_30%,rgba(5,5,5,0.8)_100%)]" />
 
-          <p className="text-base md:text-lg text-neutral-400 max-w-xl mx-auto font-light leading-relaxed">
-            Generate your personal website today. Edit any section in real time, pick your template, and publish your permanent live link.
-          </p>
+          {/* Layer 5: Ambient brand glow, centred behind the headline */}
+          <div className="pointer-events-none absolute left-1/2 top-1/2 h-[250px] w-[600px] -translate-x-1/2 -translate-y-1/2 rounded-full bg-[#FF4500]/15 blur-[130px]" />
 
-          <div className="pt-4 flex flex-col sm:flex-row items-center justify-center gap-4">
-            <Link href="/new" className="group relative inline-flex items-center justify-center">
-              <div className="absolute -inset-1 rounded-full bg-[#FF4500] opacity-40 blur-lg transition duration-500 group-hover:opacity-80 group-hover:blur-xl" />
-              <div className="relative flex items-center gap-3 rounded-full bg-gradient-to-b from-[#FF5514] via-[#FF4500] to-[#DF3B00] px-8 py-4 text-sm md:text-base font-semibold text-white shadow-[0_1px_2px_rgba(0,0,0,0.6),inset_0_1px_1px_rgba(255,255,255,0.45)] transition-all duration-200 group-hover:scale-[1.02] group-hover:shadow-[0_12px_35px_rgba(255,69,0,0.45),inset_0_1px_1px_rgba(255,255,255,0.55)] active:scale-[0.98]">
-                <span>Build your portfolio</span>
-                <ArrowRight className="h-4 w-4 transition-transform duration-200 group-hover:translate-x-1" />
+          {/* Layer 6: Radial light-trap — darkens only where the copy sits, so the
+              image stays bright everywhere else (instead of a flat full-frame scrim) */}
+          <div className="pointer-events-none absolute left-1/2 top-1/2 h-[420px] w-[860px] max-w-[95vw] -translate-x-1/2 -translate-y-1/2 bg-[radial-gradient(ellipse_at_center,rgba(5,5,5,0.72)_0%,rgba(5,5,5,0.45)_45%,transparent_72%)]" />
+
+          {/* Layer 7: Film grain — texture, and it dithers the banding that the
+              blur + dark gradients produce on 8-bit displays */}
+          <div className="grain-layer pointer-events-none absolute inset-0 select-none" />
+
+          {/* Content: Clean Centered Typography + Single Sleek Glass Bar */}
+          <div className="relative z-10 flex min-h-[34rem] items-center justify-center px-4 py-28 sm:min-h-[38rem] sm:py-36">
+            <div className="mx-auto max-w-2xl space-y-7 text-center">
+              <div className="space-y-3">
+                <h2 className="font-serif text-3xl font-normal leading-[1.15] tracking-tight text-white sm:text-4xl md:text-5xl">
+                  Your career deserves more than{" "}
+                  <span className="italic font-light text-white/95">
+                    a flat PDF.
+                  </span>
+                </h2>
+
+                <p className="mx-auto max-w-md text-sm font-light leading-relaxed text-neutral-300 sm:text-base">
+                  Generate and publish your personal website in under 5 minutes.
+                </p>
               </div>
-            </Link>
 
-            <Link
-              href="/preview"
-              className="group relative flex items-center gap-2.5 rounded-full border border-white/[0.12] bg-[#0c0c0e]/80 px-7 py-4 text-sm md:text-base font-medium text-neutral-300 backdrop-blur-xl transition-all duration-200 hover:border-white/30 hover:bg-white/[0.08] hover:text-white active:scale-[0.98] shadow-[inset_0_1px_0_0_rgba(255,255,255,0.06)]"
-            >
-              <span>Explore templates</span>
-              <span className="text-neutral-500 transition-colors duration-200 group-hover:text-neutral-200">↗</span>
-            </Link>
+              <div className="inline-flex flex-col items-center gap-3 rounded-full border border-white/[0.16] border-t-white/[0.30] bg-white/[0.06] p-2 shadow-[0_16px_40px_rgba(0,0,0,0.55),inset_0_1px_0_0_rgba(255,255,255,0.22)] backdrop-blur-xl backdrop-saturate-150 sm:flex-row sm:p-2.5">
+                <Link href="/new">
+                  <Button className="h-12 rounded-full bg-[#FF4500] px-7 text-sm font-semibold text-white shadow-[0_8px_25px_rgba(255,69,0,0.4),inset_0_1px_1px_rgba(255,255,255,0.35)] transition-all duration-200 hover:scale-[1.02] hover:bg-[#FF5514] active:scale-[0.98]">
+                    <span>Build your portfolio</span>
+                    <ArrowRight className="ml-2 h-4 w-4" />
+                  </Button>
+                </Link>
+
+                <Link href="/templates">
+                  <Button
+                    variant="ghost"
+                    className="h-12 rounded-full border border-white/10 bg-white/[0.04] px-6 text-sm font-medium text-neutral-200 transition-all duration-200 hover:border-white/25 hover:bg-white/[0.08] hover:text-white"
+                  >
+                    <span>Explore templates</span>
+                    <span className="ml-1.5 text-neutral-400">↗</span>
+                  </Button>
+                </Link>
+              </div>
+            </div>
           </div>
         </div>
       </section>

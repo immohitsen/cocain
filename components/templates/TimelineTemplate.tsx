@@ -1,6 +1,5 @@
-import React from "react";
 import { PortfolioData } from "@/lib/schema";
-import { MapPin, Mail, ExternalLink, ArrowUpRight, Calendar, Briefcase, GraduationCap, Award, CheckCircle } from "lucide-react";
+import { MapPin, Mail, ExternalLink, ArrowUpRight, Briefcase, GraduationCap, Award } from "lucide-react";
 
 interface TemplateProps {
   data: PortfolioData;
@@ -351,7 +350,7 @@ export function TimelineTemplate({ data }: TemplateProps) {
         {/* Timeline Footer */}
         <footer className="pt-12 pb-6 border-t border-gray-200 flex items-center justify-between text-xs text-gray-400 font-mono">
           <span>{profile.fullName}</span>
-          <span>Folio Timeline Edition</span>
+          <span>Cocain Timeline Edition</span>
         </footer>
       </div>
     </div>

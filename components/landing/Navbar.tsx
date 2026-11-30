@@ -1,8 +1,8 @@
 "use client";
 
-import React, { useState, useEffect } from "react";
+import { useState, useEffect } from "react";
 import Link from "next/link";
-import { ArrowRight, Menu, X, Sparkles } from "lucide-react";
+import { ArrowRight, Menu, X } from "lucide-react";
 
 export function Navbar() {
   const [isScrolled, setIsScrolled] = useState(false);
@@ -124,8 +124,8 @@ export function Navbar() {
           >
             Philosophy
           </a>
-          <a
-            href="#templates"
+          <Link
+            href="/templates"
             className={`transition-colors duration-200 ${
               isLightSection
                 ? "text-[#121214]/80 hover:text-black"
@@ -133,7 +133,7 @@ export function Navbar() {
             }`}
           >
             Templates
-          </a>
+          </Link>
           <a
             href="#pricing"
             className={`transition-colors duration-200 ${
@@ -195,7 +195,7 @@ export function Navbar() {
           <nav className="flex flex-col space-y-3.5 text-sm font-medium text-neutral-300 font-mono text-xs uppercase tracking-wider">
             <a href="#how-it-works" onClick={() => setMobileMenuOpen(false)} className="hover:text-white">Process</a>
             <a href="#works" onClick={() => setMobileMenuOpen(false)} className="hover:text-white">Philosophy</a>
-            <a href="#templates" onClick={() => setMobileMenuOpen(false)} className="hover:text-white">Templates</a>
+            <Link href="/templates" onClick={() => setMobileMenuOpen(false)} className="hover:text-white">Templates</Link>
             <a href="#pricing" onClick={() => setMobileMenuOpen(false)} className="hover:text-white">Pricing</a>
             <a href="#faq" onClick={() => setMobileMenuOpen(false)} className="hover:text-white">FAQ</a>
             <Link href="/preview" onClick={() => setMobileMenuOpen(false)} className="text-[#FF4500] hover:text-[#FF6520]">

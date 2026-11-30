@@ -1,10 +1,10 @@
 "use client";
 
-import React, { useState } from "react";
+import { useState } from "react";
 import { Extra, ExtraType } from "@/lib/schema";
 import { Input } from "@/components/ui/input";
 import { Button } from "@/components/ui/button";
-import { Plus, Trash2, Award, ChevronDown, ChevronUp, ExternalLink, Bookmark } from "lucide-react";
+import { Plus, Trash2, Award, ChevronDown, ChevronUp } from "lucide-react";
 
 interface ExtrasFormProps {
   data: Extra[];

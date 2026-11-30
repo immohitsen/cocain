@@ -1,32 +1,11 @@
 "use client";
 
-import React, { useState } from "react";
+import { useState } from "react";
 import Link from "next/link";
 import { PortfolioData } from "@/lib/schema";
-import {
-  elenaPortfolioData,
-  marcusPortfolioData,
-  priyaPortfolioData,
-  samplePortfolios,
-  SamplePortfolio,
-} from "@/lib/mock-data";
+import { elenaPortfolioData, marcusPortfolioData, priyaPortfolioData, samplePortfolios, SamplePortfolio } from "@/lib/mock-data";
 import { TemplateRenderer } from "@/components/templates/TemplateRenderer";
-import { Button } from "@/components/ui/button";
-import { Badge } from "@/components/ui/badge";
-import {
-  Layout,
-  Grid,
-  Clock,
-  Smartphone,
-  Tablet,
-  Monitor,
-  Palette,
-  ArrowLeft,
-  Eye,
-  Sliders,
-  Check,
-  RotateCcw,
-} from "lucide-react";
+import { Layout, Grid, Clock, Smartphone, Tablet, Monitor, Palette, ArrowLeft, Eye, Sliders, Check, RotateCcw } from "lucide-react";
 
 const ACCENT_COLORS = [
   { name: "Terracotta", hex: "#C85A32" },

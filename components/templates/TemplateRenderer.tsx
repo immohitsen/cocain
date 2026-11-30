@@ -1,4 +1,3 @@
-import React from "react";
 import { PortfolioData } from "@/lib/schema";
 import { QuietTemplate } from "./QuietTemplate";
 import { BentoTemplate } from "./BentoTemplate";

@@ -1,9 +1,8 @@
 "use client";
 
-import React from "react";
 import { PortfolioData } from "@/lib/schema";
 import { TemplateRenderer } from "@/components/templates/TemplateRenderer";
-import { Globe, RefreshCw, Smartphone, Tablet, Monitor } from "lucide-react";
+import { Globe } from "lucide-react";
 
 interface PreviewPaneProps {
   data: PortfolioData;

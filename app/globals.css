@@ -87,23 +87,45 @@
   will-change: transform;
 }
 
+/* Film grain: self-contained feTurbulence tile, no network dependency.
+   Plain opacity (no mix-blend) because on a near-black base, overlay/soft-light
+   collapse toward black and the grain disappears. */
+.grain-layer {
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='180' height='180'%3E%3Cfilter id='grain'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.85' numOctaves='3' stitchTiles='stitch'/%3E%3CfeColorMatrix type='saturate' values='0'/%3E%3C/filter%3E%3Crect width='180' height='180' filter='url(%23grain)'/%3E%3C/svg%3E");
+  background-repeat: repeat;
+  opacity: 0.055;
+}
+
+/* Dreamy bloom: an extremely slow highlight breathe on the blurred CTA copy.
+   Opacity-only + transform so it stays on the compositor. */
+@keyframes dreamy-bloom {
+  0%, 100% { opacity: 0.42; transform: scale(1) translateZ(0); }
+  50%      { opacity: 0.66; transform: scale(1.04) translateZ(0); }
+}
+
+.animate-dreamy-bloom {
+  opacity: 0.42;
+  animation: dreamy-bloom 20s ease-in-out infinite;
+  backface-visibility: hidden;
+  will-change: opacity, transform;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .animate-dreamy-bloom {
+    animation: none;
+    opacity: 0.52;
+  }
+
+  .animate-float-left,
+  .animate-float-right {
+    animation: none;
+  }
+}
+
 /* Content visibility optimization: skips offscreen paint/layout until near viewport */
 .smooth-section {
   content-visibility: auto;
   contain-intrinsic-size: 1px 750px;
-}
-
-/* High-craft radial glow */
-.yc-glow-orange {
-  background: radial-gradient(circle at 50% 50%, rgba(255, 69, 0, 0.15) 0%, rgba(5, 5, 5, 0) 70%);
-}
-
-.yc-glow-card {
-  box-shadow: 0 0 0 1px rgba(255, 255, 255, 0.08), 0 20px 40px -15px rgba(0, 0, 0, 0.7);
-}
-
-.yc-glow-card-hover:hover {
-  box-shadow: 0 0 0 1px rgba(255, 69, 0, 0.35), 0 25px 50px -12px rgba(255, 69, 0, 0.12);
 }
 
 /* Luminous text glow */

@@ -1,6 +1,5 @@
 "use client";
 
-import React from "react";
 import Link from "next/link";
 import { Check, ArrowRight } from "lucide-react";
 import { Button } from "@/components/ui/button";
@@ -81,11 +80,11 @@ export function Pricing() {
             Transparent Pricing
           </div>
           <h2 className="font-serif text-4xl sm:text-5xl lg:text-6xl font-normal tracking-tight text-white leading-tight">
-            One month free. <br className="hidden sm:inline" />
-            <span className="italic font-light text-[#FF4500]">Simple pricing</span> after.
+            One month free, <br className="hidden sm:inline" />
+            <span className="italic font-light text-[#FF4500]">then simple pricing</span>.
           </h2>
           <p className="text-base sm:text-lg text-neutral-400 leading-relaxed font-light">
-            Every account starts with 1 month completely free. All features are identical across plans—choose the duration that fits your career goals.
+            Every account starts with 1 month completely free. All features are identical across plans; choose the duration that fits your career goals.
           </p>
         </div>
 

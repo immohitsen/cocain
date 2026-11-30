@@ -2,19 +2,7 @@
 
 import React from "react";
 import { Settings, TemplateId } from "@/lib/schema";
-import { Badge } from "@/components/ui/badge";
-import {
-  Layout,
-  Grid,
-  Clock,
-  Palette,
-  Eye,
-  EyeOff,
-  ArrowUp,
-  ArrowDown,
-  Check,
-  Type,
-} from "lucide-react";
+import { Layout, Grid, Clock, Palette, Eye, EyeOff, ArrowUp, ArrowDown, Check, Type } from "lucide-react";
 
 interface SettingsFormProps {
   data: Settings;

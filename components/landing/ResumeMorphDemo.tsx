@@ -1,8 +1,7 @@
 "use client";
 
-import React from "react";
 import { Compare } from "@/components/ui/compare";
-import { Globe, FileText, Sparkles, ExternalLink, ArrowRight, ChevronsLeftRight } from "lucide-react";
+import { Globe, Sparkles, ExternalLink, ArrowRight, ChevronsLeftRight } from "lucide-react";
 
 export function ResumeMorphDemo() {
   return (

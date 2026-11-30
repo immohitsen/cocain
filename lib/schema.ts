@@ -2,7 +2,7 @@ import { z } from "zod";
 import { isReservedSlug, SLUG_REGEX } from "./reserved-slugs";
 
 /**
- * Social media platforms supported by Folio
+ * Social media platforms supported by Cocain
  */
 export const SocialPlatformEnum = z.enum([
   "linkedin",

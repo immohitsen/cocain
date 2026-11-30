@@ -1,10 +1,10 @@
 "use client";
 
-import React, { useState } from "react";
+import { useState } from "react";
 import { Experience } from "@/lib/schema";
 import { Input } from "@/components/ui/input";
 import { Button } from "@/components/ui/button";
-import { Plus, Trash2, Sparkles, ChevronDown, ChevronUp, Briefcase } from "lucide-react";
+import { Plus, Trash2, ChevronDown, ChevronUp, Briefcase } from "lucide-react";
 
 interface ExperienceFormProps {
   data: Experience[];

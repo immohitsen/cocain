@@ -1,4 +1,3 @@
-import React from "react";
 import { PortfolioData } from "@/lib/schema";
 import { MapPin, Mail, ExternalLink, ArrowUpRight } from "lucide-react";
 
@@ -301,7 +300,7 @@ export function QuietTemplate({ data }: TemplateProps) {
         <footer className="pt-16 pb-8 border-t border-[#E8E2D8] flex flex-col sm:flex-row items-center justify-between text-xs text-[#8C8377] gap-4">
           <span>{profile.fullName}</span>
           <span className="font-mono text-[11px]">
-            Published with Folio
+            Published with Cocain
           </span>
         </footer>
       </div>

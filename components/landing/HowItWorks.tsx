@@ -1,6 +1,5 @@
 "use client";
 
-import React from "react";
 import { motion, useReducedMotion } from "motion/react";
 import { UploadCloud, Sparkles, Send, CheckCircle } from "lucide-react";
 
@@ -19,7 +18,7 @@ export function HowItWorks() {
     {
       num: "02",
       title: "AI organizes your story in seconds",
-      desc: "Our engine extracts your real experience, projects, and education into clean structured sections. No made-up facts or hallucinations—missing fields stay honest.",
+      desc: "Our engine extracts your real experience, projects, and education into clean structured sections. Missing fields stay blank. Nothing is invented.",
       badge: "Step 2 • Structure",
       icon: Sparkles,
       highlight: "Zero fabrication • Full user review",

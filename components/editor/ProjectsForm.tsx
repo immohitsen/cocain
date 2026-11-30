@@ -1,10 +1,10 @@
 "use client";
 
-import React, { useState } from "react";
+import { useState } from "react";
 import { Project } from "@/lib/schema";
 import { Input } from "@/components/ui/input";
 import { Button } from "@/components/ui/button";
-import { Plus, Trash2, ChevronDown, ChevronUp, FolderGit2, ExternalLink, X } from "lucide-react";
+import { Plus, Trash2, ChevronDown, ChevronUp, FolderGit2, X } from "lucide-react";
 
 interface ProjectsFormProps {
   data: Project[];

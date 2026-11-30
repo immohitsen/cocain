@@ -3,22 +3,11 @@
 import React, { useState } from "react";
 import { useRouter } from "next/navigation";
 import Link from "next/link";
-import {
-  UploadCloud,
-  FileText,
-  Sparkles,
-  ArrowRight,
-  ArrowLeft,
-  Check,
-  User,
-  Briefcase,
-  Layers,
-  CheckCircle2,
-} from "lucide-react";
+import { UploadCloud, FileText, Sparkles, ArrowRight, ArrowLeft, Check, User, Briefcase, Layers, CheckCircle2 } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
 import { elenaPortfolioData } from "@/lib/mock-data";
-import { saveDraftToStorage, loadDraftFromStorage } from "@/lib/draft-storage";
+import { saveDraftToStorage } from "@/lib/draft-storage";
 import { PortfolioData, defaultPortfolioData } from "@/lib/schema";
 
 export default function NewPortfolioPage() {
@@ -206,7 +195,7 @@ export default function NewPortfolioPage() {
                       Upload Resume
                     </h3>
                     <p className="text-xs text-neutral-400 leading-relaxed font-light">
-                      Drop your existing PDF or DOCX file. AI extracts your real story in seconds—no hallucinations.
+                      Drop your existing PDF or DOCX file. AI extracts your real story in seconds, inventing nothing.
                     </p>
                   </div>
 

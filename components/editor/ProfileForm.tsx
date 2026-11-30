@@ -1,10 +1,10 @@
 "use client";
 
-import React, { useState } from "react";
-import { Profile, SocialLink, SocialPlatformEnum, SocialPlatform } from "@/lib/schema";
+import { useState } from "react";
+import { Profile, SocialLink, SocialPlatform } from "@/lib/schema";
 import { Input } from "@/components/ui/input";
 import { Button } from "@/components/ui/button";
-import { Plus, Trash2, Sparkles, User, MapPin, Mail, Globe, Check } from "lucide-react";
+import { Plus, Trash2, Sparkles } from "lucide-react";
 
 interface ProfileFormProps {
   data: Profile;

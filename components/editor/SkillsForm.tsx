@@ -4,7 +4,7 @@ import React, { useState } from "react";
 import { Skill } from "@/lib/schema";
 import { Input } from "@/components/ui/input";
 import { Button } from "@/components/ui/button";
-import { Plus, Trash2, Tag, Layers, Check } from "lucide-react";
+import { Plus, Trash2, Tag } from "lucide-react";
 
 interface SkillsFormProps {
   data: Skill[];
