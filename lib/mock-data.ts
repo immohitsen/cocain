@@ -1,3 +1,4 @@
+import { DEFAULT_TEMPLATE_ID } from "@/components/templates/ids";
 import { PortfolioData, defaultPortfolioData } from "./schema";
 
 export const elenaPortfolioData: PortfolioData = defaultPortfolioData;
@@ -68,7 +69,8 @@ export const marcusPortfolioData: PortfolioData = {
     },
   ],
   settings: {
-    template: "bento",
+    template: DEFAULT_TEMPLATE_ID,
+    theme: "system",
     accentColor: "#2563EB",
     fontPair: "modern",
     sectionOrder: ["projects", "experience", "skills", "education", "extras"],
@@ -139,7 +141,8 @@ export const priyaPortfolioData: PortfolioData = {
     },
   ],
   settings: {
-    template: "timeline",
+    template: DEFAULT_TEMPLATE_ID,
+    theme: "system",
     accentColor: "#059669",
     fontPair: "editorial",
     sectionOrder: ["experience", "education", "projects", "skills", "extras"],

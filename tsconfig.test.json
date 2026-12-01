@@ -1,6 +1,11 @@
 {
   "extends": "./tsconfig.json",
   "compilerOptions": {
-    "jsx": "react-jsx"
+    "jsx": "react-jsx",
+    "paths": {
+      "@/*": ["./*"],
+      "next/font/local": ["./tests/stubs/next-font-local.ts"],
+      "next/image": ["./tests/stubs/next-image.tsx"]
+    }
   }
 }

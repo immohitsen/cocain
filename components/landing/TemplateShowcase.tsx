@@ -7,6 +7,8 @@ import { Button } from "@/components/ui/button";
 import { TemplateRenderer } from "@/components/templates/TemplateRenderer";
 import { elenaPortfolioData } from "@/lib/mock-data";
 import { TemplateId } from "@/lib/schema";
+import { AVAILABLE_TEMPLATES, getTemplate } from "@/components/templates/registry";
+import { DEFAULT_TEMPLATE_ID } from "@/components/templates/ids";
 
 /**
  * app-frame: the product big — the list of templates beside the open one,
@@ -14,20 +16,14 @@ import { TemplateId } from "@/lib/schema";
  * TemplateRenderer on real PortfolioData, so it can never drift from
  * what the editor actually ships.
  */
-const TEMPLATES: {
-  id: TemplateId;
-  name: string;
-  for: string;
-  ground: string;
-}[] = [
-  { id: "quiet", name: "Quiet", for: "Writers, consultants, marketers", ground: "#FAF7F2" },
-  { id: "bento", name: "Bento", for: "Designers and product managers", ground: "#F6F6F8" },
-  { id: "timeline", name: "Timeline", for: "Finance, ops and HR", ground: "#FBFBFA" },
-];
+/** Spelled-out count so the headline follows the registry instead of a hardcoded word. */
+const COUNT_WORDS = ["no", "one", "two", "three", "four", "five", "six", "seven", "eight", "nine"];
+const countWord = (n: number) => COUNT_WORDS[n] ?? String(n);
 
 export function TemplateShowcase() {
-  const [active, setActive] = useState<TemplateId>("quiet");
-  const current = TEMPLATES.find((t) => t.id === active) ?? TEMPLATES[0];
+  const [active, setActive] = useState<TemplateId>(DEFAULT_TEMPLATE_ID);
+  const current = getTemplate(active);
+  const count = AVAILABLE_TEMPLATES.length;
 
   const data = {
     ...elenaPortfolioData,
@@ -44,12 +40,15 @@ export function TemplateShowcase() {
           <h2 className="font-serif text-4xl sm:text-5xl lg:text-6xl font-normal tracking-tight text-white leading-[1.08]">
             Your work, in{" "}
             <span className="whitespace-nowrap">
-              <span className="italic font-light text-[#FF4500]">three layouts</span>.
+              <span className="italic font-light text-[#FF4500]">
+                {countWord(count)} layout{count === 1 ? "" : "s"}
+              </span>.
             </span>
           </h2>
           <p className="text-base sm:text-lg text-neutral-400 font-light leading-relaxed">
-            Switch whenever you like. Your facts stay exactly as you wrote them; only the
-            reading changes.
+            {count > 1
+              ? "Switch whenever you like. Your facts stay exactly as you wrote them; only the reading changes."
+              : "Built to be read in seconds, on a phone, by someone who opened twenty other links today."}
           </p>
         </div>
 
@@ -82,7 +81,7 @@ export function TemplateShowcase() {
               aria-label="Portfolio templates"
               className="lg:w-[260px] shrink-0 flex lg:flex-col border-b lg:border-b-0 lg:border-r border-white/[0.07] overflow-x-auto"
             >
-              {TEMPLATES.map((t) => {
+              {AVAILABLE_TEMPLATES.map((t) => {
                 const on = t.id === active;
                 return (
                   <button
@@ -108,7 +107,7 @@ export function TemplateShowcase() {
                       {t.name}
                     </span>
                     <span className="hidden lg:block text-[11px] leading-snug text-neutral-500 mt-1">
-                      {t.for}
+                      {t.audience}
                     </span>
                   </button>
                 );

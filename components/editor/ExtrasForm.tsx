@@ -207,6 +207,47 @@ export function ExtrasForm({ data, onChange }: ExtrasFormProps) {
 
                       <div className="space-y-1.5">
                         <label className="text-xs font-semibold uppercase tracking-wider text-ink-muted">
+                          Location
+                        </label>
+                        <Input
+                          value={item.location || ""}
+                          onChange={(e) =>
+                            handleUpdate(item.id, { location: e.target.value })
+                          }
+                          placeholder="e.g. IIT BHU"
+                        />
+                      </div>
+
+                      <div className="space-y-1.5">
+                        <label className="text-xs font-semibold uppercase tracking-wider text-ink-muted">
+                          Logo / Image URL
+                        </label>
+                        <Input
+                          value={item.imageUrl || ""}
+                          onChange={(e) =>
+                            handleUpdate(item.id, { imageUrl: e.target.value })
+                          }
+                          placeholder="https://... or /badge.png"
+                        />
+                      </div>
+
+                      <div className="space-y-1.5 sm:col-span-2">
+                        <label className="text-xs font-semibold uppercase tracking-wider text-ink-muted">
+                          Description
+                        </label>
+                        <textarea
+                          rows={2}
+                          value={item.description || ""}
+                          onChange={(e) =>
+                            handleUpdate(item.id, { description: e.target.value })
+                          }
+                          placeholder="What it was and what you did..."
+                          className="w-full rounded-2xl border border-border bg-card p-3 text-xs text-foreground shadow-subtle placeholder:text-ink-faint focus:outline-none focus:ring-2 focus:ring-terracotta-500 leading-relaxed"
+                        />
+                      </div>
+
+                      <div className="space-y-1.5">
+                        <label className="text-xs font-semibold uppercase tracking-wider text-ink-muted">
                           Credential / Article Link
                         </label>
                         <Input

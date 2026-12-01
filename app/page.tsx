@@ -200,7 +200,7 @@ export default function IntegratedLandingPage() {
       {/* ====================================================================== */}
       {/* EDITORIAL GALLERY: The New Generation (Philosophy & Origins)          */}
       {/* ====================================================================== */}
-      <section id="works" data-theme="light" className="py-24 sm:py-32 relative bg-[#FAF9F6] text-[#121214] border-y border-[#121214]/10 smooth-section overflow-hidden selection:bg-[#FF4500] selection:text-white">
+      <section id="works" data-theme="light" className="py-20 sm:py-24 relative bg-[#FAF9F6] text-[#121214] border-y border-[#121214]/10 smooth-section overflow-hidden selection:bg-[#FF4500] selection:text-white">
         {/* Subtle architectural background grid */}
         <div
           className="absolute inset-0 opacity-[0.035] pointer-events-none"
@@ -210,135 +210,99 @@ export default function IntegratedLandingPage() {
           }}
         />
 
-        <div className="container mx-auto px-6 max-w-6xl relative z-10">
-          {/* Badge & Top Meta */}
-
-
-          {/* Main Punchy Display Headline */}
+        <div className="container mx-auto px-6 max-w-5xl relative z-10">
+          {/* Header — two lines, one lead */}
           <motion.div
-            initial={{ opacity: 0, y: 20 }}
+            initial={{ opacity: 0, y: 16 }}
             whileInView={{ opacity: 1, y: 0 }}
             viewport={{ once: true, margin: "-60px" }}
-            transition={{ duration: 0.7, ease: "easeOut" }}
-            className="mb-12 sm:mb-16 max-w-3xl"
+            transition={{ duration: 0.6, ease: "easeOut" }}
+            className="mb-10 sm:mb-12 max-w-2xl"
           >
-            <h2 className="text-3xl sm:text-5xl lg:text-6xl font-serif text-[#121214] font-normal leading-[1.12] tracking-tight mb-4">
-              Built by people who just entered the industry and <span className="italic font-light text-[#FF4500]">know the game</span>.
+            <h2 className="text-3xl sm:text-4xl lg:text-5xl font-serif text-[#121214] font-normal leading-[1.1] tracking-tight mb-3">
+              Built by people who just entered the industry and{" "}
+              <span className="italic font-light text-[#FF4500]">know the game</span>.
             </h2>
-            <p className="text-base sm:text-lg text-[#5A5854] font-normal leading-relaxed">
-              We just lived through the modern hiring grind. Traditional 2-page Word documents and bloated website builders failed us. Here is what modern recruiters decide on.
+            <p className="text-base text-[#5A5854] leading-relaxed">
+              We lived through the hiring grind ourselves. Your site is live in under
+              five minutes, with no hosting bill and nothing to maintain.
             </p>
           </motion.div>
 
-          {/* Side-by-Side Visual Artifacts: Legacy Resume vs Modern Cocain Folio */}
-          <div className="grid grid-cols-1 md:grid-cols-2 gap-6 lg:gap-8 mb-12 sm:mb-16">
-            {/* Visual Artifact 1: The 2010 ATS Trap */}
-            <motion.div
-              initial={{ opacity: 0, y: 25 }}
-              whileInView={{ opacity: 1, y: 0 }}
-              viewport={{ once: true, margin: "-40px" }}
-              transition={{ duration: 0.7, delay: 0.1, ease: "easeOut" }}
-              className="rounded-3xl border border-[#121214]/10 bg-white/60 p-7 sm:p-9 flex flex-col justify-between shadow-[0_4px_20px_rgba(0,0,0,0.03)] relative overflow-hidden"
-            >
-              <div>
-                <div className="flex items-center justify-between mb-6">
-                  <span className="px-3 py-1 rounded-full bg-red-50 border border-red-200 text-red-600 font-mono text-[11px] uppercase tracking-wider font-semibold">
-                    ✕ The 2010 Legacy Way
+          {/* One artifact, two halves: what you send now vs what you could send */}
+          <motion.div
+            initial={{ opacity: 0, y: 20 }}
+            whileInView={{ opacity: 1, y: 0 }}
+            viewport={{ once: true, margin: "-40px" }}
+            transition={{ duration: 0.7, delay: 0.1, ease: "easeOut" }}
+            className="relative rounded-3xl border border-[#121214]/10 bg-white shadow-[0_8px_30px_rgba(0,0,0,0.05)] overflow-hidden"
+          >
+            <div className="grid grid-cols-1 md:grid-cols-2 relative">
+              {/* Divider + transform marker */}
+              <div className="hidden md:block absolute inset-y-6 left-1/2 w-px bg-[#121214]/10" />
+              <div className="hidden md:flex absolute left-1/2 top-1/2 -translate-x-1/2 -translate-y-1/2 z-20 h-9 w-9 items-center justify-center rounded-full bg-[#FF4500] text-white shadow-[0_4px_14px_rgba(255,69,0,0.35)]">
+                <ArrowRight className="h-4 w-4" />
+              </div>
+
+              {/* BEFORE */}
+              <div className="p-6 sm:p-8 flex flex-col justify-between gap-4 bg-[#FAFAF8] border-b md:border-b-0 border-[#121214]/10">
+                <div className="flex items-center justify-between">
+                  <span className="px-2.5 py-1 rounded-full bg-[#121214]/[0.05] text-[#8A8780] font-mono text-[10px] uppercase tracking-wider font-semibold">
+                    What you send now
                   </span>
-                  <span className="font-mono text-xs text-[#5A5854]">Lost in ATS</span>
+                  <span className="font-mono text-[11px] text-[#A8A49C]">Lost in ATS</span>
                 </div>
 
-                <h3 className="font-serif text-2xl sm:text-3xl text-[#121214] font-normal mb-3">
-                  A flat 2-page PDF nobody reads.
-                </h3>
-                <p className="text-sm text-[#5A5854] leading-relaxed mb-6">
-                  Dense bullet walls, awkward progress bars, and zero proof of work. Sent as an attachment into automated applicant tracking black holes.
-                </p>
-
-                {/* Micro Mockup: Outdated resume fragment */}
-                <div className="p-4 rounded-2xl bg-neutral-100/80 border border-neutral-200/80 space-y-2.5 font-mono text-xs text-neutral-500">
-                  <div className="flex items-center justify-between text-[11px] text-neutral-400">
+                <div className="rounded-xl bg-white border border-[#121214]/[0.07] p-4 space-y-2">
+                  <div className="flex items-center justify-between font-mono text-[10px] text-[#A8A49C]">
                     <span>resume_final_v4.pdf</span>
-                    <span className="text-red-500 font-medium">0 responses</span>
+                    <span className="text-[#C2554A] font-medium">0 replies</span>
                   </div>
-                  <div className="h-2 bg-neutral-200 rounded-full w-3/4" />
-                  <div className="h-2 bg-neutral-200 rounded-full w-5/6" />
-                  <div className="text-[10px] text-neutral-400 pt-1">
-                    Fake skill ratings &bull; Unverified buzzwords &bull; 0 mobile optimization
+                  <div className="space-y-1.5 pt-1">
+                    <div className="h-1.5 rounded-full bg-[#121214]/[0.07] w-full" />
+                    <div className="h-1.5 rounded-full bg-[#121214]/[0.07] w-5/6" />
+                    <div className="h-1.5 rounded-full bg-[#121214]/[0.07] w-2/3" />
                   </div>
                 </div>
-              </div>
-            </motion.div>
 
-            {/* Visual Artifact 2: The Modern Cocain Folio */}
-            <motion.div
-              initial={{ opacity: 0, y: 25 }}
-              whileInView={{ opacity: 1, y: 0 }}
-              viewport={{ once: true, margin: "-40px" }}
-              transition={{ duration: 0.7, delay: 0.2, ease: "easeOut" }}
-              className="rounded-3xl border border-[#FF4500]/30 bg-white p-7 sm:p-9 flex flex-col justify-between shadow-[0_12px_36px_rgba(255,69,0,0.08),0_2px_10px_rgba(0,0,0,0.04)] relative overflow-hidden"
-            >
-              {/* Subtle accent highlight */}
-              <div className="absolute top-0 right-0 w-36 h-36 bg-[#FF4500]/10 rounded-full blur-2xl pointer-events-none" />
-
-              <div>
-                <div className="flex items-center justify-between mb-6">
-                  <span className="px-3 py-1 rounded-full bg-[#FF4500]/10 border border-[#FF4500]/25 text-[#FF4500] font-mono text-[11px] uppercase tracking-wider font-semibold">
-                    ✓ The 2026 Cocain Link
-                  </span>
-                  <span className="font-mono text-xs text-emerald-600 font-medium flex items-center gap-1">
-                    <span className="h-1.5 w-1.5 rounded-full bg-emerald-500 animate-pulse" />
-                    Decided in 5s
-                  </span>
-                </div>
-
-                <h3 className="font-serif text-2xl sm:text-3xl text-[#121214] font-normal mb-3">
-                  One live link recruiters can open anywhere.
-                </h3>
-                <p className="text-sm text-[#5A5854] leading-relaxed mb-6">
-                  High-contrast typography, interactive project links, and quantifiable outcomes. Paced for hiring managers opening links on their iPhone between meetings.
+                <p className="text-sm text-[#5A5854] leading-relaxed">
+                  A flat two-page PDF, read by a parser before a person.
                 </p>
+              </div>
 
-                {/* Micro Mockup: Modern live viewport */}
-                <div className="p-4 rounded-2xl bg-[#0C0C0E] text-white space-y-2.5 font-sans text-xs border border-neutral-800 shadow-md">
-                  <div className="flex items-center justify-between font-mono text-[11px] text-neutral-400">
-                    <span className="text-neutral-200">cocain.in/elena</span>
-                    <span className="text-emerald-400">● Live on iPhone</span>
+              {/* AFTER */}
+              <div className="p-6 sm:p-8 flex flex-col justify-between gap-4 relative">
+                <div className="absolute top-0 right-0 w-32 h-32 bg-[#FF4500]/[0.07] rounded-full blur-2xl pointer-events-none" />
+
+                <div className="flex items-center justify-between relative z-10">
+                  <span className="px-2.5 py-1 rounded-full bg-[#FF4500]/10 border border-[#FF4500]/20 text-[#FF4500] font-mono text-[10px] uppercase tracking-wider font-semibold">
+                    What you could send
+                  </span>
+                  <span className="font-mono text-[11px] text-emerald-600 flex items-center gap-1.5">
+                    <span className="h-1.5 w-1.5 rounded-full bg-emerald-500" />
+                    Live
+                  </span>
+                </div>
+
+                <div className="rounded-xl bg-[#0C0C0E] p-4 space-y-2 shadow-sm relative z-10">
+                  <div className="font-mono text-[10px] text-neutral-400">cocain.in/elena</div>
+                  <div className="font-serif text-white text-[15px] leading-tight">
+                    Elena Rostova{" "}
+                    <span className="text-[11px] font-sans text-neutral-400">/ Lead Product</span>
                   </div>
-                  <div className="font-serif text-white text-base">
-                    Elena Rostova <span className="text-xs font-sans text-neutral-400 font-normal">/ Lead Product</span>
-                  </div>
-                  <div className="flex items-center gap-2 text-[10px] font-mono text-[#FF4500]">
-                    <span>✓ $1.4M ARR Launch</span>
+                  <div className="flex flex-wrap items-center gap-x-2 gap-y-1 text-[10px] font-mono text-[#FF7A45] pt-0.5">
+                    <span>$1.4M ARR launch</span>
                     <span className="text-neutral-600">•</span>
-                    <span>✓ 100 Mobile Lighthouse</span>
+                    <span>100 mobile Lighthouse</span>
                   </div>
                 </div>
-              </div>
-            </motion.div>
-          </div>
 
-          {/* 3 Kinetic Proof Badges */}
-          <div className="grid grid-cols-1 sm:grid-cols-3 gap-4 pt-4 border-t border-[#121214]/10">
-            <div className="flex items-center gap-3 p-4 rounded-2xl bg-white/50 border border-[#121214]/5">
-              <span className="font-serif text-3xl font-bold text-[#FF4500]">78%</span>
-              <span className="text-xs text-[#5A5854] leading-tight">
-                of hiring managers open portfolio links on mobile devices.
-              </span>
+                <p className="text-sm text-[#5A5854] leading-relaxed relative z-10">
+                  One link they open on a phone, between meetings.
+                </p>
+              </div>
             </div>
-            <div className="flex items-center gap-3 p-4 rounded-2xl bg-white/50 border border-[#121214]/5">
-              <span className="font-serif text-3xl font-bold text-[#121214]">&lt; 5m</span>
-              <span className="text-xs text-[#5A5854] leading-tight">
-                from raw resume upload to an edge-hosted published link.
-              </span>
-            </div>
-            <div className="flex items-center gap-3 p-4 rounded-2xl bg-white/50 border border-[#121214]/5">
-              <span className="font-serif text-3xl font-bold text-[#121214]">0</span>
-              <span className="text-xs text-[#5A5854] leading-tight">
-                web hosting fees, DNS headaches, or broken mobile screens.
-              </span>
-            </div>
-          </div>
+          </motion.div>
         </div>
       </section>
 

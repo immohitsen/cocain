@@ -1,5 +1,19 @@
 import { z } from "zod";
 import { isReservedSlug, SLUG_REGEX } from "./reserved-slugs";
+import { TEMPLATE_IDS, DEFAULT_TEMPLATE_ID } from "@/components/templates/ids";
+
+/**
+ * An image reference: an absolute URL, or a site-relative path like "/logo.png".
+ * Relative paths matter for uploaded assets and for templates that ship art.
+ */
+const ImageRef = z
+  .string()
+  .refine(
+    (v) => v === "" || /^https?:\/\//.test(v) || v.startsWith("/"),
+    "Must be a URL (https://...) or a path starting with /"
+  )
+  .optional()
+  .or(z.literal(""));
 
 /**
  * Social media platforms supported by Cocain
@@ -31,7 +45,7 @@ export const ProfileSchema = z.object({
   bio: z.string().min(1, "Bio is required"),
   location: z.string().optional().default(""),
   email: z.string().email("Please enter a valid email address").optional().or(z.literal("")),
-  avatarUrl: z.string().url("Please enter a valid image URL").optional().or(z.literal("")),
+  avatarUrl: ImageRef,
   socials: z.array(SocialLinkSchema).default([]),
 });
 export type Profile = z.infer<typeof ProfileSchema>;
@@ -47,6 +61,8 @@ export const ExperienceSchema = z.object({
   end: z.string().nullable().optional(),
   description: z.string().default(""),
   highlights: z.array(z.string()).default([]),
+  /** Company logo; templates that show one fall back to the first letter. */
+  logoUrl: ImageRef,
 });
 export type Experience = z.infer<typeof ExperienceSchema>;
 
@@ -61,6 +77,8 @@ export const EducationSchema = z.object({
   start: z.string().min(1, "Start date is required"),
   end: z.string().nullable().optional(),
   notes: z.string().optional().default(""),
+  /** School crest or logo; templates fall back to the first letter. */
+  logoUrl: ImageRef,
 });
 export type Education = z.infer<typeof EducationSchema>;
 
@@ -73,7 +91,11 @@ export const ProjectSchema = z.object({
   summary: z.string().min(1, "Summary is required"),
   role: z.string().optional().default(""),
   link: z.string().url("Please enter a valid project link").optional().or(z.literal("")),
-  imageUrl: z.string().url("Please enter a valid image URL").optional().or(z.literal("")),
+  imageUrl: ImageRef,
+  /** Free-text date or range shown on the card, e.g. "June 2025". */
+  dates: z.string().optional(),
+  /** Looping preview clip; takes precedence over imageUrl where a template supports it. */
+  videoUrl: ImageRef,
   tags: z.array(z.string()).default([]),
 });
 export type Project = z.infer<typeof ProjectSchema>;
@@ -106,17 +128,44 @@ export const ExtraSchema = z.object({
   subtitle: z.string().optional().default(""),
   date: z.string().optional().default(""),
   link: z.string().url("Please enter a valid link").optional().or(z.literal("")),
+  /** Where it happened, e.g. "IIT BHU". */
+  location: z.string().optional(),
+  /** The longer story; templates that only have room for a line use subtitle instead. */
+  description: z.string().optional(),
+  /** Event or issuer logo. */
+  imageUrl: ImageRef,
 });
 export type Extra = z.infer<typeof ExtraSchema>;
 
-export const TemplateIdEnum = z.enum(["quiet", "bento", "timeline"]);
+/** Built from components/templates/ids.ts so the schema and the registry can never disagree. */
+export const TemplateIdEnum = z.enum(TEMPLATE_IDS);
 export type TemplateId = z.infer<typeof TemplateIdEnum>;
+
+/**
+ * What stored settings parse through. A portfolio saved against a template that
+ * has since been retired falls back to the default instead of failing
+ * validation outright, which would otherwise block the owner from re-publishing
+ * their own work. Renders already fall back the same way via getTemplate().
+ */
+const StoredTemplateId = z
+  .unknown()
+  .transform((v) =>
+    typeof v === "string" && (TEMPLATE_IDS as readonly string[]).includes(v)
+      ? (v as TemplateId)
+      : DEFAULT_TEMPLATE_ID
+  );
 
 /**
  * Portfolio presentation settings
  */
+/** How a published portfolio picks its colour scheme. */
+export const ThemeModeEnum = z.enum(["light", "dark", "system"]);
+export type ThemeMode = z.infer<typeof ThemeModeEnum>;
+
 export const SettingsSchema = z.object({
-  template: TemplateIdEnum.default("quiet"),
+  template: StoredTemplateId.default(DEFAULT_TEMPLATE_ID),
+  /** "system" follows the visitor's OS setting. */
+  theme: ThemeModeEnum.default("system"),
   accentColor: z.string().default("#D97706"), // warm amber accent
   fontPair: z.enum(["editorial", "modern", "mono"]).default("editorial"),
   sectionOrder: z.array(z.string()).default([
@@ -141,7 +190,8 @@ export const PortfolioDataSchema = z.object({
   skills: z.array(SkillSchema).default([]),
   extras: z.array(ExtraSchema).default([]),
   settings: SettingsSchema.default({
-    template: "quiet",
+    template: DEFAULT_TEMPLATE_ID,
+    theme: "system",
     accentColor: "#D97706",
     fontPair: "editorial",
     sectionOrder: ["experience", "projects", "education", "skills", "extras"],
@@ -270,7 +320,8 @@ export const defaultPortfolioData: PortfolioData = {
     },
   ],
   settings: {
-    template: "quiet",
+    template: DEFAULT_TEMPLATE_ID,
+    theme: "system",
     accentColor: "#D97706",
     fontPair: "editorial",
     sectionOrder: ["experience", "projects", "education", "skills", "extras"],

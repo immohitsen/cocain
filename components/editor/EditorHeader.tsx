@@ -3,6 +3,7 @@
 import Link from "next/link";
 import { TemplateId } from "@/lib/schema";
 import { ArrowLeft, Check, Smartphone, Tablet, Monitor, Share2, ExternalLink, Sparkles } from "lucide-react";
+import { AVAILABLE_TEMPLATES } from "@/components/templates/registry";
 
 interface EditorHeaderProps {
   template: TemplateId;
@@ -54,17 +55,17 @@ export function EditorHeader({
       <div className="flex items-center gap-2 sm:gap-4">
         {/* Template Segmented Control */}
         <div className="hidden md:inline-flex p-1 rounded-full bg-[#111111] border border-white/[0.08] text-xs font-mono">
-          {(["quiet", "bento", "timeline"] as TemplateId[]).map((t) => (
+          {AVAILABLE_TEMPLATES.map((t) => (
             <button
-              key={t}
-              onClick={() => onTemplateChange(t)}
+              key={t.id}
+              onClick={() => onTemplateChange(t.id)}
               className={`px-3 py-1 rounded-full capitalize transition-all ${
-                template === t
+                template === t.id
                   ? "bg-white text-black font-semibold shadow-sm"
                   : "text-neutral-400 hover:text-white"
               }`}
             >
-              {t}
+              {t.name}
             </button>
           ))}
         </div>

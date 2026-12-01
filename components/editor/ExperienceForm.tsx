@@ -215,6 +215,21 @@ export function ExperienceForm({ data, onChange }: ExperienceFormProps) {
                       </div>
                     </div>
 
+                    {/* Company logo */}
+                    <div className="space-y-1.5">
+                      <label className="text-xs font-semibold uppercase tracking-wider text-ink-muted">
+                        Company Logo URL
+                      </label>
+                      <Input
+                        value={item.logoUrl || ""}
+                        onChange={(e) => handleUpdate(item.id, { logoUrl: e.target.value })}
+                        placeholder="https://... or /logo.png"
+                      />
+                      <p className="text-[11px] text-ink-faint">
+                        Shown by templates that display logos. Left blank, they use the first letter instead.
+                      </p>
+                    </div>
+
                     {/* Summary Description */}
                     <div className="space-y-1.5">
                       <label className="text-xs font-semibold uppercase tracking-wider text-ink-muted">

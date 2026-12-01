@@ -26,7 +26,7 @@ export function HowItWorks() {
     {
       num: "03",
       title: "Pick your aesthetic and publish live",
-      desc: "Choose between Quiet, Bento, or Timeline templates. Customize your accent color, hit publish, and instantly receive your live link at folio.app/yourname.",
+      desc: "Pick your layout, set your accent colour, hit publish, and get your live link straight away.",
       badge: "Step 3 • Launch",
       icon: Send,
       highlight: "Instant link • 100% mobile-ready",

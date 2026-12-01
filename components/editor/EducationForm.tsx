@@ -202,6 +202,18 @@ export function EducationForm({ data, onChange }: EducationFormProps) {
                       </div>
                     </div>
 
+                    {/* School logo */}
+                    <div className="space-y-1.5">
+                      <label className="text-xs font-semibold uppercase tracking-wider text-ink-muted">
+                        School Logo URL
+                      </label>
+                      <Input
+                        value={item.logoUrl || ""}
+                        onChange={(e) => handleUpdate(item.id, { logoUrl: e.target.value })}
+                        placeholder="https://... or /crest.png"
+                      />
+                    </div>
+
                     {/* Notes / Honors */}
                     <div className="space-y-1.5">
                       <label className="text-xs font-semibold uppercase tracking-wider text-ink-muted">

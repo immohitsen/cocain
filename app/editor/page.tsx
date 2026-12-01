@@ -32,6 +32,7 @@ import { ExtrasForm } from "@/components/editor/ExtrasForm";
 import { SettingsForm } from "@/components/editor/SettingsForm";
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
+import { DEFAULT_TEMPLATE_ID } from "@/components/templates/ids";
 import {
   User,
   Briefcase,
@@ -192,7 +193,7 @@ export default function EditorPage() {
     <div className="h-screen w-screen flex flex-col overflow-hidden bg-[#050505] text-white">
       {/* Top Navigation & Status Bar */}
       <EditorHeader
-        template={(data.settings?.template as TemplateId) || "quiet"}
+        template={(data.settings?.template as TemplateId) || DEFAULT_TEMPLATE_ID}
         onTemplateChange={handleTemplateChange}
         viewportMode={viewportMode}
         onViewportChange={setViewportMode}

@@ -210,6 +210,32 @@ export function ProjectsForm({ data, onChange }: ProjectsFormProps) {
                       </div>
                     </div>
 
+                    <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
+                      <div className="space-y-1.5">
+                        <label className="text-xs font-semibold uppercase tracking-wider text-ink-muted">
+                          Date / Range
+                        </label>
+                        <Input
+                          value={item.dates || ""}
+                          onChange={(e) => handleUpdate(item.id, { dates: e.target.value })}
+                          placeholder="e.g. June 2025"
+                        />
+                      </div>
+                      <div className="space-y-1.5">
+                        <label className="text-xs font-semibold uppercase tracking-wider text-ink-muted">
+                          Preview Video URL
+                        </label>
+                        <Input
+                          value={item.videoUrl || ""}
+                          onChange={(e) => handleUpdate(item.id, { videoUrl: e.target.value })}
+                          placeholder="https://... (.mp4)"
+                        />
+                        <p className="text-[11px] text-ink-faint">
+                          Replaces the cover image on templates that support it.
+                        </p>
+                      </div>
+                    </div>
+
                     {/* Tags / Technologies */}
                     <div className="space-y-2 pt-2 border-t border-border">
                       <label className="text-xs font-semibold uppercase tracking-wider text-ink-muted">

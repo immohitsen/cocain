@@ -2,6 +2,11 @@
 @tailwind components;
 @tailwind utilities;
 
+/* Magic template design tokens. Scoped under .tpl-magic, so they never
+   touch the SaaS chrome. Imported here rather than from the component so the
+   plain-node test runner can still import the template. */
+@import "../components/templates/magic/theme.css";
+
 @layer base {
   :root {
     --bg: #050505;

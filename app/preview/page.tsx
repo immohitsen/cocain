@@ -6,6 +6,8 @@ import { PortfolioData } from "@/lib/schema";
 import { elenaPortfolioData, marcusPortfolioData, priyaPortfolioData, samplePortfolios, SamplePortfolio } from "@/lib/mock-data";
 import { TemplateRenderer } from "@/components/templates/TemplateRenderer";
 import { Layout, Grid, Clock, Smartphone, Tablet, Monitor, Palette, ArrowLeft, Eye, Sliders, Check, RotateCcw } from "lucide-react";
+import { AVAILABLE_TEMPLATES } from "@/components/templates/registry";
+import { DEFAULT_TEMPLATE_ID, type TemplateId } from "@/components/templates/ids";
 
 const ACCENT_COLORS = [
   { name: "Terracotta", hex: "#C85A32" },
@@ -18,7 +20,7 @@ const ACCENT_COLORS = [
 
 export default function PreviewPage() {
   const [selectedPersonaId, setSelectedPersonaId] = useState<string>("elena");
-  const [activeTemplate, setActiveTemplate] = useState<"quiet" | "bento" | "timeline">("quiet");
+  const [activeTemplate, setActiveTemplate] = useState<TemplateId>(DEFAULT_TEMPLATE_ID);
   const [viewportMode, setViewportMode] = useState<"desktop" | "tablet" | "mobile">("desktop");
   const [accentColor, setAccentColor] = useState<string>("#C85A32");
   const [hiddenSections, setHiddenSections] = useState<string[]>([]);
@@ -92,41 +94,23 @@ export default function PreviewPage() {
 
           {/* Template Switcher */}
           <div className="flex items-center gap-1.5 bg-sand-100 p-1 rounded-xl border border-border">
-            <button
-              onClick={() => setActiveTemplate("quiet")}
-              className={`flex items-center gap-1.5 text-xs px-3.5 py-1.5 rounded-lg font-medium transition-all ${
-                activeTemplate === "quiet"
-                  ? "bg-card text-foreground shadow-subtle font-semibold"
-                  : "text-ink-muted hover:text-foreground"
-              }`}
-            >
-              <Layout className="h-3.5 w-3.5 text-terracotta-500" />
-              <span>Quiet</span>
-            </button>
-
-            <button
-              onClick={() => setActiveTemplate("bento")}
-              className={`flex items-center gap-1.5 text-xs px-3.5 py-1.5 rounded-lg font-medium transition-all ${
-                activeTemplate === "bento"
-                  ? "bg-card text-foreground shadow-subtle font-semibold"
-                  : "text-ink-muted hover:text-foreground"
-              }`}
-            >
-              <Grid className="h-3.5 w-3.5 text-blue-500" />
-              <span>Bento</span>
-            </button>
-
-            <button
-              onClick={() => setActiveTemplate("timeline")}
-              className={`flex items-center gap-1.5 text-xs px-3.5 py-1.5 rounded-lg font-medium transition-all ${
-                activeTemplate === "timeline"
-                  ? "bg-card text-foreground shadow-subtle font-semibold"
-                  : "text-ink-muted hover:text-foreground"
-              }`}
-            >
-              <Clock className="h-3.5 w-3.5 text-emerald-500" />
-              <span>Timeline</span>
-            </button>
+            {AVAILABLE_TEMPLATES.map((t) => {
+              const Icon = t.icon;
+              return (
+                <button
+                  key={t.id}
+                  onClick={() => setActiveTemplate(t.id)}
+                  className={`flex items-center gap-1.5 text-xs px-3.5 py-1.5 rounded-lg font-medium transition-all ${
+                    activeTemplate === t.id
+                      ? "bg-card text-foreground shadow-subtle font-semibold"
+                      : "text-ink-muted hover:text-foreground"
+                  }`}
+                >
+                  <Icon className="h-3.5 w-3.5 text-terracotta-500" />
+                  <span>{t.name}</span>
+                </button>
+              );
+            })}
           </div>
 
           {/* Accent Palette & Viewport Device Switcher */}

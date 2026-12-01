@@ -1,38 +1,19 @@
 "use client";
 
 import React from "react";
-import { Settings, TemplateId } from "@/lib/schema";
-import { Layout, Grid, Clock, Palette, Eye, EyeOff, ArrowUp, ArrowDown, Check, Type } from "lucide-react";
+import { Settings, ThemeMode } from "@/lib/schema";
+import { AVAILABLE_TEMPLATES } from "@/components/templates/registry";
+import { Palette, Eye, EyeOff, ArrowUp, ArrowDown, Check, Type } from "lucide-react";
 
 interface SettingsFormProps {
   data: Settings;
   onChange: (updated: Settings) => void;
 }
 
-const TEMPLATES: {
-  id: TemplateId;
-  name: string;
-  desc: string;
-  icon: React.ComponentType<{ className?: string }>;
-}[] = [
-  {
-    id: "quiet",
-    name: "Quiet",
-    desc: "Single-column editorial layout with generous whitespace. Ideal for writers, consultants, marketers.",
-    icon: Layout,
-  },
-  {
-    id: "bento",
-    name: "Bento",
-    desc: "Modular card-grid layout highlighting project screenshots & tangible stats. Ideal for designers & PMs.",
-    icon: Grid,
-  },
-  {
-    id: "timeline",
-    name: "Timeline",
-    desc: "Chronological trajectory highlighting progressive roles & milestones. Ideal for finance, ops, & HR.",
-    icon: Clock,
-  },
+const THEME_OPTIONS: { id: ThemeMode; label: string; hint: string }[] = [
+  { id: "light", label: "Light", hint: "Always light" },
+  { id: "dark", label: "Dark", hint: "Always dark" },
+  { id: "system", label: "System", hint: "Follows the visitor" },
 ];
 
 const ACCENTS = [
@@ -95,8 +76,8 @@ export function SettingsForm({ data, onChange }: SettingsFormProps) {
         <label className="text-xs font-semibold uppercase tracking-wider text-ink-muted">
           Active Template
         </label>
-        <div className="grid grid-cols-1 sm:grid-cols-3 gap-3">
-          {TEMPLATES.map((tmpl) => {
+        <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-3">
+          {AVAILABLE_TEMPLATES.map((tmpl) => {
             const Icon = tmpl.icon;
             const isSelected = data.template === tmpl.id;
             return (
@@ -118,10 +99,37 @@ export function SettingsForm({ data, onChange }: SettingsFormProps) {
                     {tmpl.name}
                   </h4>
                   <p className="text-[11px] text-ink-muted mt-1 leading-relaxed">
-                    {tmpl.desc}
+                    {tmpl.description}
                   </p>
                 </div>
               </div>
+            );
+          })}
+        </div>
+      </div>
+
+      {/* Colour scheme */}
+      <div className="space-y-3">
+        <label className="text-xs font-semibold uppercase tracking-wider text-ink-muted">
+          Colour Scheme
+        </label>
+        <div className="grid grid-cols-3 gap-3">
+          {THEME_OPTIONS.map((opt) => {
+            const isSelected = (data.theme ?? "system") === opt.id;
+            return (
+              <button
+                key={opt.id}
+                type="button"
+                onClick={() => handleUpdate("theme", opt.id)}
+                className={`p-3 rounded-2xl border text-left transition-all duration-200 ${
+                  isSelected
+                    ? "border-[#FF4500] bg-[#FF4500]/5 shadow-subtle"
+                    : "border-border bg-card hover:border-border/80"
+                }`}
+              >
+                <span className="block text-sm font-medium text-foreground">{opt.label}</span>
+                <span className="block text-[11px] text-ink-muted mt-0.5">{opt.hint}</span>
+              </button>
             );
           })}
         </div>

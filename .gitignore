@@ -37,3 +37,7 @@ next-env.d.ts
 
 #Agents
 .agents
+
+# Template source archive (copied into components/templates/magic)
+/folio-magic-template/
+/folio-magic-template.zip

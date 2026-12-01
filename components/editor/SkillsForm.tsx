@@ -126,7 +126,7 @@ export function SkillsForm({ data, onChange }: SkillsFormProps) {
             </div>
 
             <p className="text-[11px] text-ink-faint">
-              Tip: Skills are automatically rendered in matching aesthetic badges on Quiet, Bento, and Timeline templates.
+              Tip: Skills are rendered as badges styled to match whichever template you pick.
             </p>
           </div>
         )}

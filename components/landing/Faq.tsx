@@ -25,7 +25,7 @@ export function Faq() {
     },
     {
       q: "Can I change templates or edit my information after publishing?",
-      a: "Yes, at any time. You can switch between Quiet, Bento, and Timeline with one click without losing any data. Any edits you make are published live to your link immediately.",
+      a: "Yes, at any time. You can switch layouts with one click without losing any data. Any edits you make are published live to your link immediately.",
     }
   ];
 
