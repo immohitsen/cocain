@@ -17,6 +17,7 @@ const eslintConfig = [
       "node_modules/**",
       "dist-test/**",
       "out/**",
+      "docs/**",
       "folio-magic-template/**",
     ],
   },
