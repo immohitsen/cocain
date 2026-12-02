@@ -1,9 +1,64 @@
 import { NextRequest, NextResponse } from "next/server";
 import { ResumeParsedDataSchema, defaultPortfolioData } from "@/lib/schema";
-import { elenaPortfolioData } from "@/lib/mock-data";
 import { callGeminiApi } from "@/lib/gemini";
 
 export const maxDuration = 30; // 30s timeout
+
+/** Mirrors lib/gemini.ts: never log resume content in production. */
+const DEBUG = process.env.DEBUG_GEMINI === "1" || process.env.NODE_ENV !== "production";
+
+/**
+ * Last-resort headline/bio, composed from the user's own extracted fields.
+ *
+ * The schema requires both, and most student resumes have no summary section.
+ * The model is asked to write them (see the prompt), but if it still returns
+ * nothing we assemble a sentence from facts already on the page rather than
+ * fail the upload. Nothing here invents content.
+ */
+function fillRequiredProse(d: any) {
+  const role = d?.experience?.[0];
+  const edu = d?.education?.[0];
+  const skills: string[] = (d?.skills ?? []).map((s: any) => s?.name).filter(Boolean);
+
+  if (!d.profile.headline) {
+    d.profile.headline = role?.role
+      ? [role.role, role.company].filter(Boolean).join(" at ")
+      : [edu?.degree, edu?.school].filter(Boolean).join(", ") || "Portfolio";
+  }
+
+  if (!d.profile.bio) {
+    const bits: string[] = [];
+    if (role?.role) bits.push(`${role.role}${role.company ? ` at ${role.company}` : ""}`);
+    if (edu?.degree || edu?.school) {
+      bits.push(
+        `studied ${[edu?.degree, edu?.field].filter(Boolean).join(" ")}${
+          edu?.school ? ` at ${edu.school}` : ""
+        }`.trim()
+      );
+    }
+    if (skills.length) bits.push(`works with ${skills.slice(0, 4).join(", ")}`);
+
+    d.profile.bio = bits.length
+      ? `${d.profile.fullName || "This portfolio"} — ${bits.join("; ")}.`
+      : d.profile.headline;
+  }
+}
+
+/** One-line shape summary, so a successful parse is readable at a glance. */
+function summarise(d: Record<string, unknown>) {
+  const len = (k: string) => (Array.isArray(d[k]) ? (d[k] as unknown[]).length : 0);
+  const profile = (d.profile ?? {}) as Record<string, unknown>;
+  return [
+    `name="${profile.fullName ?? ""}"`,
+    `headline="${String(profile.headline ?? "").slice(0, 40)}"`,
+    `socials=${Array.isArray(profile.socials) ? profile.socials.length : 0}`,
+    `experience=${len("experience")}`,
+    `education=${len("education")}`,
+    `projects=${len("projects")}`,
+    `skills=${len("skills")}`,
+    `extras=${len("extras")}`,
+  ].join("  ");
+}
 
 export async function POST(request: NextRequest) {
   try {
@@ -39,6 +94,14 @@ export async function POST(request: NextRequest) {
       );
     }
 
+    if (DEBUG) {
+      console.log("");
+      console.log("==================================================");
+      console.log(`[parse-resume] file: ${file.name}`);
+      console.log(`[parse-resume] type: ${file.type || "(none)"}  size: ${(file.size / 1024).toFixed(0)} KB`);
+      console.log("==================================================");
+    }
+
     // 1. Attempt structured extraction via Google Gemini API
     try {
       const arrayBuffer = await file.arrayBuffer();
@@ -48,25 +111,38 @@ export async function POST(request: NextRequest) {
 
       const prompt = `Extract structured portfolio data from this uploaded resume document.
 
-Strict Rules:
-- NEVER invent or hallucinate dates, roles, companies, degrees, or links not found in the resume.
-- Missing optional fields should remain empty strings or empty arrays.
-- Return ONLY valid JSON matching this exact structure:
-{
-  "profile": {
-    "fullName": string,
-    "headline": string,
-    "bio": string,
-    "location": string (optional),
-    "email": string (optional),
-    "socials": [{ "platform": "linkedin"|"github"|"twitter"|"instagram"|"behance"|"dribbble"|"website"|"other", "url": string }]
-  },
-  "experience": [{ "id": string, "role": string, "company": string, "start": string, "end": string | null, "description": string, "highlights": string[] }],
-  "education": [{ "id": string, "school": string, "degree": string, "field": string, "start": string, "end": string | null, "notes": string }],
-  "projects": [{ "id": string, "title": string, "role": string, "summary": string, "link": string, "tags": string[] }],
-  "skills": [{ "id": string, "name": string, "group": string }],
-  "extras": [{ "id": string, "type": "certification"|"award"|"volunteering"|"publication", "title": string, "subtitle": string, "date": string, "link": string }]
-}`;
+          Strict Rules:
+          - NEVER invent or hallucinate dates, roles, companies, degrees, or links not found in the resume.
+          - Missing optional fields should remain empty strings or empty arrays.
+
+          Two exceptions, because a portfolio page cannot render without them.
+          Most resumes (especially students') have no summary section, so:
+          - "headline": if the resume has no title line, write a short one (3-8 words)
+            from the most recent role, or from the course and institution.
+            Examples: "Finance intern at Zoho", "Final-year B.Com student".
+          - "bio": if the resume has no summary/objective section, WRITE one of
+            1-2 sentences (max 300 characters) using ONLY facts present in this
+            resume - the actual roles, employers, course, institution and skills.
+            Never add achievements, metrics, traits or ambitions that are not
+            written on the page. Plain first-person-free prose, no marketing
+            adjectives.
+
+          - Return ONLY valid JSON matching this exact structure:
+          {
+            "profile": {
+              "fullName": string,
+              "headline": string,
+              "bio": string,
+              "location": string (optional),
+              "email": string (optional),
+              "socials": [{ "platform": "linkedin"|"github"|"twitter"|"instagram"|"behance"|"dribbble"|"website"|"other", "url": string }]
+            },
+            "experience": [{ "id": string, "role": string, "company": string, "start": string, "end": string | null, "description": string, "highlights": string[] }],
+            "education": [{ "id": string, "school": string, "degree": string, "field": string, "start": string, "end": string | null, "notes": string }],
+            "projects": [{ "id": string, "title": string, "role": string, "summary": string, "link": string, "tags": string[] }],
+            "skills": [{ "id": string, "name": string, "group": string }],
+            "extras": [{ "id": string, "type": "certification"|"award"|"volunteering"|"publication", "title": string, "subtitle": string, "date": string, "link": string }]
+          }`;
 
       const aiText = await callGeminiApi([
         {
@@ -151,8 +227,24 @@ Strict Rules:
           }));
         }
 
+        parsed.profile = parsed.profile ?? {};
+        const hadProse = Boolean(parsed.profile.bio && parsed.profile.headline);
+        fillRequiredProse(parsed);
+
+        if (DEBUG) {
+          console.log("[parse-resume] after normalising:");
+          console.log("   " + summarise(parsed));
+          if (!hadProse) {
+            console.log("[parse-resume] composed missing headline/bio from the resume's own fields");
+          }
+        }
+
         const validated = ResumeParsedDataSchema.safeParse(parsed);
         if (validated.success) {
+          if (DEBUG) {
+            console.log("[parse-resume] SCHEMA OK - returning real parsed data");
+            console.log("");
+          }
           return NextResponse.json({
             success: true,
             data: {
@@ -160,31 +252,69 @@ Strict Rules:
               settings: defaultPortfolioData.settings,
             },
           });
-        } else {
-          console.warn("Schema validation issues:", validated.error.format());
         }
-      }
-    } catch (err) {
-      console.warn("Gemini resume parsing failed, using fallback:", err);
-    }
 
-    // 2. Demonstration fallback when running without Gemini API key configured
-    return NextResponse.json({
-      success: true,
-      data: {
-        ...elenaPortfolioData,
-        profile: {
-          ...elenaPortfolioData.profile,
-          fullName:
-            file.name.replace(/\.[^/.]+$/, "").replace(/[-_]/g, " ") ||
-            elenaPortfolioData.profile.fullName,
+        console.warn("[parse-resume] schema rejected the model output:");
+        for (const issue of validated.error.issues) {
+          console.warn(`   - ${issue.path.join(".")}: ${issue.message}`);
+        }
+        return NextResponse.json(
+          {
+            error:
+              "We read your resume but could not make sense of every field. Try again, or fill the details in yourself.",
+            code: "INVALID_SHAPE",
+            issues: validated.error.issues.map((i) => ({
+              field: i.path.join("."),
+              message: i.message,
+            })),
+          },
+          { status: 422 }
+        );
+      }
+
+      // A null return means no API key was configured.
+      console.error("[parse-resume] no extraction result (is GEMINI_API_KEY set?)");
+      return NextResponse.json(
+        {
+          error: "Resume reading is unavailable right now. Please enter your details manually.",
+          code: "EXTRACTOR_UNAVAILABLE",
         },
-      },
-    });
+        { status: 503 }
+      );
+    } catch (err) {
+      const message = err instanceof Error ? err.message : String(err);
+      console.error("[parse-resume] extraction failed:", message);
+
+      // Upstream rate limit / capacity, which is worth retrying.
+      const busy = /\b(429|503)\b/.test(message) || /UNAVAILABLE|RESOURCE_EXHAUSTED/i.test(message);
+      // The model could not read the file at all.
+      const unreadable = /empty, corrupted, or malformed/i.test(message);
+
+      if (unreadable) {
+        return NextResponse.json(
+          {
+            error:
+              "We could not read that file. If it is a scanned image or password-protected, try exporting a fresh PDF.",
+            code: "UNREADABLE_FILE",
+          },
+          { status: 422 }
+        );
+      }
+
+      return NextResponse.json(
+        {
+          error: busy
+            ? "Our resume reader is busy. Please try again in a moment."
+            : "Something went wrong reading your resume. Please try again.",
+          code: busy ? "EXTRACTOR_BUSY" : "EXTRACTION_FAILED",
+        },
+        { status: busy ? 503 : 502 }
+      );
+    }
   } catch (error) {
-    console.error("Resume parsing error:", error);
+    console.error("[parse-resume] unhandled error:", error);
     return NextResponse.json(
-      { error: "Failed to parse resume document" },
+      { error: "Failed to parse resume document.", code: "UNEXPECTED" },
       { status: 500 }
     );
   }
