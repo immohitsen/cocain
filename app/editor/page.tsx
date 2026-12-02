@@ -206,31 +206,41 @@ export default function EditorPage() {
         {/* ================================================================== */}
         {/* LEFT COLUMN: Section Navigation + Interactive Forms                */}
         {/* ================================================================== */}
-        <div className="w-full lg:w-[480px] xl:w-[540px] border-r border-border bg-[#090909] flex flex-col shrink-0 z-20">
-          {/* Section Selector Tab Pills */}
-          <div className="px-4 py-3 border-b border-border bg-[#0B0B0B] overflow-x-auto no-scrollbar flex items-center gap-1.5 shrink-0">
+        <div className="w-full lg:w-[480px] xl:w-[560px] border-r border-white/[0.07] bg-[#0A0A0A] flex flex-col shrink-0 z-20 min-h-0">
+          {/* Section tabs. They wrap onto a second line rather than scrolling
+              sideways: every section stays reachable without a hidden overflow. */}
+          <nav
+            aria-label="Portfolio sections"
+            className="px-3 py-3 border-b border-white/[0.07] bg-[#0B0B0B] flex flex-wrap items-center gap-1.5 shrink-0"
+          >
             {TABS.map((tab) => {
               const Icon = tab.icon;
               const isActive = activeTab === tab.id;
               return (
                 <button
                   key={tab.id}
+                  type="button"
+                  aria-current={isActive ? "page" : undefined}
                   onClick={() => setActiveTab(tab.id)}
-                  className={`flex items-center gap-1.5 px-3 py-1.5 rounded-full text-xs font-medium whitespace-nowrap transition-all ${
+                  className={`group flex items-center gap-1.5 rounded-lg px-2.5 py-1.5 text-xs font-medium whitespace-nowrap transition-colors duration-150 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#FF4500]/60 ${
                     isActive
-                      ? "bg-white text-black font-semibold shadow-sm"
-                      : "text-neutral-400 hover:text-white hover:bg-white/5"
+                      ? "bg-[#FF4500] text-white font-semibold shadow-[0_2px_10px_rgba(255,69,0,0.35)]"
+                      : "text-neutral-400 hover:text-white hover:bg-white/[0.07]"
                   }`}
                 >
-                  <Icon className="h-3.5 w-3.5" />
+                  <Icon
+                    className={`h-3.5 w-3.5 ${
+                      isActive ? "text-white" : "text-neutral-500 group-hover:text-neutral-300"
+                    }`}
+                  />
                   <span>{tab.label}</span>
                 </button>
               );
             })}
-          </div>
+          </nav>
 
           {/* Active Section Form View */}
-          <div className="flex-1 overflow-y-auto p-6 space-y-6">
+          <div className="editor-scroll flex-1 overflow-y-auto px-5 py-6 pb-24 space-y-6">
             {activeTab === "profile" && (
               <ProfileForm data={data.profile} onChange={handleProfileChange} />
             )}

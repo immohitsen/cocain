@@ -65,7 +65,7 @@ export function ProjectsForm({ data, onChange }: ProjectsFormProps) {
           <h2 className="font-serif text-2xl font-normal text-foreground">
             Featured Projects & Work
           </h2>
-          <p className="text-xs text-ink-muted mt-0.5">
+          <p className="text-xs text-neutral-400 mt-0.5">
             Add case studies, websites, campaigns, launch playbooks, or side projects.
           </p>
         </div>
@@ -82,12 +82,12 @@ export function ProjectsForm({ data, onChange }: ProjectsFormProps) {
       </div>
 
       {data.length === 0 ? (
-        <div className="rounded-[24px] border border-dashed border-border p-8 text-center space-y-3 bg-sand-100/50">
-          <div className="h-10 w-10 rounded-full bg-sand-200 text-ink-muted flex items-center justify-center mx-auto">
+        <div className="rounded-[24px] border border-dashed border-border p-8 text-center space-y-3 bg-white/[0.04]">
+          <div className="h-10 w-10 rounded-full bg-white/[0.06] text-neutral-400 flex items-center justify-center mx-auto">
             <FolderGit2 className="h-5 w-5" />
           </div>
           <p className="text-sm font-medium text-foreground">No projects added yet</p>
-          <p className="text-xs text-ink-muted max-w-sm mx-auto">
+          <p className="text-xs text-neutral-400 max-w-sm mx-auto">
             Projects help recruiters see tangible proof of your skills and decision-making.
           </p>
           <Button variant="outline" size="sm" onClick={handleAdd} className="gap-1.5">
@@ -108,17 +108,17 @@ export function ProjectsForm({ data, onChange }: ProjectsFormProps) {
                 {/* Header summary row */}
                 <div
                   onClick={() => setExpandedId(isExpanded ? null : item.id)}
-                  className="p-4 sm:p-5 flex items-center justify-between cursor-pointer hover:bg-sand-100/40 select-none"
+                  className="p-4 sm:p-5 flex items-center justify-between cursor-pointer hover:bg-white/[0.05] select-none"
                 >
                   <div className="flex items-center gap-3">
-                    <div className="h-8 w-8 rounded-xl bg-sand-200 text-ink-muted flex items-center justify-center font-mono text-xs font-semibold">
+                    <div className="h-8 w-8 rounded-xl bg-white/[0.06] text-neutral-400 flex items-center justify-center font-mono text-xs font-semibold">
                       {idx + 1}
                     </div>
                     <div>
                       <h3 className="text-sm font-semibold text-foreground">
                         {item.title || "Untitled Project"}
                       </h3>
-                      <p className="text-xs text-ink-muted truncate max-w-xs sm:max-w-md">
+                      <p className="text-xs text-neutral-400 truncate max-w-xs sm:max-w-md">
                         {item.role ? `${item.role} • ` : ""}{item.summary || "No summary yet"}
                       </p>
                     </div>
@@ -131,15 +131,15 @@ export function ProjectsForm({ data, onChange }: ProjectsFormProps) {
                         e.stopPropagation();
                         handleRemove(item.id);
                       }}
-                      className="p-1.5 text-ink-faint hover:text-red-600 rounded-lg transition-colors"
+                      className="p-1.5 text-[#8A8A8A] hover:text-red-600 rounded-lg transition-colors"
                       aria-label="Delete project"
                     >
                       <Trash2 className="h-4 w-4" />
                     </button>
                     {isExpanded ? (
-                      <ChevronUp className="h-4 w-4 text-ink-muted" />
+                      <ChevronUp className="h-4 w-4 text-neutral-400" />
                     ) : (
-                      <ChevronDown className="h-4 w-4 text-ink-muted" />
+                      <ChevronDown className="h-4 w-4 text-neutral-400" />
                     )}
                   </div>
                 </div>
@@ -149,8 +149,8 @@ export function ProjectsForm({ data, onChange }: ProjectsFormProps) {
                   <div className="p-4 sm:p-6 pt-0 border-t border-border/70 space-y-4 animate-in fade-in duration-200">
                     <div className="grid grid-cols-1 sm:grid-cols-2 gap-4 pt-4">
                       <div className="space-y-1.5">
-                        <label className="text-xs font-semibold uppercase tracking-wider text-ink-muted">
-                          Project Title <span className="text-terracotta-500">*</span>
+                        <label className="text-xs font-semibold uppercase tracking-wider text-neutral-400">
+                          Project Title <span className="text-[#FF4500]">*</span>
                         </label>
                         <Input
                           value={item.title}
@@ -160,7 +160,7 @@ export function ProjectsForm({ data, onChange }: ProjectsFormProps) {
                       </div>
 
                       <div className="space-y-1.5">
-                        <label className="text-xs font-semibold uppercase tracking-wider text-ink-muted">
+                        <label className="text-xs font-semibold uppercase tracking-wider text-neutral-400">
                           Your Role / Contribution
                         </label>
                         <Input
@@ -173,22 +173,22 @@ export function ProjectsForm({ data, onChange }: ProjectsFormProps) {
 
                     {/* Summary */}
                     <div className="space-y-1.5">
-                      <label className="text-xs font-semibold uppercase tracking-wider text-ink-muted">
-                        Project Summary <span className="text-terracotta-500">*</span>
+                      <label className="text-xs font-semibold uppercase tracking-wider text-neutral-400">
+                        Project Summary <span className="text-[#FF4500]">*</span>
                       </label>
                       <textarea
                         rows={3}
                         value={item.summary}
                         onChange={(e) => handleUpdate(item.id, { summary: e.target.value })}
                         placeholder="2-3 sentences explaining the challenge, what you built, and the measurable results..."
-                        className="w-full rounded-2xl border border-border bg-card p-3 text-xs text-foreground shadow-subtle placeholder:text-ink-faint focus:outline-none focus:ring-2 focus:ring-terracotta-500 leading-relaxed"
+                        className="w-full rounded-2xl border border-border bg-card p-3 text-xs text-foreground shadow-subtle placeholder:text-[#8A8A8A] focus:outline-none focus:ring-2 focus:ring-[#FF4500] leading-relaxed"
                       />
                     </div>
 
                     {/* Link & Screenshot URL */}
                     <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
                       <div className="space-y-1.5">
-                        <label className="text-xs font-semibold uppercase tracking-wider text-ink-muted">
+                        <label className="text-xs font-semibold uppercase tracking-wider text-neutral-400">
                           Live Link / URL
                         </label>
                         <Input
@@ -199,7 +199,7 @@ export function ProjectsForm({ data, onChange }: ProjectsFormProps) {
                       </div>
 
                       <div className="space-y-1.5">
-                        <label className="text-xs font-semibold uppercase tracking-wider text-ink-muted">
+                        <label className="text-xs font-semibold uppercase tracking-wider text-neutral-400">
                           Cover / Screenshot Image URL
                         </label>
                         <Input
@@ -212,7 +212,7 @@ export function ProjectsForm({ data, onChange }: ProjectsFormProps) {
 
                     <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
                       <div className="space-y-1.5">
-                        <label className="text-xs font-semibold uppercase tracking-wider text-ink-muted">
+                        <label className="text-xs font-semibold uppercase tracking-wider text-neutral-400">
                           Date / Range
                         </label>
                         <Input
@@ -222,7 +222,7 @@ export function ProjectsForm({ data, onChange }: ProjectsFormProps) {
                         />
                       </div>
                       <div className="space-y-1.5">
-                        <label className="text-xs font-semibold uppercase tracking-wider text-ink-muted">
+                        <label className="text-xs font-semibold uppercase tracking-wider text-neutral-400">
                           Preview Video URL
                         </label>
                         <Input
@@ -230,7 +230,7 @@ export function ProjectsForm({ data, onChange }: ProjectsFormProps) {
                           onChange={(e) => handleUpdate(item.id, { videoUrl: e.target.value })}
                           placeholder="https://... (.mp4)"
                         />
-                        <p className="text-[11px] text-ink-faint">
+                        <p className="text-[11px] text-[#8A8A8A]">
                           Replaces the cover image on templates that support it.
                         </p>
                       </div>
@@ -238,7 +238,7 @@ export function ProjectsForm({ data, onChange }: ProjectsFormProps) {
 
                     {/* Tags / Technologies */}
                     <div className="space-y-2 pt-2 border-t border-border">
-                      <label className="text-xs font-semibold uppercase tracking-wider text-ink-muted">
+                      <label className="text-xs font-semibold uppercase tracking-wider text-neutral-400">
                         Tags & Skills Used
                       </label>
 
@@ -273,7 +273,7 @@ export function ProjectsForm({ data, onChange }: ProjectsFormProps) {
                           {item.tags.map((tag, tIdx) => (
                             <span
                               key={tIdx}
-                              className="inline-flex items-center gap-1 text-[11px] font-mono px-2.5 py-0.5 rounded-full bg-sand-200 text-foreground border border-border"
+                              className="inline-flex items-center gap-1 text-[11px] font-mono px-2.5 py-0.5 rounded-full bg-white/[0.06] text-foreground border border-border"
                             >
                               <span>{tag}</span>
                               <button

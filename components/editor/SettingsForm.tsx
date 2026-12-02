@@ -66,14 +66,14 @@ export function SettingsForm({ data, onChange }: SettingsFormProps) {
         <h2 className="font-serif text-2xl font-normal text-foreground">
           Theme &amp; Layout Settings
         </h2>
-        <p className="text-xs text-ink-muted mt-1 leading-relaxed">
+        <p className="text-xs text-neutral-400 mt-1 leading-relaxed">
           Customize your template styling, accent hue, and rearrange section hierarchy.
         </p>
       </div>
 
       {/* 1. Template Choice */}
       <div className="space-y-3">
-        <label className="text-xs font-semibold uppercase tracking-wider text-ink-muted">
+        <label className="text-xs font-semibold uppercase tracking-wider text-neutral-400">
           Active Template
         </label>
         <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-3">
@@ -92,13 +92,13 @@ export function SettingsForm({ data, onChange }: SettingsFormProps) {
               >
                 <div>
                   <div className="flex items-center justify-between mb-2">
-                    <Icon className={`h-5 w-5 ${isSelected ? "text-terracotta-500" : "text-ink-muted"}`} />
+                    <Icon className={`h-5 w-5 ${isSelected ? "text-[#FF4500]" : "text-neutral-400"}`} />
                     {isSelected && <Check className="h-4 w-4 text-[#FF4500]" />}
                   </div>
                   <h4 className="font-serif text-lg font-normal text-foreground">
                     {tmpl.name}
                   </h4>
-                  <p className="text-[11px] text-ink-muted mt-1 leading-relaxed">
+                  <p className="text-[11px] text-neutral-400 mt-1 leading-relaxed">
                     {tmpl.description}
                   </p>
                 </div>
@@ -110,7 +110,7 @@ export function SettingsForm({ data, onChange }: SettingsFormProps) {
 
       {/* Colour scheme */}
       <div className="space-y-3">
-        <label className="text-xs font-semibold uppercase tracking-wider text-ink-muted">
+        <label className="text-xs font-semibold uppercase tracking-wider text-neutral-400">
           Colour Scheme
         </label>
         <div className="grid grid-cols-3 gap-3">
@@ -128,7 +128,7 @@ export function SettingsForm({ data, onChange }: SettingsFormProps) {
                 }`}
               >
                 <span className="block text-sm font-medium text-foreground">{opt.label}</span>
-                <span className="block text-[11px] text-ink-muted mt-0.5">{opt.hint}</span>
+                <span className="block text-[11px] text-neutral-400 mt-0.5">{opt.hint}</span>
               </button>
             );
           })}
@@ -137,8 +137,8 @@ export function SettingsForm({ data, onChange }: SettingsFormProps) {
 
       {/* 2. Accent Color Palette */}
       <div className="space-y-3 pt-4 border-t border-border">
-        <label className="text-xs font-semibold uppercase tracking-wider text-ink-muted flex items-center gap-1.5">
-          <Palette className="h-3.5 w-3.5 text-terracotta-500" />
+        <label className="text-xs font-semibold uppercase tracking-wider text-neutral-400 flex items-center gap-1.5">
+          <Palette className="h-3.5 w-3.5 text-[#FF4500]" />
           Accent Color
         </label>
         <div className="flex flex-wrap gap-3">
@@ -152,7 +152,7 @@ export function SettingsForm({ data, onChange }: SettingsFormProps) {
                 className={`flex items-center gap-2 px-3 py-2 rounded-xl border text-xs font-medium transition-all ${
                   isSelected
                     ? "border-foreground bg-card shadow-subtle"
-                    : "border-border bg-card/60 hover:border-border/90 text-ink-muted"
+                    : "border-border bg-card/60 hover:border-border/90 text-neutral-400"
                 }`}
               >
                 <span
@@ -169,10 +169,10 @@ export function SettingsForm({ data, onChange }: SettingsFormProps) {
       {/* 3. Section Visibility & Order */}
       <div className="space-y-3 pt-4 border-t border-border">
         <div className="flex items-center justify-between">
-          <label className="text-xs font-semibold uppercase tracking-wider text-ink-muted">
+          <label className="text-xs font-semibold uppercase tracking-wider text-neutral-400">
             Section Hierarchy &amp; Visibility
           </label>
-          <span className="text-[11px] text-ink-faint">
+          <span className="text-[11px] text-[#8A8A8A]">
             Use arrows to reorder
           </span>
         </div>
@@ -193,14 +193,14 @@ export function SettingsForm({ data, onChange }: SettingsFormProps) {
                 }`}
               >
                 <div className="flex items-center gap-2.5">
-                  <span className="font-mono text-xs text-ink-faint w-4">
+                  <span className="font-mono text-xs text-[#8A8A8A] w-4">
                     {idx + 1}.
                   </span>
                   <span className="text-xs font-semibold text-foreground">
                     {sectionInfo.label}
                   </span>
                   {isHidden && (
-                    <span className="text-[10px] font-mono text-ink-faint bg-sand-200/80 px-2 py-0.5 rounded-full">
+                    <span className="text-[10px] font-mono text-[#8A8A8A] bg-white/[0.08] px-2 py-0.5 rounded-full">
                       Hidden
                     </span>
                   )}
@@ -211,7 +211,7 @@ export function SettingsForm({ data, onChange }: SettingsFormProps) {
                     type="button"
                     onClick={() => moveSection(idx, "up")}
                     disabled={idx === 0}
-                    className="p-1.5 text-ink-muted hover:text-foreground disabled:opacity-30 rounded-lg hover:bg-sand-200/50 transition-colors"
+                    className="p-1.5 text-neutral-400 hover:text-foreground disabled:opacity-30 rounded-lg hover:bg-white/[0.07] transition-colors"
                     aria-label="Move section up"
                   >
                     <ArrowUp className="h-3.5 w-3.5" />
@@ -220,7 +220,7 @@ export function SettingsForm({ data, onChange }: SettingsFormProps) {
                     type="button"
                     onClick={() => moveSection(idx, "down")}
                     disabled={idx === data.sectionOrder.length - 1}
-                    className="p-1.5 text-ink-muted hover:text-foreground disabled:opacity-30 rounded-lg hover:bg-sand-200/50 transition-colors"
+                    className="p-1.5 text-neutral-400 hover:text-foreground disabled:opacity-30 rounded-lg hover:bg-white/[0.07] transition-colors"
                     aria-label="Move section down"
                   >
                     <ArrowDown className="h-3.5 w-3.5" />
@@ -230,8 +230,8 @@ export function SettingsForm({ data, onChange }: SettingsFormProps) {
                     onClick={() => toggleSectionHidden(sectionId)}
                     className={`p-1.5 rounded-lg transition-colors ${
                       isHidden
-                        ? "text-terracotta-600 hover:text-terracotta-700 hover:bg-terracotta-50"
-                        : "text-ink-muted hover:text-foreground hover:bg-sand-200/50"
+                        ? "text-[#FF4500] hover:text-[#FF6A33] hover:bg-[#FF4500]/15"
+                        : "text-neutral-400 hover:text-foreground hover:bg-white/[0.07]"
                     }`}
                     aria-label={isHidden ? "Show section" : "Hide section"}
                   >

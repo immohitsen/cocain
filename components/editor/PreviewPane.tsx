@@ -33,7 +33,7 @@ export function PreviewPane({
 
   return (
     <div
-      className={`h-full w-full bg-[#050505] flex flex-col items-center justify-start overflow-y-auto ${getContainerPadding()} transition-all duration-300`}
+      className={`editor-scroll h-full w-full bg-[#050505] flex flex-col items-center justify-start overflow-y-auto ${getContainerPadding()} transition-all duration-300`}
     >
       {/* Device Frame */}
       <div
@@ -59,14 +59,14 @@ export function PreviewPane({
               </span>
             </div>
 
-            <div className="text-[10px] font-mono text-neutral-500 uppercase">
+            <div className="text-[10px] font-mono text-[#8A8A8A] uppercase">
               {viewportMode}
             </div>
           </div>
         )}
 
         {/* Live Template Content */}
-        <div className="flex-1 bg-background text-foreground overflow-y-auto">
+        <div className="editor-scroll flex-1 overflow-y-auto">
           <TemplateRenderer data={data} />
         </div>
       </div>

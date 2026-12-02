@@ -64,7 +64,7 @@ export function ProfileForm({ data, onChange }: ProfileFormProps) {
         <h2 className="font-serif text-2xl font-normal text-foreground">
           Personal Information
         </h2>
-        <p className="text-xs text-ink-muted mt-1 leading-relaxed">
+        <p className="text-xs text-neutral-400 mt-1 leading-relaxed">
           Tell visitors who you are and what you do. These details populate the main header of your portfolio.
         </p>
       </div>
@@ -72,8 +72,8 @@ export function ProfileForm({ data, onChange }: ProfileFormProps) {
       {/* Full Name & Headline */}
       <div className="space-y-4">
         <div className="space-y-1.5">
-          <label className="text-xs font-semibold uppercase tracking-wider text-ink-muted">
-            Full Name <span className="text-terracotta-500">*</span>
+          <label className="text-xs font-semibold uppercase tracking-wider text-neutral-400">
+            Full Name <span className="text-[#FF4500]">*</span>
           </label>
           <Input
             value={data.fullName}
@@ -83,15 +83,15 @@ export function ProfileForm({ data, onChange }: ProfileFormProps) {
         </div>
 
         <div className="space-y-1.5">
-          <label className="text-xs font-semibold uppercase tracking-wider text-ink-muted">
-            One-line Headline <span className="text-terracotta-500">*</span>
+          <label className="text-xs font-semibold uppercase tracking-wider text-neutral-400">
+            One-line Headline <span className="text-[#FF4500]">*</span>
           </label>
           <Input
             value={data.headline}
             onChange={(e) => updateField("headline", e.target.value)}
             placeholder="e.g. Product Marketing & Growth Strategist"
           />
-          <p className="text-[11px] text-ink-faint">
+          <p className="text-[11px] text-[#8A8A8A]">
             A concise statement summarizing your specialty or desired role.
           </p>
         </div>
@@ -100,15 +100,15 @@ export function ProfileForm({ data, onChange }: ProfileFormProps) {
       {/* Bio / About */}
       <div className="space-y-2">
         <div className="flex items-center justify-between">
-          <label className="text-xs font-semibold uppercase tracking-wider text-ink-muted">
-            Bio / About You <span className="text-terracotta-500">*</span>
+          <label className="text-xs font-semibold uppercase tracking-wider text-neutral-400">
+            Bio / About You <span className="text-[#FF4500]">*</span>
           </label>
           <button
             type="button"
             onClick={() => setShowAiModal(!showAiModal)}
-            className="inline-flex items-center gap-1.5 text-xs font-medium text-terracotta-600 hover:text-terracotta-700 bg-terracotta-50 hover:bg-terracotta-100 px-2.5 py-1 rounded-full border border-terracotta-200 transition-colors"
+            className="inline-flex items-center gap-1.5 text-xs font-medium text-[#FF4500] hover:text-[#FF6A33] bg-[#FF4500]/10 hover:bg-[#FF4500]/20 px-2.5 py-1 rounded-full border border-[#FF4500]/25 transition-colors"
           >
-            <Sparkles className="h-3.5 w-3.5 text-terracotta-500" />
+            <Sparkles className="h-3.5 w-3.5 text-[#FF4500]" />
             <span>✨ Improve bio</span>
           </button>
         </div>
@@ -118,20 +118,20 @@ export function ProfileForm({ data, onChange }: ProfileFormProps) {
           value={data.bio}
           onChange={(e) => updateField("bio", e.target.value)}
           placeholder="2-4 sentences describing your background, strengths, and what drives your work..."
-          className="w-full rounded-2xl border border-border bg-card p-3.5 text-sm text-foreground shadow-subtle placeholder:text-ink-faint focus:outline-none focus:ring-2 focus:ring-terracotta-500 focus:border-transparent transition-all leading-relaxed"
+          className="w-full rounded-2xl border border-border bg-card p-3.5 text-sm text-foreground shadow-subtle placeholder:text-[#8A8A8A] focus:outline-none focus:ring-2 focus:ring-[#FF4500] focus:border-transparent transition-all leading-relaxed"
         />
 
         {/* AI Bio Polish Suggestions Drawer */}
         {showAiModal && (
-          <div className="p-4 rounded-2xl border border-terracotta-200 bg-terracotta-50/60 space-y-3 animate-in fade-in duration-200">
+          <div className="p-4 rounded-2xl border border-[#FF4500]/25 bg-[#FF4500]/10 space-y-3 animate-in fade-in duration-200">
             <div className="flex items-center justify-between text-xs">
-              <span className="font-semibold text-terracotta-800 flex items-center gap-1.5">
+              <span className="font-semibold text-[#FFB08A] flex items-center gap-1.5">
                 <Sparkles className="h-3.5 w-3.5" />
                 Suggested Alternatives (Click to apply)
               </span>
               <button
                 onClick={() => setShowAiModal(false)}
-                className="text-terracotta-600 hover:underline"
+                className="text-[#FF4500] hover:underline"
               >
                 Close
               </button>
@@ -144,7 +144,7 @@ export function ProfileForm({ data, onChange }: ProfileFormProps) {
                     updateField("bio", suggestion);
                     setShowAiModal(false);
                   }}
-                  className="p-3 rounded-xl border border-terracotta-200/80 bg-white hover:border-terracotta-400 text-xs text-foreground cursor-pointer transition-all shadow-subtle hover:scale-[1.01]"
+                  className="p-3 rounded-xl border border-[#FF4500]/25 bg-white hover:border-[#FF4500]/50 text-xs text-foreground cursor-pointer transition-all shadow-subtle hover:scale-[1.01]"
                 >
                   <p className="leading-relaxed">{suggestion}</p>
                 </div>
@@ -157,7 +157,7 @@ export function ProfileForm({ data, onChange }: ProfileFormProps) {
       {/* Location & Email */}
       <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
         <div className="space-y-1.5">
-          <label className="text-xs font-semibold uppercase tracking-wider text-ink-muted">
+          <label className="text-xs font-semibold uppercase tracking-wider text-neutral-400">
             Location
           </label>
           <Input
@@ -168,7 +168,7 @@ export function ProfileForm({ data, onChange }: ProfileFormProps) {
         </div>
 
         <div className="space-y-1.5">
-          <label className="text-xs font-semibold uppercase tracking-wider text-ink-muted">
+          <label className="text-xs font-semibold uppercase tracking-wider text-neutral-400">
             Contact Email
           </label>
           <Input
@@ -182,7 +182,7 @@ export function ProfileForm({ data, onChange }: ProfileFormProps) {
 
       {/* Avatar Image URL */}
       <div className="space-y-1.5">
-        <label className="text-xs font-semibold uppercase tracking-wider text-ink-muted">
+        <label className="text-xs font-semibold uppercase tracking-wider text-neutral-400">
           Profile Photo URL
         </label>
         <div className="flex items-center gap-3">
@@ -200,7 +200,7 @@ export function ProfileForm({ data, onChange }: ProfileFormProps) {
             placeholder="https://example.com/photo.jpg"
           />
         </div>
-        <p className="text-[11px] text-ink-faint">
+        <p className="text-[11px] text-[#8A8A8A]">
           Paste a direct image link or leave empty to display your initials.
         </p>
       </div>
@@ -208,7 +208,7 @@ export function ProfileForm({ data, onChange }: ProfileFormProps) {
       {/* Social Profiles */}
       <div className="space-y-3 pt-2 border-t border-border">
         <div className="flex items-center justify-between">
-          <label className="text-xs font-semibold uppercase tracking-wider text-ink-muted">
+          <label className="text-xs font-semibold uppercase tracking-wider text-neutral-400">
             Social Profiles & Links
           </label>
           <Button
@@ -224,7 +224,7 @@ export function ProfileForm({ data, onChange }: ProfileFormProps) {
         </div>
 
         {data.socials?.length === 0 ? (
-          <p className="text-xs text-ink-faint italic py-2">
+          <p className="text-xs text-[#8A8A8A] italic py-2">
             No social links added yet. Add LinkedIn, GitHub, or your personal site.
           </p>
         ) : (
@@ -239,7 +239,7 @@ export function ProfileForm({ data, onChange }: ProfileFormProps) {
                       platform: e.target.value as SocialPlatform,
                     })
                   }
-                  className="h-11 rounded-2xl border border-border bg-card px-3 text-xs text-foreground font-medium focus:outline-none focus:ring-2 focus:ring-terracotta-500"
+                  className="h-11 rounded-2xl border border-border bg-card px-3 text-xs text-foreground font-medium focus:outline-none focus:ring-2 focus:ring-[#FF4500]"
                 >
                   {PLATFORMS.map((p) => (
                     <option key={p.id} value={p.id}>
@@ -263,7 +263,7 @@ export function ProfileForm({ data, onChange }: ProfileFormProps) {
                 <button
                   type="button"
                   onClick={() => handleRemoveSocial(idx)}
-                  className="p-2.5 text-ink-faint hover:text-red-600 rounded-xl hover:bg-red-50 transition-colors"
+                  className="p-2.5 text-[#8A8A8A] hover:text-red-600 rounded-xl hover:bg-red-50 transition-colors"
                   aria-label="Remove link"
                 >
                   <Trash2 className="h-4 w-4" />

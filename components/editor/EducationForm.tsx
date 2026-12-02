@@ -45,7 +45,7 @@ export function EducationForm({ data, onChange }: EducationFormProps) {
           <h2 className="font-serif text-2xl font-normal text-foreground">
             Education
           </h2>
-          <p className="text-xs text-ink-muted mt-0.5">
+          <p className="text-xs text-neutral-400 mt-0.5">
             Degrees, academic programs, bootcamps, and universities attended.
           </p>
         </div>
@@ -62,12 +62,12 @@ export function EducationForm({ data, onChange }: EducationFormProps) {
       </div>
 
       {data.length === 0 ? (
-        <div className="rounded-[24px] border border-dashed border-border p-8 text-center space-y-3 bg-sand-100/50">
-          <div className="h-10 w-10 rounded-full bg-sand-200 text-ink-muted flex items-center justify-center mx-auto">
+        <div className="rounded-[24px] border border-dashed border-border p-8 text-center space-y-3 bg-white/[0.04]">
+          <div className="h-10 w-10 rounded-full bg-white/[0.06] text-neutral-400 flex items-center justify-center mx-auto">
             <GraduationCap className="h-5 w-5" />
           </div>
           <p className="text-sm font-medium text-foreground">No education entries added</p>
-          <p className="text-xs text-ink-muted max-w-sm mx-auto">
+          <p className="text-xs text-neutral-400 max-w-sm mx-auto">
             Add college, university, online certification programs, or high school details.
           </p>
           <Button variant="outline" size="sm" onClick={handleAdd} className="gap-1.5">
@@ -89,17 +89,17 @@ export function EducationForm({ data, onChange }: EducationFormProps) {
                 {/* Header summary row */}
                 <div
                   onClick={() => setExpandedId(isExpanded ? null : item.id)}
-                  className="p-4 sm:p-5 flex items-center justify-between cursor-pointer hover:bg-sand-100/40 select-none"
+                  className="p-4 sm:p-5 flex items-center justify-between cursor-pointer hover:bg-white/[0.05] select-none"
                 >
                   <div className="flex items-center gap-3">
-                    <div className="h-8 w-8 rounded-xl bg-sand-200 text-ink-muted flex items-center justify-center font-mono text-xs font-semibold">
+                    <div className="h-8 w-8 rounded-xl bg-white/[0.06] text-neutral-400 flex items-center justify-center font-mono text-xs font-semibold">
                       {idx + 1}
                     </div>
                     <div>
                       <h3 className="text-sm font-semibold text-foreground">
                         {item.school || "Untitled School"}
                       </h3>
-                      <p className="text-xs text-ink-muted">
+                      <p className="text-xs text-neutral-400">
                         {item.degree || "Degree"} {item.field ? `in ${item.field}` : ""} • {item.start || "Start"} – {isCurrent ? "Present" : item.end || "End"}
                       </p>
                     </div>
@@ -112,15 +112,15 @@ export function EducationForm({ data, onChange }: EducationFormProps) {
                         e.stopPropagation();
                         handleRemove(item.id);
                       }}
-                      className="p-1.5 text-ink-faint hover:text-red-600 rounded-lg transition-colors"
+                      className="p-1.5 text-[#8A8A8A] hover:text-red-600 rounded-lg transition-colors"
                       aria-label="Delete entry"
                     >
                       <Trash2 className="h-4 w-4" />
                     </button>
                     {isExpanded ? (
-                      <ChevronUp className="h-4 w-4 text-ink-muted" />
+                      <ChevronUp className="h-4 w-4 text-neutral-400" />
                     ) : (
-                      <ChevronDown className="h-4 w-4 text-ink-muted" />
+                      <ChevronDown className="h-4 w-4 text-neutral-400" />
                     )}
                   </div>
                 </div>
@@ -129,8 +129,8 @@ export function EducationForm({ data, onChange }: EducationFormProps) {
                 {isExpanded && (
                   <div className="p-4 sm:p-6 pt-0 border-t border-border/70 space-y-4 animate-in fade-in duration-200">
                     <div className="space-y-1.5 pt-4">
-                      <label className="text-xs font-semibold uppercase tracking-wider text-ink-muted">
-                        School / University <span className="text-terracotta-500">*</span>
+                      <label className="text-xs font-semibold uppercase tracking-wider text-neutral-400">
+                        School / University <span className="text-[#FF4500]">*</span>
                       </label>
                       <Input
                         value={item.school}
@@ -141,8 +141,8 @@ export function EducationForm({ data, onChange }: EducationFormProps) {
 
                     <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
                       <div className="space-y-1.5">
-                        <label className="text-xs font-semibold uppercase tracking-wider text-ink-muted">
-                          Degree / Program <span className="text-terracotta-500">*</span>
+                        <label className="text-xs font-semibold uppercase tracking-wider text-neutral-400">
+                          Degree / Program <span className="text-[#FF4500]">*</span>
                         </label>
                         <Input
                           value={item.degree}
@@ -152,7 +152,7 @@ export function EducationForm({ data, onChange }: EducationFormProps) {
                       </div>
 
                       <div className="space-y-1.5">
-                        <label className="text-xs font-semibold uppercase tracking-wider text-ink-muted">
+                        <label className="text-xs font-semibold uppercase tracking-wider text-neutral-400">
                           Field of Study / Major
                         </label>
                         <Input
@@ -166,8 +166,8 @@ export function EducationForm({ data, onChange }: EducationFormProps) {
                     {/* Dates */}
                     <div className="grid grid-cols-1 sm:grid-cols-2 gap-4 items-end">
                       <div className="space-y-1.5">
-                        <label className="text-xs font-semibold uppercase tracking-wider text-ink-muted">
-                          Start Year / Date <span className="text-terracotta-500">*</span>
+                        <label className="text-xs font-semibold uppercase tracking-wider text-neutral-400">
+                          Start Year / Date <span className="text-[#FF4500]">*</span>
                         </label>
                         <Input
                           value={item.start}
@@ -178,17 +178,17 @@ export function EducationForm({ data, onChange }: EducationFormProps) {
 
                       <div className="space-y-1.5">
                         <div className="flex items-center justify-between">
-                          <label className="text-xs font-semibold uppercase tracking-wider text-ink-muted">
+                          <label className="text-xs font-semibold uppercase tracking-wider text-neutral-400">
                             Graduation / End Year
                           </label>
-                          <label className="flex items-center gap-1.5 text-xs text-ink-muted cursor-pointer">
+                          <label className="flex items-center gap-1.5 text-xs text-neutral-400 cursor-pointer">
                             <input
                               type="checkbox"
                               checked={isCurrent}
                               onChange={(e) =>
                                 handleUpdate(item.id, { end: e.target.checked ? null : "2021" })
                               }
-                              className="rounded text-terracotta-600 focus:ring-terracotta-500"
+                              className="rounded text-[#FF4500] focus:ring-[#FF4500]"
                             />
                             <span>Currently studying</span>
                           </label>
@@ -204,7 +204,7 @@ export function EducationForm({ data, onChange }: EducationFormProps) {
 
                     {/* School logo */}
                     <div className="space-y-1.5">
-                      <label className="text-xs font-semibold uppercase tracking-wider text-ink-muted">
+                      <label className="text-xs font-semibold uppercase tracking-wider text-neutral-400">
                         School Logo URL
                       </label>
                       <Input
@@ -216,7 +216,7 @@ export function EducationForm({ data, onChange }: EducationFormProps) {
 
                     {/* Notes / Honors */}
                     <div className="space-y-1.5">
-                      <label className="text-xs font-semibold uppercase tracking-wider text-ink-muted">
+                      <label className="text-xs font-semibold uppercase tracking-wider text-neutral-400">
                         Honors, Activities & Notes
                       </label>
                       <Input

@@ -55,7 +55,7 @@ export function ExtrasForm({ data, onChange }: ExtrasFormProps) {
           <h2 className="font-serif text-2xl font-normal text-foreground">
             Honors, Certifications &amp; Publications
           </h2>
-          <p className="text-xs text-ink-muted mt-1 leading-relaxed">
+          <p className="text-xs text-neutral-400 mt-1 leading-relaxed">
             Optional highlights to showcase verified credentials, recognitions, or articles.
           </p>
         </div>
@@ -71,7 +71,7 @@ export function ExtrasForm({ data, onChange }: ExtrasFormProps) {
       </div>
 
       {data.length === 0 ? (
-        <div className="p-8 text-center rounded-2xl border border-dashed border-border text-xs text-ink-muted space-y-3">
+        <div className="p-8 text-center rounded-2xl border border-dashed border-border text-xs text-neutral-400 space-y-3">
           <p>No extra honors or certifications added yet.</p>
           <div className="flex flex-wrap justify-center gap-2">
             {TYPE_OPTIONS.map((opt) => (
@@ -79,7 +79,7 @@ export function ExtrasForm({ data, onChange }: ExtrasFormProps) {
                 key={opt.id}
                 type="button"
                 onClick={() => handleAddExtra(opt.id)}
-                className="text-[11px] font-mono px-3 py-1 rounded-full border border-border bg-card text-ink-muted hover:text-foreground hover:border-[#FF4500]/40 transition-colors"
+                className="text-[11px] font-mono px-3 py-1 rounded-full border border-border bg-card text-neutral-400 hover:text-foreground hover:border-[#FF4500]/40 transition-colors"
               >
                 + Add {opt.label}
               </button>
@@ -100,15 +100,15 @@ export function ExtrasForm({ data, onChange }: ExtrasFormProps) {
                     onClick={() => setExpandedId(isExpanded ? null : item.id)}
                     className="flex-1 flex items-center gap-3 cursor-pointer select-none"
                   >
-                    <div className="h-8 w-8 rounded-xl bg-[#FF4500]/10 text-terracotta-500 flex items-center justify-center shrink-0">
+                    <div className="h-8 w-8 rounded-xl bg-[#FF4500]/10 text-[#FF4500] flex items-center justify-center shrink-0">
                       <Award className="h-4 w-4" />
                     </div>
                     <div>
                       <h4 className="text-sm font-semibold text-foreground">
                         {item.title || "Untitled Entry"}
                       </h4>
-                      <p className="text-xs text-ink-muted">
-                        <span className="capitalize font-mono text-[10px] text-terracotta-600 mr-2">
+                      <p className="text-xs text-neutral-400">
+                        <span className="capitalize font-mono text-[10px] text-[#FF4500] mr-2">
                           {item.type}
                         </span>
                         {item.subtitle && `• ${item.subtitle}`}
@@ -120,7 +120,7 @@ export function ExtrasForm({ data, onChange }: ExtrasFormProps) {
                     <button
                       type="button"
                       onClick={() => handleRemove(item.id)}
-                      className="p-2 text-ink-muted hover:text-red-500 rounded-lg transition-colors"
+                      className="p-2 text-neutral-400 hover:text-red-500 rounded-lg transition-colors"
                       aria-label="Remove item"
                     >
                       <Trash2 className="h-4 w-4" />
@@ -128,7 +128,7 @@ export function ExtrasForm({ data, onChange }: ExtrasFormProps) {
                     <button
                       type="button"
                       onClick={() => setExpandedId(isExpanded ? null : item.id)}
-                      className="p-2 text-ink-muted hover:text-foreground rounded-lg transition-colors"
+                      className="p-2 text-neutral-400 hover:text-foreground rounded-lg transition-colors"
                       aria-label={isExpanded ? "Collapse item" : "Expand item"}
                     >
                       {isExpanded ? (
@@ -144,7 +144,7 @@ export function ExtrasForm({ data, onChange }: ExtrasFormProps) {
                   <div className="mt-4 pt-4 border-t border-border space-y-4 animate-in fade-in duration-200">
                     <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
                       <div className="space-y-1.5">
-                        <label className="text-xs font-semibold uppercase tracking-wider text-ink-muted">
+                        <label className="text-xs font-semibold uppercase tracking-wider text-neutral-400">
                           Type
                         </label>
                         <select
@@ -154,7 +154,7 @@ export function ExtrasForm({ data, onChange }: ExtrasFormProps) {
                               type: e.target.value as ExtraType,
                             })
                           }
-                          className="h-11 w-full rounded-2xl border border-border bg-card px-3 text-xs text-foreground font-medium focus:outline-none focus:ring-2 focus:ring-terracotta-500"
+                          className="h-11 w-full rounded-2xl border border-border bg-card px-3 text-xs text-foreground font-medium focus:outline-none focus:ring-2 focus:ring-[#FF4500]"
                         >
                           {TYPE_OPTIONS.map((t) => (
                             <option key={t.id} value={t.id}>
@@ -165,7 +165,7 @@ export function ExtrasForm({ data, onChange }: ExtrasFormProps) {
                       </div>
 
                       <div className="space-y-1.5">
-                        <label className="text-xs font-semibold uppercase tracking-wider text-ink-muted">
+                        <label className="text-xs font-semibold uppercase tracking-wider text-neutral-400">
                           Date / Year
                         </label>
                         <Input
@@ -179,7 +179,7 @@ export function ExtrasForm({ data, onChange }: ExtrasFormProps) {
                     </div>
 
                     <div className="space-y-1.5">
-                      <label className="text-xs font-semibold uppercase tracking-wider text-ink-muted">
+                      <label className="text-xs font-semibold uppercase tracking-wider text-neutral-400">
                         Title / Name
                       </label>
                       <Input
@@ -193,7 +193,7 @@ export function ExtrasForm({ data, onChange }: ExtrasFormProps) {
 
                     <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
                       <div className="space-y-1.5">
-                        <label className="text-xs font-semibold uppercase tracking-wider text-ink-muted">
+                        <label className="text-xs font-semibold uppercase tracking-wider text-neutral-400">
                           Issuing Org / Publisher
                         </label>
                         <Input
@@ -206,7 +206,7 @@ export function ExtrasForm({ data, onChange }: ExtrasFormProps) {
                       </div>
 
                       <div className="space-y-1.5">
-                        <label className="text-xs font-semibold uppercase tracking-wider text-ink-muted">
+                        <label className="text-xs font-semibold uppercase tracking-wider text-neutral-400">
                           Location
                         </label>
                         <Input
@@ -219,7 +219,7 @@ export function ExtrasForm({ data, onChange }: ExtrasFormProps) {
                       </div>
 
                       <div className="space-y-1.5">
-                        <label className="text-xs font-semibold uppercase tracking-wider text-ink-muted">
+                        <label className="text-xs font-semibold uppercase tracking-wider text-neutral-400">
                           Logo / Image URL
                         </label>
                         <Input
@@ -232,7 +232,7 @@ export function ExtrasForm({ data, onChange }: ExtrasFormProps) {
                       </div>
 
                       <div className="space-y-1.5 sm:col-span-2">
-                        <label className="text-xs font-semibold uppercase tracking-wider text-ink-muted">
+                        <label className="text-xs font-semibold uppercase tracking-wider text-neutral-400">
                           Description
                         </label>
                         <textarea
@@ -242,12 +242,12 @@ export function ExtrasForm({ data, onChange }: ExtrasFormProps) {
                             handleUpdate(item.id, { description: e.target.value })
                           }
                           placeholder="What it was and what you did..."
-                          className="w-full rounded-2xl border border-border bg-card p-3 text-xs text-foreground shadow-subtle placeholder:text-ink-faint focus:outline-none focus:ring-2 focus:ring-terracotta-500 leading-relaxed"
+                          className="w-full rounded-2xl border border-border bg-card p-3 text-xs text-foreground shadow-subtle placeholder:text-[#8A8A8A] focus:outline-none focus:ring-2 focus:ring-[#FF4500] leading-relaxed"
                         />
                       </div>
 
                       <div className="space-y-1.5">
-                        <label className="text-xs font-semibold uppercase tracking-wider text-ink-muted">
+                        <label className="text-xs font-semibold uppercase tracking-wider text-neutral-400">
                           Credential / Article Link
                         </label>
                         <Input

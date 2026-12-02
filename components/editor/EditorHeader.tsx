@@ -28,7 +28,7 @@ export function EditorHeader({
       <div className="flex items-center gap-3">
         <Link
           href="/"
-          className="p-2 -ml-2 text-ink-muted hover:text-white rounded-xl hover:bg-white/5 transition-colors"
+          className="p-2 -ml-2 text-neutral-400 hover:text-white rounded-xl hover:bg-white/5 transition-colors"
           title="Return to homepage"
         >
           <ArrowLeft className="h-4 w-4" />

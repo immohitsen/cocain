@@ -56,15 +56,15 @@ export function SkillsForm({ data, onChange }: SkillsFormProps) {
         <h2 className="font-serif text-2xl font-normal text-foreground">
           Skills &amp; Capabilities
         </h2>
-        <p className="text-xs text-ink-muted mt-1 leading-relaxed">
+        <p className="text-xs text-neutral-400 mt-1 leading-relaxed">
           Highlight tools, methodologies, and technical or business proficiencies.
         </p>
       </div>
 
       {/* Quick Add Form */}
       <div className="rounded-2xl border border-border bg-card p-4 space-y-3 shadow-subtle">
-        <label className="text-xs font-semibold uppercase tracking-wider text-ink-muted flex items-center gap-1.5">
-          <Tag className="h-3.5 w-3.5 text-terracotta-500" />
+        <label className="text-xs font-semibold uppercase tracking-wider text-neutral-400 flex items-center gap-1.5">
+          <Tag className="h-3.5 w-3.5 text-[#FF4500]" />
           Quick Add Skill
         </label>
         <div className="flex flex-col sm:flex-row gap-2">
@@ -96,7 +96,7 @@ export function SkillsForm({ data, onChange }: SkillsFormProps) {
       {/* Skills Display / Tag Cloud */}
       <div className="space-y-4">
         {data.length === 0 ? (
-          <div className="p-8 text-center rounded-2xl border border-dashed border-border text-xs text-ink-muted">
+          <div className="p-8 text-center rounded-2xl border border-dashed border-border text-xs text-neutral-400">
             No skills added yet. Type a skill name above and press Enter.
           </div>
         ) : (
@@ -109,14 +109,14 @@ export function SkillsForm({ data, onChange }: SkillsFormProps) {
                 >
                   <span className="font-medium">{skill.name}</span>
                   {skill.group && (
-                    <span className="text-[10px] font-mono text-terracotta-600 bg-[#FF4500]/10 px-1.5 py-0.5 rounded">
+                    <span className="text-[10px] font-mono text-[#FF4500] bg-[#FF4500]/10 px-1.5 py-0.5 rounded">
                       {skill.group}
                     </span>
                   )}
                   <button
                     type="button"
                     onClick={() => handleRemoveSkill(skill.id)}
-                    className="text-ink-muted hover:text-red-500 transition-colors ml-0.5"
+                    className="text-neutral-400 hover:text-red-500 transition-colors ml-0.5"
                     aria-label={`Remove ${skill.name}`}
                   >
                     <Trash2 className="h-3 w-3" />
@@ -125,7 +125,7 @@ export function SkillsForm({ data, onChange }: SkillsFormProps) {
               ))}
             </div>
 
-            <p className="text-[11px] text-ink-faint">
+            <p className="text-[11px] text-[#8A8A8A]">
               Tip: Skills are rendered as badges styled to match whichever template you pick.
             </p>
           </div>
