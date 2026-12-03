@@ -328,3 +328,55 @@ export const defaultPortfolioData: PortfolioData = {
     hiddenSections: [],
   },
 };
+
+/**
+ * A genuinely blank portfolio: what a new user starts from.
+ *
+ * `defaultPortfolioData` is the demo person (Elena) and is only for the
+ * showcase and sample gallery. Seeding the editor from it meant a first-time
+ * user — or anyone opening the editor on a fresh browser — was handed a
+ * stranger's career to edit.
+ *
+ * Not parseable by PortfolioDataSchema on purpose: name, headline and bio are
+ * required to *publish*, and a brand-new draft legitimately has none of them.
+ * Publish still validates and reports exactly which fields are missing.
+ */
+export const emptyPortfolioData: PortfolioData = {
+  profile: {
+    fullName: "",
+    headline: "",
+    bio: "",
+    location: "",
+    email: "",
+    avatarUrl: "",
+    socials: [],
+  },
+  experience: [],
+  education: [],
+  projects: [],
+  skills: [],
+  extras: [],
+  settings: {
+    template: DEFAULT_TEMPLATE_ID,
+    theme: "system",
+    accentColor: "#D97706",
+    fontPair: "editorial",
+    sectionOrder: ["experience", "projects", "education", "skills", "extras"],
+    hiddenSections: [],
+  },
+};
+
+/**
+ * Lenient variant for drafts in progress.
+ *
+ * The strict schema requires name/headline/bio because a *published* page
+ * needs them. Draft storage was validating against it, so any half-finished
+ * draft failed and was silently replaced by the fallback on the next reload.
+ */
+export const PortfolioDraftSchema = PortfolioDataSchema.extend({
+  profile: ProfileSchema.extend({
+    fullName: z.string(),
+    headline: z.string(),
+    bio: z.string(),
+  }),
+});

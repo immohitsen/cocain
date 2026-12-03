@@ -1,33 +1,38 @@
-import { PortfolioData, defaultPortfolioData, PortfolioDataSchema } from "./schema";
+import { PortfolioData, emptyPortfolioData, PortfolioDraftSchema } from "./schema";
 
 const STORAGE_KEY = "folio_user_draft_v1";
 
 /**
- * Load portfolio draft from localStorage with schema validation
- * Falls back to defaultPortfolioData if no draft exists or if corrupt
+ * Load portfolio draft from localStorage.
+ *
+ * Validated with PortfolioDraftSchema, not the strict publish schema: a draft
+ * in progress legitimately has no name/headline/bio yet, and validating it
+ * against the strict one discarded real work on every reload.
+ *
+ * Falls back to a blank portfolio - never to the demo person.
  */
 export function loadDraftFromStorage(): PortfolioData {
   if (typeof window === "undefined") {
-    return defaultPortfolioData;
+    return emptyPortfolioData;
   }
 
   try {
     const raw = localStorage.getItem(STORAGE_KEY);
     if (!raw) {
-      return defaultPortfolioData;
+      return emptyPortfolioData;
     }
 
     const parsed = JSON.parse(raw);
-    const validated = PortfolioDataSchema.safeParse(parsed);
+    const validated = PortfolioDraftSchema.safeParse(parsed);
     if (validated.success) {
       return validated.data;
     } else {
-      console.warn("Stored draft failed schema validation, resetting to default:", validated.error);
-      return defaultPortfolioData;
+      console.warn("Stored draft failed validation, starting blank:", validated.error);
+      return emptyPortfolioData;
     }
   } catch (err) {
     console.error("Failed to read draft from localStorage:", err);
-    return defaultPortfolioData;
+    return emptyPortfolioData;
   }
 }
 

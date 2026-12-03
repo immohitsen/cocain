@@ -1,4 +1,5 @@
 import Link from "next/link";
+import { PortfolioActions } from "./PortfolioActions";
 import { ExternalLink, PencilLine, Globe, FileText, Plus } from "lucide-react";
 
 export interface PortfolioRow {
@@ -75,8 +76,11 @@ export function PortfolioList({ rows }: { rows: PortfolioRow[] }) {
             </div>
 
             <div className="flex shrink-0 items-center gap-2">
+              {/* The slug is what tells the editor which portfolio to open.
+                  Without it every row opened whatever happened to be in this
+                  browser's local draft. */}
               <Link
-                href="/editor"
+                href={`/editor?slug=${encodeURIComponent(p.slug)}`}
                 className="inline-flex items-center gap-1.5 rounded-full border border-white/12 bg-white/[0.04] px-4 py-2 text-xs font-medium text-neutral-200 transition-colors hover:bg-white/[0.1] hover:text-white"
               >
                 <PencilLine className="h-3.5 w-3.5" />
@@ -94,6 +98,7 @@ export function PortfolioList({ rows }: { rows: PortfolioRow[] }) {
                   <ExternalLink className="h-3 w-3 text-neutral-500" />
                 </Link>
               )}
+              <PortfolioActions id={p.id} slug={p.slug} published={p.published} />
             </div>
           </div>
         </li>

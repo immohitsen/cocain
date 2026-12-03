@@ -1,10 +1,11 @@
 "use client";
 
-import React, { useState, useEffect } from "react";
+import React, { useState, useEffect, Suspense } from "react";
 import Link from "next/link";
+import { useSearchParams } from "next/navigation";
 import {
   PortfolioData,
-  defaultPortfolioData,
+  emptyPortfolioData,
   TemplateId,
   Profile,
   Experience,
@@ -14,7 +15,6 @@ import {
   Extra,
   Settings,
 } from "@/lib/schema";
-import { elenaPortfolioData } from "@/lib/mock-data";
 import {
   loadDraftFromStorage,
   saveDraftToStorage,
@@ -30,6 +30,7 @@ import { EducationForm } from "@/components/editor/EducationForm";
 import { SkillsForm } from "@/components/editor/SkillsForm";
 import { ExtrasForm } from "@/components/editor/ExtrasForm";
 import { SettingsForm } from "@/components/editor/SettingsForm";
+import { createClient } from "@/lib/supabase/client";
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
 import { DEFAULT_TEMPLATE_ID } from "@/components/templates/ids";
@@ -71,11 +72,30 @@ const TABS: { id: ActiveTab; label: string; icon: React.ComponentType<{ classNam
 ];
 
 export default function EditorPage() {
-  const [data, setData] = useState<PortfolioData>(defaultPortfolioData);
+  return (
+    <Suspense
+      fallback={
+        <div className="min-h-screen bg-[#050505] flex items-center justify-center text-white font-mono text-xs">
+          Loading editor...
+        </div>
+      }
+    >
+      <Editor />
+    </Suspense>
+  );
+}
+
+function Editor() {
+  const searchParams = useSearchParams();
+  /** Set when arriving from the dashboard: which saved portfolio to open. */
+  const editingSlug = searchParams.get("slug");
+
+  const [data, setData] = useState<PortfolioData>(emptyPortfolioData);
   const [activeTab, setActiveTab] = useState<ActiveTab>("profile");
   const [viewportMode, setViewportMode] = useState<"desktop" | "tablet" | "mobile">("desktop");
   const [isSaving, setIsSaving] = useState(false);
   const [hasLoaded, setHasLoaded] = useState(false);
+  const [loadError, setLoadError] = useState<string | null>(null);
 
   // Publish Dialog States
   const [showPublishModal, setShowPublishModal] = useState(false);
@@ -85,22 +105,58 @@ export default function EditorPage() {
   const [publishError, setPublishError] = useState<string | null>(null);
   const [copiedLink, setCopiedLink] = useState(false);
 
-  // Load draft on mount
+  /**
+   * What to open, in order:
+   *   1. ?slug=... from the dashboard -> that saved portfolio, read from
+   *      Supabase (RLS scopes the read to its owner).
+   *   2. otherwise the local draft.
+   * An empty editor stays empty. It used to seed a demo person's whole career,
+   * which meant "Edit" on a fresh browser opened someone else's resume.
+   */
   useEffect(() => {
-    const draft = loadDraftFromStorage();
-    // If draft is completely empty, populate with Elena's mock data so user has immediate visual richness
-    if (!draft.profile.fullName) {
-      setData(elenaPortfolioData);
-      setSlugInput("elena");
-    } else {
+    let cancelled = false;
+
+    const slugToSlug = (name: string) =>
+      name ? name.toLowerCase().replace(/[^a-z0-9]+/g, "-").replace(/^-|-$/g, "") : "";
+
+    async function load() {
+      if (editingSlug) {
+        try {
+          const supabase = createClient();
+          const { data: row, error } = await supabase
+            .from("portfolios")
+            .select("slug, data")
+            .eq("slug", editingSlug)
+            .maybeSingle();
+
+          if (!cancelled && !error && row?.data) {
+            setData(row.data as PortfolioData);
+            setSlugInput(row.slug as string);
+            setHasLoaded(true);
+            return;
+          }
+          if (!cancelled && !row) {
+            setLoadError(
+              `No portfolio called "${editingSlug}" on your account. Showing your local draft instead.`
+            );
+          }
+        } catch {
+          if (!cancelled) setLoadError("Could not reach the server. Showing your local draft.");
+        }
+      }
+
+      if (cancelled) return;
+      const draft = loadDraftFromStorage();
       setData(draft);
-      const initialSlug = draft.profile.fullName
-        ? draft.profile.fullName.toLowerCase().replace(/[^a-z0-9]/g, "-")
-        : "my-portfolio";
-      setSlugInput(initialSlug);
+      setSlugInput(editingSlug || slugToSlug(draft.profile.fullName) || "");
+      setHasLoaded(true);
     }
-    setHasLoaded(true);
-  }, []);
+
+    load();
+    return () => {
+      cancelled = true;
+    };
+  }, [editingSlug]);
 
   // Autosave to localStorage on data change
   const updateData = (nextData: PortfolioData) => {
