@@ -1,5 +1,6 @@
 import Link from "next/link";
 import { Plus } from "lucide-react";
+import { ThemeToggle } from "@/components/ThemeToggle";
 
 export function DashboardShell({
   email,
@@ -11,8 +12,8 @@ export function DashboardShell({
   const initial = (email.trim()[0] ?? "?").toUpperCase();
 
   return (
-    <div className="min-h-screen bg-[#050505] text-white">
-      <header className="sticky top-0 z-30 border-b border-white/[0.07] bg-[#050505]/85 backdrop-blur-xl">
+    <div className="min-h-screen bg-background text-foreground">
+      <header className="sticky top-0 z-30 border-b border-border bg-background/85 backdrop-blur-xl">
         <div className="mx-auto flex max-w-5xl items-center justify-between gap-4 px-6 py-4">
           <Link href="/" className="font-serif text-lg">
             Cocain<span className="text-[#FF4500]">.</span>
@@ -27,10 +28,12 @@ export function DashboardShell({
               New portfolio
             </Link>
 
+            <ThemeToggle />
+
             <div className="flex items-center gap-2">
               <span
                 title={email}
-                className="flex h-8 w-8 items-center justify-center rounded-full bg-white/10 text-xs font-semibold"
+                className="flex h-8 w-8 items-center justify-center rounded-full bg-muted text-xs font-semibold"
               >
                 {initial}
               </span>
@@ -38,7 +41,7 @@ export function DashboardShell({
               <form action="/auth/signout" method="post">
                 <button
                   type="submit"
-                  className="rounded-full px-3 py-1.5 text-xs font-mono text-neutral-400 transition-colors hover:bg-white/[0.07] hover:text-white"
+                  className="rounded-full px-3 py-1.5 text-xs font-mono text-muted-foreground transition-colors hover:bg-muted hover:text-foreground"
                 >
                   Sign out
                 </button>
@@ -51,8 +54,8 @@ export function DashboardShell({
       <main className="mx-auto max-w-5xl px-6 py-10 space-y-8">
         <div className="space-y-1">
           <h1 className="font-serif text-3xl font-normal">Your portfolios</h1>
-          <p className="text-sm text-neutral-400">
-            Signed in as <span className="text-neutral-200">{email}</span>
+          <p className="text-sm text-muted-foreground">
+            Signed in as <span className="text-foreground">{email}</span>
           </p>
         </div>
         {children}

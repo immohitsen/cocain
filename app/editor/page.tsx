@@ -75,7 +75,7 @@ export default function EditorPage() {
   return (
     <Suspense
       fallback={
-        <div className="min-h-screen bg-[#050505] flex items-center justify-center text-white font-mono text-xs">
+        <div className="dark min-h-screen bg-[#050505] flex items-center justify-center text-white font-mono text-xs">
           Loading editor...
         </div>
       }
@@ -239,14 +239,14 @@ function Editor() {
 
   if (!hasLoaded) {
     return (
-      <div className="min-h-screen bg-[#050505] flex items-center justify-center text-white font-mono text-xs">
+      <div className="dark min-h-screen bg-[#050505] flex items-center justify-center text-white font-mono text-xs">
         Loading editor...
       </div>
     );
   }
 
   return (
-    <div className="h-screen w-screen flex flex-col overflow-hidden bg-[#050505] text-white">
+    <div className="dark h-screen w-screen flex flex-col overflow-hidden bg-[#050505] text-white">
       {/* Top Navigation & Status Bar */}
       <EditorHeader
         template={(data.settings?.template as TemplateId) || DEFAULT_TEMPLATE_ID}

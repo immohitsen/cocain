@@ -63,7 +63,7 @@ export function PortfolioActions({
         aria-label={`Actions for ${slug}`}
         aria-expanded={open}
         onClick={() => setOpen((v) => !v)}
-        className="inline-flex h-9 w-9 items-center justify-center rounded-full border border-white/12 bg-white/[0.04] text-neutral-300 transition-colors hover:bg-white/[0.1] hover:text-white"
+        className="inline-flex h-9 w-9 items-center justify-center rounded-full border border-border bg-muted/40 text-foreground/70 transition-colors hover:bg-muted hover:text-foreground"
       >
         <MoreHorizontal className="h-4 w-4" />
       </button>
@@ -73,19 +73,19 @@ export function PortfolioActions({
           {/* click-away */}
           <div className="fixed inset-0 z-10" onClick={() => { setOpen(false); setConfirming(false); }} />
 
-          <div className="absolute right-0 z-20 mt-2 w-64 overflow-hidden rounded-xl border border-white/12 bg-[#101010] p-1.5 shadow-[0_20px_50px_rgba(0,0,0,0.7)]">
+          <div className="absolute right-0 z-20 mt-2 w-64 overflow-hidden rounded-xl border border-border bg-popover p-1.5 shadow-[0_20px_50px_rgba(0,0,0,0.35)]">
             {!confirming ? (
               <>
                 {published && (
                   <button
                     type="button"
                     onClick={copyLink}
-                    className="flex w-full items-center gap-2.5 rounded-lg px-3 py-2 text-left text-sm text-neutral-200 transition-colors hover:bg-white/[0.07]"
+                    className="flex w-full items-center gap-2.5 rounded-lg px-3 py-2 text-left text-sm text-foreground/85 transition-colors hover:bg-muted"
                   >
                     {copied ? (
                       <Check className="h-4 w-4 text-emerald-400" />
                     ) : (
-                      <Link2 className="h-4 w-4 text-neutral-400" />
+                      <Link2 className="h-4 w-4 text-muted-foreground" />
                     )}
                     {copied ? "Link copied" : "Copy public link"}
                   </button>
@@ -97,19 +97,19 @@ export function PortfolioActions({
                   onClick={() =>
                     run(() => (published ? unpublishPortfolio(id) : republishPortfolio(id)))
                   }
-                  className="flex w-full items-center gap-2.5 rounded-lg px-3 py-2 text-left text-sm text-neutral-200 transition-colors hover:bg-white/[0.07] disabled:opacity-50"
+                  className="flex w-full items-center gap-2.5 rounded-lg px-3 py-2 text-left text-sm text-foreground/85 transition-colors hover:bg-muted disabled:opacity-50"
                 >
                   {pending ? (
-                    <Loader2 className="h-4 w-4 animate-spin text-neutral-400" />
+                    <Loader2 className="h-4 w-4 animate-spin text-muted-foreground" />
                   ) : published ? (
-                    <EyeOff className="h-4 w-4 text-neutral-400" />
+                    <EyeOff className="h-4 w-4 text-muted-foreground" />
                   ) : (
-                    <Globe2 className="h-4 w-4 text-neutral-400" />
+                    <Globe2 className="h-4 w-4 text-muted-foreground" />
                   )}
                   {published ? "Take offline" : "Put back online"}
                 </button>
 
-                <div className="my-1 h-px bg-white/[0.07]" />
+                <div className="my-1 h-px bg-border" />
 
                 <button
                   type="button"
@@ -122,25 +122,25 @@ export function PortfolioActions({
               </>
             ) : (
               <div className="space-y-2.5 p-2">
-                <p className="text-xs leading-relaxed text-neutral-300">
-                  This deletes <span className="font-mono text-white">/{slug}</span> for good.
+                <p className="text-xs leading-relaxed text-foreground/80">
+                  This deletes <span className="font-mono text-foreground">/{slug}</span> for good.
                   {published && " Anyone with the link will get a 404."}
                 </p>
-                <p className="text-[11px] text-[#8A8A8A]">
-                  Type <span className="font-mono text-neutral-300">{slug}</span> to confirm.
+                <p className="text-[11px] text-muted-foreground">
+                  Type <span className="font-mono text-foreground/80">{slug}</span> to confirm.
                 </p>
                 <input
                   autoFocus
                   value={typed}
                   onChange={(e) => setTyped(e.target.value)}
                   placeholder={slug}
-                  className="w-full rounded-lg border border-white/12 bg-black/40 px-2.5 py-1.5 font-mono text-xs text-white placeholder:text-neutral-600 focus:border-red-500/60 focus:outline-none"
+                  className="w-full rounded-lg border border-border bg-background px-2.5 py-1.5 font-mono text-xs text-foreground placeholder:text-muted-foreground focus:border-red-500/60 focus:outline-none"
                 />
                 <div className="flex items-center justify-end gap-2 pt-0.5">
                   <button
                     type="button"
                     onClick={() => { setConfirming(false); setTyped(""); }}
-                    className="rounded-lg px-2.5 py-1.5 text-xs text-neutral-400 hover:text-white"
+                    className="rounded-lg px-2.5 py-1.5 text-xs text-muted-foreground hover:text-foreground"
                   >
                     Cancel
                   </button>

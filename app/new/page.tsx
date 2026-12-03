@@ -140,7 +140,7 @@ export default function NewPortfolioPage() {
   };
 
   return (
-    <div className="min-h-screen bg-[#050505] text-white selection:bg-[#FF4500] selection:text-white flex flex-col font-sans">
+    <div className="dark min-h-screen bg-[#050505] text-white selection:bg-[#FF4500] selection:text-white flex flex-col font-sans">
       {/* Top Navbar */}
       <header className="py-6 px-6 sm:px-12 flex items-center justify-between border-b border-white/[0.06]">
         <Link

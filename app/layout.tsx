@@ -1,6 +1,7 @@
 import type { Metadata } from "next";
 import { Fraunces, Plus_Jakarta_Sans } from "next/font/google";
 import "./globals.css";
+import { ThemeProvider } from "@/components/theme-provider";
 
 const plusJakarta = Plus_Jakarta_Sans({
   subsets: ["latin"],
@@ -26,12 +27,19 @@ export default function RootLayout({
   children: React.ReactNode;
 }>) {
   return (
+    // suppressHydrationWarning: next-themes sets the class on <html> before
+    // React hydrates, so the server and client markup differ by design.
     <html
       lang="en"
+      suppressHydrationWarning
       className={`${plusJakarta.variable} ${fraunces.variable}`}
     >
-      <body className="min-h-screen font-sans bg-[#050505] text-white antialiased selection:bg-[#FF4500] selection:text-white">
-        {children}
+      {/* The palette comes from tokens now, not hardcoded hex. Surfaces that
+          are dark by design carry their own .dark class. */}
+      <body className="min-h-screen font-sans bg-background text-foreground antialiased selection:bg-[#FF4500] selection:text-white">
+        <ThemeProvider attribute="class" defaultTheme="system" enableSystem disableTransitionOnChange>
+          {children}
+        </ThemeProvider>
       </body>
     </html>
   );

@@ -70,7 +70,7 @@ export function PreviewPane({
             position:fixed, so its backdrop spans the whole window and bleeds a
             pale strip across the editor's form panel. "preview" makes the dock
             sticky and its backdrop absolute, confining both to this pane. */}
-        <div className="editor-scroll relative flex-1 overflow-y-auto">
+        <div className="tpl-force-light editor-scroll relative flex-1 overflow-y-auto bg-white">
           <TemplateRenderer data={data} mode="preview" />
         </div>
       </div>

@@ -8,7 +8,50 @@
 @import "../components/templates/magic/theme.css";
 
 @layer base {
+  /*
+   * Light is the default so `:root` means light, the way every shadcn consumer
+   * expects. The SaaS used to be dark-only with the dark values sitting in
+   * `:root` and no `.dark` block at all, which made the tokens untoggleable.
+   *
+   * Surfaces that are dark *by design* (the landing page, the editor) now carry
+   * an explicit `.dark` class, so they stay dark whatever the user picks.
+   */
   :root {
+    --bg: #FFFFFF;
+    --background: 0 0% 100%;
+    --foreground: 0 0% 9%;
+
+    --card: 0 0% 100%;
+    --card-foreground: 0 0% 9%;
+
+    --popover: 0 0% 100%;
+    --popover-foreground: 0 0% 9%;
+
+    --primary: 16 100% 50%; /* #FF4500 — brand orange, same in both modes */
+    --primary-foreground: 0 0% 100%;
+
+    --secondary: 0 0% 96%;
+    --secondary-foreground: 0 0% 9%;
+
+    --muted: 0 0% 96%;
+    --muted-foreground: 0 0% 40%;
+
+    --accent: 16 100% 50%;
+    --accent-foreground: 0 0% 100%;
+
+    --destructive: 0 72% 46%;
+    --destructive-foreground: 0 0% 100%;
+
+    --border: 0 0% 90%;
+    --input: 0 0% 88%;
+    --ring: 16 100% 50%;
+
+    --radius: 1.5rem;
+  }
+
+  /* The previous :root, unchanged in value, so every dark surface renders
+     exactly as it did before this split. */
+  .dark {
     --bg: #050505;
     --background: 0 0% 2%; /* #050505 */
     --foreground: 0 0% 98%;
@@ -19,7 +62,7 @@
     --popover: 0 0% 5%;
     --popover-foreground: 0 0% 98%;
 
-    --primary: 16 100% 50%; /* #FF4500 YC Orange / Terracotta */
+    --primary: 16 100% 50%;
     --primary-foreground: 0 0% 100%;
 
     --secondary: 0 0% 10%;
@@ -34,11 +77,9 @@
     --destructive: 0 84% 60%;
     --destructive-foreground: 0 0% 98%;
 
-    --border: 0 0% 12%; /* subtle 1px border */
+    --border: 0 0% 12%;
     --input: 0 0% 14%;
     --ring: 16 100% 50%;
-
-    --radius: 1.5rem;
   }
 }
 
@@ -47,8 +88,8 @@
     @apply border-border;
   }
   body {
-    background-color: #050505;
-    color: #F5F5F5;
+    background-color: hsl(var(--background));
+    color: hsl(var(--foreground));
     font-family: var(--font-sans), system-ui, -apple-system, sans-serif;
     margin: 0;
     overflow-x: hidden;

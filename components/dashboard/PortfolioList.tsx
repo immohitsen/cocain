@@ -27,12 +27,12 @@ function when(iso: string) {
 export function PortfolioList({ rows }: { rows: PortfolioRow[] }) {
   if (rows.length === 0) {
     return (
-      <div className="rounded-2xl border border-dashed border-white/12 bg-white/[0.02] px-6 py-14 text-center">
-        <div className="mx-auto mb-4 flex h-12 w-12 items-center justify-center rounded-full bg-white/[0.06] text-neutral-400">
+      <div className="rounded-2xl border border-dashed border-border bg-muted/30 px-6 py-14 text-center">
+        <div className="mx-auto mb-4 flex h-12 w-12 items-center justify-center rounded-full bg-muted text-muted-foreground">
           <FileText className="h-5 w-5" />
         </div>
-        <h2 className="font-serif text-xl text-white">No portfolios yet</h2>
-        <p className="mx-auto mt-1.5 max-w-sm text-sm text-neutral-400">
+        <h2 className="font-serif text-xl text-foreground">No portfolios yet</h2>
+        <p className="mx-auto mt-1.5 max-w-sm text-sm text-muted-foreground">
           Upload a resume and we will turn it into a live site you can share.
         </p>
         <Link
@@ -51,28 +51,28 @@ export function PortfolioList({ rows }: { rows: PortfolioRow[] }) {
       {rows.map((p) => (
         <li
           key={p.id}
-          className="group rounded-2xl border border-white/[0.09] bg-white/[0.02] p-5 transition-colors hover:border-white/20 hover:bg-white/[0.04]"
+          className="group rounded-2xl border border-border bg-muted/30 p-5 transition-colors hover:border-foreground/25 hover:bg-muted/60"
         >
           <div className="flex flex-col gap-4 sm:flex-row sm:items-center sm:justify-between">
             <div className="min-w-0 space-y-1">
               <div className="flex flex-wrap items-center gap-2">
-                <span className="font-mono text-sm text-white">/{p.slug}</span>
+                <span className="font-mono text-sm text-foreground">/{p.slug}</span>
                 {p.published ? (
                   <span className="inline-flex items-center gap-1.5 rounded-full bg-emerald-500/10 px-2 py-0.5 text-[10px] font-mono uppercase tracking-wider text-emerald-400">
                     <span className="h-1.5 w-1.5 rounded-full bg-emerald-400" />
                     Live
                   </span>
                 ) : (
-                  <span className="rounded-full bg-white/[0.07] px-2 py-0.5 text-[10px] font-mono uppercase tracking-wider text-neutral-400">
+                  <span className="rounded-full bg-muted px-2 py-0.5 text-[10px] font-mono uppercase tracking-wider text-muted-foreground">
                     Draft
                   </span>
                 )}
               </div>
-              <p className="truncate text-sm text-neutral-300">
+              <p className="truncate text-sm text-foreground/80">
                 {p.fullName || "Untitled"}
-                {p.headline && <span className="text-neutral-500"> — {p.headline}</span>}
+                {p.headline && <span className="text-muted-foreground"> — {p.headline}</span>}
               </p>
-              <p className="text-xs text-[#8A8A8A]">Updated {when(p.updatedAt)}</p>
+              <p className="text-xs text-muted-foreground">Updated {when(p.updatedAt)}</p>
             </div>
 
             <div className="flex shrink-0 items-center gap-2">
@@ -81,7 +81,7 @@ export function PortfolioList({ rows }: { rows: PortfolioRow[] }) {
                   browser's local draft. */}
               <Link
                 href={`/editor?slug=${encodeURIComponent(p.slug)}`}
-                className="inline-flex items-center gap-1.5 rounded-full border border-white/12 bg-white/[0.04] px-4 py-2 text-xs font-medium text-neutral-200 transition-colors hover:bg-white/[0.1] hover:text-white"
+                className="inline-flex items-center gap-1.5 rounded-full border border-border bg-muted/40 px-4 py-2 text-xs font-medium text-foreground/80 transition-colors hover:bg-muted hover:text-foreground"
               >
                 <PencilLine className="h-3.5 w-3.5" />
                 Edit
@@ -91,11 +91,11 @@ export function PortfolioList({ rows }: { rows: PortfolioRow[] }) {
                   href={`/${p.slug}`}
                   target="_blank"
                   rel="noreferrer"
-                  className="inline-flex items-center gap-1.5 rounded-full border border-white/12 bg-white/[0.04] px-4 py-2 text-xs font-medium text-neutral-200 transition-colors hover:bg-white/[0.1] hover:text-white"
+                  className="inline-flex items-center gap-1.5 rounded-full border border-border bg-muted/40 px-4 py-2 text-xs font-medium text-foreground/80 transition-colors hover:bg-muted hover:text-foreground"
                 >
                   <Globe className="h-3.5 w-3.5" />
                   View
-                  <ExternalLink className="h-3 w-3 text-neutral-500" />
+                  <ExternalLink className="h-3 w-3 text-muted-foreground" />
                 </Link>
               )}
               <PortfolioActions id={p.id} slug={p.slug} published={p.published} />

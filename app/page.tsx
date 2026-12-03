@@ -34,7 +34,7 @@ export default function IntegratedLandingPage() {
   const activeHeroOpacity = isDesktop && !shouldReduceMotion ? heroOpacity : 1;
 
   return (
-    <div className="min-h-screen bg-[#050505] text-white selection:bg-[#FF4500] selection:text-white relative overflow-x-hidden font-sans">
+    <div className="dark min-h-screen bg-[#050505] text-white selection:bg-[#FF4500] selection:text-white relative overflow-x-hidden font-sans">
       {/* ====================================================================== */}
       {/* UNIFIED YC-GRADE FLOATING NAVBAR                                       */}
       {/* ====================================================================== */}

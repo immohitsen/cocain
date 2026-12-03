@@ -11,7 +11,7 @@ import { DEFAULT_TEMPLATE_ID } from "@/components/templates/ids";
 
 export default function TemplatesPage() {
   return (
-    <div className="min-h-screen bg-[#050505] text-white selection:bg-[#FF4500] selection:text-white relative overflow-x-hidden font-sans">
+    <div className="dark min-h-screen bg-[#050505] text-white selection:bg-[#FF4500] selection:text-white relative overflow-x-hidden font-sans">
       {/* Global Grain/Noise Overlay */}
       <div className="noise-overlay" />
 
