@@ -1,11 +1,29 @@
 import type { Metadata } from "next";
-import { Fraunces, Plus_Jakarta_Sans } from "next/font/google";
+import { Fraunces, Plus_Jakarta_Sans, Geist, Geist_Mono } from "next/font/google";
 import "./globals.css";
 import { ThemeProvider } from "@/components/theme-provider";
 
 const plusJakarta = Plus_Jakarta_Sans({
   subsets: ["latin"],
   variable: "--font-sans",
+  display: "swap",
+});
+
+/**
+ * Geist is the dashboard's typeface. The marketing pages keep Fraunces +
+ * Plus Jakarta; a product surface wants a neutral UI face with real tabular
+ * figures, which those two are not built for. Loaded here, applied only where
+ * `font-ui` is used.
+ */
+const geist = Geist({
+  subsets: ["latin"],
+  variable: "--font-ui",
+  display: "swap",
+});
+
+const geistMono = Geist_Mono({
+  subsets: ["latin"],
+  variable: "--font-ui-mono",
   display: "swap",
 });
 
@@ -32,7 +50,7 @@ export default function RootLayout({
     <html
       lang="en"
       suppressHydrationWarning
-      className={`${plusJakarta.variable} ${fraunces.variable}`}
+      className={`${plusJakarta.variable} ${fraunces.variable} ${geist.variable} ${geistMono.variable}`}
     >
       {/* The palette comes from tokens now, not hardcoded hex. Surfaces that
           are dark by design carry their own .dark class. */}

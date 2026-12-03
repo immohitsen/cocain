@@ -1,5 +1,6 @@
 import Link from "next/link";
 import { PortfolioActions } from "./PortfolioActions";
+import { Avatar } from "./Avatar";
 import { ExternalLink, PencilLine, Globe, FileText, Plus } from "lucide-react";
 
 export interface PortfolioRow {
@@ -9,6 +10,7 @@ export interface PortfolioRow {
   updatedAt: string;
   fullName: string;
   headline: string;
+  avatarUrl?: string;
 }
 
 function when(iso: string) {
@@ -31,7 +33,7 @@ export function PortfolioList({ rows }: { rows: PortfolioRow[] }) {
         <div className="mx-auto mb-4 flex h-12 w-12 items-center justify-center rounded-full bg-muted text-muted-foreground">
           <FileText className="h-5 w-5" />
         </div>
-        <h2 className="font-serif text-xl text-foreground">No portfolios yet</h2>
+        <h2 className="font-ui text-lg font-semibold tracking-tight text-foreground">No portfolios yet</h2>
         <p className="mx-auto mt-1.5 max-w-sm text-sm text-muted-foreground">
           Upload a resume and we will turn it into a live site you can share.
         </p>
@@ -47,23 +49,25 @@ export function PortfolioList({ rows }: { rows: PortfolioRow[] }) {
   }
 
   return (
-    <ul className="space-y-3">
+    <ul className="space-y-2.5">
       {rows.map((p) => (
         <li
           key={p.id}
           className="group rounded-2xl border border-border bg-muted/30 p-5 transition-colors hover:border-foreground/25 hover:bg-muted/60"
         >
           <div className="flex flex-col gap-4 sm:flex-row sm:items-center sm:justify-between">
-            <div className="min-w-0 space-y-1">
+            <div className="flex min-w-0 items-start gap-3.5">
+              <Avatar src={p.avatarUrl} name={p.fullName || p.slug} size={44} className="mt-0.5" />
+              <div className="min-w-0 space-y-1">
               <div className="flex flex-wrap items-center gap-2">
-                <span className="font-mono text-sm text-foreground">/{p.slug}</span>
+                <span className="font-ui-mono text-sm font-medium text-foreground">/{p.slug}</span>
                 {p.published ? (
-                  <span className="inline-flex items-center gap-1.5 rounded-full bg-emerald-500/10 px-2 py-0.5 text-[10px] font-mono uppercase tracking-wider text-emerald-400">
+                  <span className="inline-flex items-center gap-1.5 rounded-full bg-emerald-500/10 px-2 py-0.5 text-[10px] font-ui-mono uppercase tracking-wider text-emerald-400">
                     <span className="h-1.5 w-1.5 rounded-full bg-emerald-400" />
                     Live
                   </span>
                 ) : (
-                  <span className="rounded-full bg-muted px-2 py-0.5 text-[10px] font-mono uppercase tracking-wider text-muted-foreground">
+                  <span className="rounded-full bg-muted px-2 py-0.5 text-[10px] font-ui-mono uppercase tracking-wider text-muted-foreground">
                     Draft
                   </span>
                 )}
@@ -72,7 +76,10 @@ export function PortfolioList({ rows }: { rows: PortfolioRow[] }) {
                 {p.fullName || "Untitled"}
                 {p.headline && <span className="text-muted-foreground"> — {p.headline}</span>}
               </p>
-              <p className="text-xs text-muted-foreground">Updated {when(p.updatedAt)}</p>
+              <p className="font-ui-mono text-[11px] tabular-nums text-muted-foreground">
+                Updated {when(p.updatedAt)}
+              </p>
+              </div>
             </div>
 
             <div className="flex shrink-0 items-center gap-2">

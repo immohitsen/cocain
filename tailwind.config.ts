@@ -103,6 +103,9 @@ const config: Config = {
         sans: ["var(--font-sans)", "system-ui", "sans-serif"],
         serif: ["var(--font-serif)", "Fraunces", "Georgia", "serif"],
         display: ["var(--font-serif)", "Fraunces", "Georgia", "serif"],
+        // dashboard / product UI
+        ui: ["var(--font-ui)", "ui-sans-serif", "system-ui", "sans-serif"],
+        "ui-mono": ["var(--font-ui-mono)", "ui-monospace", "SFMono-Regular", "monospace"],
       },
       boxShadow: {
         subtle: "0 1px 2px 0 rgba(26, 24, 22, 0.04)",

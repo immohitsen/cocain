@@ -29,6 +29,8 @@ const nextConfig: NextConfig = {
         : []),
       // demo / sample portfolios shipped with the gallery
       { protocol: "https", hostname: "images.unsplash.com" },
+      // Google account pictures, for the signed-in user's avatar
+      { protocol: "https", hostname: "lh3.googleusercontent.com" },
     ],
   },
 };
