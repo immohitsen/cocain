@@ -144,12 +144,12 @@ export function TemplateShowcase() {
             </Button>
           </Link>
 
-          <Link href="/preview">
+          <Link href="/templates">
             <Button
               variant="outline"
               className="w-full sm:w-auto rounded-full border-white/15 bg-white/[0.04] hover:bg-white/[0.09] text-white text-sm font-mono px-6 h-12 gap-2 transition-transform duration-150 hover:-translate-y-0.5 active:translate-y-0"
             >
-              <span>Open the live preview</span>
+              <span>See all templates</span>
               <ExternalLink className="h-4 w-4" />
             </Button>
           </Link>

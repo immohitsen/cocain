@@ -153,7 +153,7 @@ export default function IntegratedLandingPage() {
 
               {/* Secondary Button */}
               <Link
-                href="/preview"
+                href="/templates"
                 className="group relative flex items-center gap-1.5 sm:gap-2.5 rounded-full border border-white/[0.12] bg-[#0c0c0e]/80 px-3.5 py-3 sm:px-7 sm:py-4 text-xs sm:text-base font-medium text-neutral-300 backdrop-blur-xl transition-all duration-200 hover:border-white/30 hover:bg-white/[0.08] hover:text-white active:scale-[0.98] shadow-[inset_0_1px_0_0_rgba(255,255,255,0.06)] shrink-0 whitespace-nowrap"
               >
                 <span>Explore templates</span>
@@ -443,8 +443,8 @@ export default function IntegratedLandingPage() {
               <a href="#faq" className="hover:text-white transition-colors">
                 FAQ
               </a>
-              <Link href="/preview" className="text-[#FF4500] hover:text-[#FF6520] transition-colors">
-                Preview ↗
+              <Link href="/signup" className="text-[#FF4500] hover:text-[#FF6520] transition-colors">
+                Get started
               </Link>
             </div>
 

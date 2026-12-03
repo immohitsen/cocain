@@ -2,9 +2,21 @@ import { NextRequest, NextResponse } from "next/server";
 import { PortfolioDataSchema } from "@/lib/schema";
 import { isReservedSlug, isValidSlugFormat } from "@/lib/reserved-slugs";
 import { createAdminClient } from "@/lib/supabase/admin";
+import { getCurrentUser } from "@/lib/auth";
 
 export async function POST(request: NextRequest) {
   try {
+    // 0. Require a signed-in owner before doing any work.
+    //    This endpoint was anonymous and upserted on slug alone, so any caller
+    //    could overwrite any published portfolio.
+    const user = await getCurrentUser();
+    if (!user) {
+      return NextResponse.json(
+        { error: "Sign in to publish your portfolio.", code: "UNAUTHENTICATED" },
+        { status: 401 }
+      );
+    }
+
     const body = await request.json();
     const { slug, data } = body;
 
@@ -51,12 +63,36 @@ export async function POST(request: NextRequest) {
       );
     }
 
-    // 4. Upsert into Supabase portfolios table
+    // 4. The slug must be free, or already owned by this user.
     const supabase = createAdminClient();
+    const { data: existing, error: lookupError } = await supabase
+      .from("portfolios")
+      .select("id, user_id")
+      .eq("slug", cleanSlug)
+      .maybeSingle();
+
+    if (lookupError) {
+      console.error("[publish] slug lookup failed:", lookupError);
+      return NextResponse.json(
+        { error: "Could not check that address. Please try again.", code: "LOOKUP_FAILED" },
+        { status: 500 }
+      );
+    }
+
+    if (existing && existing.user_id !== user.id) {
+      return NextResponse.json(
+        { error: "That address is already taken. Try another.", code: "SLUG_TAKEN" },
+        { status: 409 }
+      );
+    }
+
+    // 5. Upsert, always stamped with the owner.
     const { data: record, error } = await supabase
       .from("portfolios")
       .upsert(
         {
+          ...(existing ? { id: existing.id } : {}),
+          user_id: user.id,
           slug: cleanSlug,
           data: validation.data,
           published: true,

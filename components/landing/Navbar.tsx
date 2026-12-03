@@ -159,14 +159,14 @@ export function Navbar() {
         {/* CTA Actions */}
         <div className="hidden sm:flex items-center gap-3">
           <Link
-            href="/preview"
+            href="/signup"
             className={`text-xs font-mono transition-colors px-3 py-1.5 font-medium ${
               isLightSection
                 ? "text-[#121214]/80 hover:text-black"
                 : "text-neutral-200 hover:text-white [text-shadow:0_1px_2px_rgba(0,0,0,0.85)]"
             }`}
           >
-            Preview ↗
+            Get started
           </Link>
           <Link
             href="/new"
@@ -198,9 +198,9 @@ export function Navbar() {
             <Link href="/templates" onClick={() => setMobileMenuOpen(false)} className="hover:text-white">Templates</Link>
             <a href="#pricing" onClick={() => setMobileMenuOpen(false)} className="hover:text-white">Pricing</a>
             <a href="#faq" onClick={() => setMobileMenuOpen(false)} className="hover:text-white">FAQ</a>
-            <Link href="/preview" onClick={() => setMobileMenuOpen(false)} className="text-[#FF4500] hover:text-[#FF6520]">
-              Preview Templates ↗
-            </Link>
+            <Link href="/signup" onClick={() => setMobileMenuOpen(false)} className="text-[#FF4500] hover:text-[#FF6520]">
+                Get started
+              </Link>
           </nav>
           <div className="pt-2">
             <Link href="/new" onClick={() => setMobileMenuOpen(false)}>

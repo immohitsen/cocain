@@ -1,0 +1,103 @@
+import Link from "next/link";
+import { ExternalLink, PencilLine, Globe, FileText, Plus } from "lucide-react";
+
+export interface PortfolioRow {
+  id: string;
+  slug: string;
+  published: boolean;
+  updatedAt: string;
+  fullName: string;
+  headline: string;
+}
+
+function when(iso: string) {
+  const then = new Date(iso).getTime();
+  if (Number.isNaN(then)) return "";
+  const mins = Math.round((Date.now() - then) / 60000);
+  if (mins < 1) return "just now";
+  if (mins < 60) return `${mins}m ago`;
+  const hrs = Math.round(mins / 60);
+  if (hrs < 24) return `${hrs}h ago`;
+  const days = Math.round(hrs / 24);
+  if (days < 30) return `${days}d ago`;
+  return new Date(iso).toLocaleDateString(undefined, { day: "numeric", month: "short", year: "numeric" });
+}
+
+export function PortfolioList({ rows }: { rows: PortfolioRow[] }) {
+  if (rows.length === 0) {
+    return (
+      <div className="rounded-2xl border border-dashed border-white/12 bg-white/[0.02] px-6 py-14 text-center">
+        <div className="mx-auto mb-4 flex h-12 w-12 items-center justify-center rounded-full bg-white/[0.06] text-neutral-400">
+          <FileText className="h-5 w-5" />
+        </div>
+        <h2 className="font-serif text-xl text-white">No portfolios yet</h2>
+        <p className="mx-auto mt-1.5 max-w-sm text-sm text-neutral-400">
+          Upload a resume and we will turn it into a live site you can share.
+        </p>
+        <Link
+          href="/new"
+          className="mt-6 inline-flex items-center gap-2 rounded-full bg-[#FF4500] px-5 py-2.5 text-sm font-semibold text-white transition-colors hover:bg-[#FF5514]"
+        >
+          <Plus className="h-4 w-4" />
+          Create your first portfolio
+        </Link>
+      </div>
+    );
+  }
+
+  return (
+    <ul className="space-y-3">
+      {rows.map((p) => (
+        <li
+          key={p.id}
+          className="group rounded-2xl border border-white/[0.09] bg-white/[0.02] p-5 transition-colors hover:border-white/20 hover:bg-white/[0.04]"
+        >
+          <div className="flex flex-col gap-4 sm:flex-row sm:items-center sm:justify-between">
+            <div className="min-w-0 space-y-1">
+              <div className="flex flex-wrap items-center gap-2">
+                <span className="font-mono text-sm text-white">/{p.slug}</span>
+                {p.published ? (
+                  <span className="inline-flex items-center gap-1.5 rounded-full bg-emerald-500/10 px-2 py-0.5 text-[10px] font-mono uppercase tracking-wider text-emerald-400">
+                    <span className="h-1.5 w-1.5 rounded-full bg-emerald-400" />
+                    Live
+                  </span>
+                ) : (
+                  <span className="rounded-full bg-white/[0.07] px-2 py-0.5 text-[10px] font-mono uppercase tracking-wider text-neutral-400">
+                    Draft
+                  </span>
+                )}
+              </div>
+              <p className="truncate text-sm text-neutral-300">
+                {p.fullName || "Untitled"}
+                {p.headline && <span className="text-neutral-500"> — {p.headline}</span>}
+              </p>
+              <p className="text-xs text-[#8A8A8A]">Updated {when(p.updatedAt)}</p>
+            </div>
+
+            <div className="flex shrink-0 items-center gap-2">
+              <Link
+                href="/editor"
+                className="inline-flex items-center gap-1.5 rounded-full border border-white/12 bg-white/[0.04] px-4 py-2 text-xs font-medium text-neutral-200 transition-colors hover:bg-white/[0.1] hover:text-white"
+              >
+                <PencilLine className="h-3.5 w-3.5" />
+                Edit
+              </Link>
+              {p.published && (
+                <Link
+                  href={`/${p.slug}`}
+                  target="_blank"
+                  rel="noreferrer"
+                  className="inline-flex items-center gap-1.5 rounded-full border border-white/12 bg-white/[0.04] px-4 py-2 text-xs font-medium text-neutral-200 transition-colors hover:bg-white/[0.1] hover:text-white"
+                >
+                  <Globe className="h-3.5 w-3.5" />
+                  View
+                  <ExternalLink className="h-3 w-3 text-neutral-500" />
+                </Link>
+              )}
+            </div>
+          </div>
+        </li>
+      ))}
+    </ul>
+  );
+}
