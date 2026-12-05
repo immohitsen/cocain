@@ -3,7 +3,6 @@ import { notFound } from "next/navigation";
 import Link from "next/link";
 import { PortfolioData } from "@/lib/schema";
 import { isReservedSlug } from "@/lib/reserved-slugs";
-import { samplePortfolios } from "@/lib/mock-data";
 import { TemplateRenderer } from "@/components/templates/TemplateRenderer";
 
 export const dynamic = "force-dynamic";
@@ -20,13 +19,8 @@ async function getPortfolio(slug: string): Promise<PortfolioData | null> {
     return null;
   }
 
-  // 2. Check mock / sample portfolios first (elena, marcus, priya)
-  const sample = samplePortfolios.find((s) => s.id === cleanSlug);
-  if (sample) {
-    return sample.data;
-  }
 
-  // 3. Query Supabase published portfolios table
+  // Query Supabase published portfolios table
   try {
     const { createAdminClient } = await import("@/lib/supabase/admin");
     const supabase = createAdminClient();

@@ -55,7 +55,7 @@ export function PreviewPane({
             <div className="flex items-center gap-1.5 px-3 py-1 rounded-full bg-white/[0.05] border border-white/[0.06] text-[11px] font-mono text-neutral-400">
               <Globe className="h-3 w-3 text-[#FF4500]" />
               <span className="truncate max-w-[180px]">
-                {slug || "preview"}.cocain.in
+                cocain.in/{slug || "preview"}
               </span>
             </div>
 

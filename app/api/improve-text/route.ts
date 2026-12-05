@@ -1,4 +1,5 @@
 import { NextRequest, NextResponse } from "next/server";
+import { getCurrentUser } from "@/lib/auth";
 import { z } from "zod";
 import { callGeminiApi } from "@/lib/gemini";
 
@@ -10,6 +11,15 @@ const ImproveTextSchema = z.object({
 
 export async function POST(request: NextRequest) {
   try {
+    // Both of these spend Gemini quota, so they are not open endpoints.
+    const user = await getCurrentUser();
+    if (!user) {
+      return NextResponse.json(
+        { error: "Please sign in first.", code: "UNAUTHENTICATED" },
+        { status: 401 }
+      );
+    }
+
     const json = await request.json();
     const parsed = ImproveTextSchema.safeParse(json);
 

@@ -229,7 +229,18 @@ function Editor() {
     }
   };
 
-  const publishedUrl = `https://${cleanedSlug}.cocain.in`;
+  /**
+   * Portfolios are served as a path by app/[slug]/page.tsx, not a subdomain.
+   * This used to build `slug.cocain.in`, which needs wildcard DNS and a host
+   * rewrite - neither of which exists - so the success screen handed people a
+   * dead link while the dashboard copied the working one.
+   *
+   * Uses the live origin so the link is correct on localhost and previews too.
+   */
+  const rootDomain = process.env.NEXT_PUBLIC_ROOT_DOMAIN || "cocain.in";
+  const origin = typeof window !== "undefined" ? window.location.origin : `https://${rootDomain}`;
+  const publishedUrl = `${origin}/${cleanedSlug}`;
+  const publishedLabel = `${origin.replace(/^https?:\/\//, "")}/${cleanedSlug}`;
 
   const handleCopyLink = () => {
     navigator.clipboard.writeText(publishedUrl);
@@ -376,15 +387,17 @@ function Editor() {
                     Your URL
                   </label>
                   <div className="flex items-center rounded-2xl border border-white/15 bg-[#141414] px-4 py-2 text-sm focus-within:border-[#FF4500]">
+                    {/* The domain is a prefix, because the page is served at
+                        cocain.in/<slug>, not <slug>.cocain.in. */}
+                    <span className="shrink-0 font-mono text-xs text-neutral-500">
+                      {rootDomain}/
+                    </span>
                     <Input
                       value={slugInput}
                       onChange={(e) => setSlugInput(e.target.value)}
                       placeholder="yourname"
                       className="border-0 bg-transparent p-0 text-white font-mono focus-visible:ring-0 placeholder:text-neutral-600"
                     />
-                    <span className="font-mono text-neutral-500 text-xs">
-                      .cocain.in
-                    </span>
                   </div>
 
                   {/* Slug Validation Messages */}
@@ -402,7 +415,7 @@ function Editor() {
                     ) : (
                       <span className="text-emerald-400 font-mono flex items-center gap-1">
                         <Check className="h-3.5 w-3.5" />
-                        Available! Your site will be live at {cleanedSlug}.cocain.in
+                        Available. Your site will be live at {rootDomain}/{cleanedSlug}
                       </span>
                     )}
                   </div>
@@ -455,7 +468,7 @@ function Editor() {
                 {/* Published Link Copy Box */}
                 <div className="flex items-center justify-between p-3.5 rounded-2xl bg-[#141414] border border-white/10 text-xs font-mono">
                   <span className="text-[#FF4500] truncate mr-2">
-                    {publishedUrl}
+                    {publishedLabel}
                   </span>
                   <button
                     onClick={handleCopyLink}

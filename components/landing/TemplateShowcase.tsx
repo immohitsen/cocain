@@ -5,7 +5,7 @@ import Link from "next/link";
 import { ArrowRight, ExternalLink } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { TemplateRenderer } from "@/components/templates/TemplateRenderer";
-import { elenaPortfolioData } from "@/lib/mock-data";
+import { demoPortfolio } from "@/lib/demo-portfolio";
 import { TemplateId } from "@/lib/schema";
 import { AVAILABLE_TEMPLATES, getTemplate } from "@/components/templates/registry";
 import { DEFAULT_TEMPLATE_ID } from "@/components/templates/ids";
@@ -26,8 +26,8 @@ export function TemplateShowcase() {
   const count = AVAILABLE_TEMPLATES.length;
 
   const data = {
-    ...elenaPortfolioData,
-    settings: { ...elenaPortfolioData.settings, template: active },
+    ...demoPortfolio,
+    settings: { ...demoPortfolio.settings, template: active },
   };
 
   return (

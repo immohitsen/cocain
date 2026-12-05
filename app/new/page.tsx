@@ -3,10 +3,9 @@
 import React, { useState } from "react";
 import { useRouter } from "next/navigation";
 import Link from "next/link";
-import { UploadCloud, FileText, Sparkles, ArrowRight, ArrowLeft, Check, User, Briefcase, Layers, CheckCircle2 } from "lucide-react";
+import { UploadCloud, FileText, Sparkles, ArrowRight, ArrowLeft, Check, User, Briefcase, Layers, CheckCircle2, AlertCircle } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
-import { elenaPortfolioData } from "@/lib/mock-data";
 import { saveDraftToStorage } from "@/lib/draft-storage";
 import { PortfolioData, defaultPortfolioData } from "@/lib/schema";
 
@@ -18,6 +17,7 @@ export default function NewPortfolioPage() {
   const [isUploading, setIsUploading] = useState(false);
   const [uploadProgress, setUploadProgress] = useState(0);
   const [currentStepText, setCurrentStepText] = useState("");
+  const [uploadError, setUploadError] = useState<string | null>(null);
 
   // Stepper State
   const [step, setStep] = useState(1);
@@ -26,18 +26,13 @@ export default function NewPortfolioPage() {
   const [stepperCompany, setStepperCompany] = useState("");
   const [stepperProject, setStepperProject] = useState("");
 
-  // Sample Resume Quick-Start
-  const handleLoadSampleResume = () => {
-    saveDraftToStorage(elenaPortfolioData);
-    router.push("/editor");
-  };
-
   // Real File Upload & AI Resume Extraction via Gemini
   const handleFileUpload = async (e: React.ChangeEvent<HTMLInputElement>) => {
     const file = e.target.files?.[0];
     if (!file) return;
 
     setActiveMode("upload");
+    setUploadError(null);
     setIsUploading(true);
     setUploadProgress(20);
     setCurrentStepText("Uploading document to Gemini AI...");
@@ -58,39 +53,32 @@ export default function NewPortfolioPage() {
 
       clearInterval(progressTimer);
 
-      if (!response.ok) {
-        throw new Error(`Server returned ${response.status}`);
+      const result = await response.json().catch(() => null);
+
+      if (!response.ok || !result?.success || !result?.data) {
+        // The API reports *why* it failed; surface that rather than a status code.
+        throw new Error(
+          result?.error ||
+            "We could not read that file. Try another export, or enter your details by hand."
+        );
       }
 
-      const result = await response.json();
-      if (result.success && result.data) {
-        setUploadProgress(100);
-        setCurrentStepText("Portfolio generated! Opening editor...");
-        saveDraftToStorage(result.data);
-        setTimeout(() => {
-          router.push("/editor");
-        }, 600);
-        return;
-      }
-      throw new Error("Could not extract structured data");
-    } catch (err: any) {
-      clearInterval(progressTimer);
-      console.warn("Gemini parsing error or fallback:", err.message);
       setUploadProgress(100);
-      setCurrentStepText("Opening editor with draft...");
-      // Safe fallback if offline or no key
-      saveDraftToStorage({
-        ...elenaPortfolioData,
-        profile: {
-          ...elenaPortfolioData.profile,
-          fullName:
-            file.name.replace(/\.[^/.]+$/, "").replace(/[-_]/g, " ") ||
-            elenaPortfolioData.profile.fullName,
-        },
-      });
-      setTimeout(() => {
-        router.push("/editor");
-      }, 600);
+      setCurrentStepText("Portfolio generated. Opening editor...");
+      saveDraftToStorage(result.data);
+      setTimeout(() => router.push("/editor"), 600);
+      return;
+    } catch (err: unknown) {
+      clearInterval(progressTimer);
+      // No demo data here. Handing someone a stranger's resume to edit is
+      // worse than telling them the upload failed.
+      setUploadError(
+        err instanceof Error
+          ? err.message
+          : "We could not read that file. Try another export, or enter your details by hand."
+      );
+      setUploadProgress(0);
+      setActiveMode("choose");
     } finally {
       setIsUploading(false);
     }
@@ -167,7 +155,23 @@ export default function NewPortfolioPage() {
           {/* CHOICE MODE: Upload vs Manual                                  */}
           {/* ============================================================== */}
           {activeMode === "choose" && (
+
             <div className="space-y-8 animate-in fade-in duration-300">
+              {uploadError && (
+                <div
+                  role="alert"
+                  className="mb-5 flex items-start gap-3 rounded-2xl border border-red-500/25 bg-red-500/10 px-4 py-3 text-left"
+                >
+                  <AlertCircle className="mt-0.5 h-4 w-4 shrink-0 text-red-400" />
+                  <div className="space-y-0.5">
+                    <p className="text-sm text-red-300">{uploadError}</p>
+                    <p className="text-xs text-red-400/70">
+                      Nothing was saved. You can try a different file or fill the form in yourself.
+                    </p>
+                  </div>
+                </div>
+              )}
+
               <div className="text-center space-y-3">
                 <div className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-[#FF4500]/10 border border-[#FF4500]/25 text-[#FF4500] font-mono text-xs uppercase tracking-widest">
                   <span className="h-1.5 w-1.5 rounded-full bg-[#FF4500]" />
@@ -229,17 +233,6 @@ export default function NewPortfolioPage() {
                 </div>
               </div>
 
-              {/* Sample Resume Shortcut */}
-              <div className="pt-4 text-center">
-                <button
-                  type="button"
-                  onClick={handleLoadSampleResume}
-                  className="inline-flex items-center gap-2 text-xs font-mono text-neutral-500 hover:text-white transition-colors py-2 px-4 rounded-full border border-white/5 hover:border-white/15"
-                >
-                  <Sparkles className="h-3.5 w-3.5 text-[#FF4500]" />
-                  <span>Or test instantly with Sample Resume (Elena Rostova) ↗</span>
-                </button>
-              </div>
             </div>
           )}
 
@@ -307,15 +300,6 @@ export default function NewPortfolioPage() {
                 </div>
               )}
 
-              <div className="text-center pt-2">
-                <button
-                  type="button"
-                  onClick={handleLoadSampleResume}
-                  className="text-xs font-mono text-[#FF4500] hover:underline"
-                >
-                  Use sample resume instead →
-                </button>
-              </div>
             </div>
           )}
 

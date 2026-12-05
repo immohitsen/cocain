@@ -5,7 +5,7 @@ import { Navbar } from "@/components/landing/Navbar";
 import { Button } from "@/components/ui/button";
 import { ArrowRight, ExternalLink, ArrowLeft } from "lucide-react";
 import { TemplateRenderer } from "@/components/templates/TemplateRenderer";
-import { elenaPortfolioData } from "@/lib/mock-data";
+import { demoPortfolio } from "@/lib/demo-portfolio";
 import { AVAILABLE_TEMPLATES } from "@/components/templates/registry";
 import { DEFAULT_TEMPLATE_ID } from "@/components/templates/ids";
 
@@ -93,15 +93,6 @@ export default function TemplatesPage() {
                           <ArrowRight className="h-4 w-4 ml-2" />
                         </Button>
                       </Link>
-                      <Link href="/preview">
-                        <Button
-                          variant="outline"
-                          className="w-full sm:w-auto rounded-full border-white/15 bg-white/[0.04] hover:bg-white/[0.09] text-white text-sm font-mono px-5 h-11 gap-2 transition-transform duration-150 hover:-translate-y-0.5 active:translate-y-0"
-                        >
-                          <span>Open the live preview</span>
-                          <ExternalLink className="h-4 w-4" />
-                        </Button>
-                      </Link>
                     </div>
                   </div>
 
@@ -117,8 +108,8 @@ export default function TemplatesPage() {
                       >
                         <TemplateRenderer
                           data={{
-                            ...elenaPortfolioData,
-                            settings: { ...elenaPortfolioData.settings, template: tmpl.id },
+                            ...demoPortfolio,
+                            settings: { ...demoPortfolio.settings, template: tmpl.id },
                           }}
                         />
                       </div>

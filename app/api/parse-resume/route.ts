@@ -1,4 +1,5 @@
 import { NextRequest, NextResponse } from "next/server";
+import { getCurrentUser } from "@/lib/auth";
 import { ResumeParsedDataSchema, defaultPortfolioData } from "@/lib/schema";
 import { callGeminiApi } from "@/lib/gemini";
 
@@ -62,6 +63,15 @@ function summarise(d: Record<string, unknown>) {
 
 export async function POST(request: NextRequest) {
   try {
+    // Both of these spend Gemini quota, so they are not open endpoints.
+    const user = await getCurrentUser();
+    if (!user) {
+      return NextResponse.json(
+        { error: "Please sign in first.", code: "UNAUTHENTICATED" },
+        { status: 401 }
+      );
+    }
+
     const formData = await request.formData();
     const file = formData.get("file") as File | null;
 

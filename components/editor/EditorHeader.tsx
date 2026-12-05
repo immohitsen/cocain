@@ -110,14 +110,6 @@ export function EditorHeader({
 
       {/* Right: Publish CTA */}
       <div className="flex items-center gap-3">
-        <Link
-          href="/preview"
-          target="_blank"
-          className="hidden sm:inline-flex items-center gap-1.5 text-xs font-mono text-neutral-400 hover:text-white transition-colors px-2 py-1"
-        >
-          <span>Preview</span>
-          <ExternalLink className="h-3 w-3" />
-        </Link>
 
         <button
           onClick={onPublishClick}

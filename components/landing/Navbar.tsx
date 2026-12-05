@@ -2,12 +2,27 @@
 
 import { useState, useEffect } from "react";
 import Link from "next/link";
-import { ArrowRight, Menu, X } from "lucide-react";
+import { ArrowRight, Menu, X, LayoutDashboard } from "lucide-react";
+import { createClient } from "@/lib/supabase/client";
 
 export function Navbar() {
   const [isScrolled, setIsScrolled] = useState(false);
+  /**
+   * null = still checking. The nav renders the signed-out CTAs until we know,
+   * so a visitor never sees a Dashboard link flash and disappear.
+   */
+  const [signedIn, setSignedIn] = useState<boolean | null>(null);
   const [isLightSection, setIsLightSection] = useState(false);
   const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
+
+  useEffect(() => {
+    const supabase = createClient();
+    supabase.auth.getUser().then(({ data }) => setSignedIn(Boolean(data.user)));
+    const { data: sub } = supabase.auth.onAuthStateChange((_e, session) =>
+      setSignedIn(Boolean(session?.user))
+    );
+    return () => sub.subscription.unsubscribe();
+  }, []);
 
   useEffect(() => {
     let ticking = false;
@@ -159,20 +174,21 @@ export function Navbar() {
         {/* CTA Actions */}
         <div className="hidden sm:flex items-center gap-3">
           <Link
-            href="/signup"
-            className={`text-xs font-mono transition-colors px-3 py-1.5 font-medium ${
+            href={signedIn ? "/dashboard" : "/login"}
+            className={`inline-flex items-center gap-1.5 text-xs font-mono transition-colors px-3 py-1.5 font-medium ${
               isLightSection
                 ? "text-[#121214]/80 hover:text-black"
                 : "text-neutral-200 hover:text-white [text-shadow:0_1px_2px_rgba(0,0,0,0.85)]"
             }`}
           >
-            Get started
+            {signedIn && <LayoutDashboard className="h-3.5 w-3.5" />}
+            {signedIn ? "Dashboard" : "Sign in"}
           </Link>
           <Link
             href="/new"
             className="inline-flex items-center justify-center gap-1.5 px-5 py-2.5 rounded-full text-xs sm:text-sm font-semibold tracking-normal bg-gradient-to-b from-[#FF5514] to-[#DF3B00] text-white hover:scale-[1.03] active:scale-[0.98] transition-all duration-200 shadow-[0_4px_18px_rgba(255,69,0,0.4),inset_0_1px_0_rgba(255,255,255,0.35)]"
           >
-            <span>Start free</span>
+            <span>{signedIn ? "New portfolio" : "Start free"}</span>
             <ArrowRight className="w-3.5 h-3.5 text-white/90" />
           </Link>
         </div>
@@ -198,8 +214,8 @@ export function Navbar() {
             <Link href="/templates" onClick={() => setMobileMenuOpen(false)} className="hover:text-white">Templates</Link>
             <a href="#pricing" onClick={() => setMobileMenuOpen(false)} className="hover:text-white">Pricing</a>
             <a href="#faq" onClick={() => setMobileMenuOpen(false)} className="hover:text-white">FAQ</a>
-            <Link href="/signup" onClick={() => setMobileMenuOpen(false)} className="text-[#FF4500] hover:text-[#FF6520]">
-                Get started
+            <Link href={signedIn ? "/dashboard" : "/login"} onClick={() => setMobileMenuOpen(false)} className="text-[#FF4500] hover:text-[#FF6520]">
+                {signedIn ? "Dashboard" : "Sign in"}
               </Link>
           </nav>
           <div className="pt-2">
