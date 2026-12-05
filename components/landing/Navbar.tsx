@@ -185,10 +185,10 @@ export function Navbar() {
             {signedIn ? "Dashboard" : "Sign in"}
           </Link>
           <Link
-            href="/new"
+            href={signedIn ? "/new" : "/signup"}
             className="inline-flex items-center justify-center gap-1.5 px-5 py-2.5 rounded-full text-xs sm:text-sm font-semibold tracking-normal bg-gradient-to-b from-[#FF5514] to-[#DF3B00] text-white hover:scale-[1.03] active:scale-[0.98] transition-all duration-200 shadow-[0_4px_18px_rgba(255,69,0,0.4),inset_0_1px_0_rgba(255,255,255,0.35)]"
           >
-            <span>{signedIn ? "New portfolio" : "Start free"}</span>
+            <span>{signedIn ? "New portfolio" : "Get started"}</span>
             <ArrowRight className="w-3.5 h-3.5 text-white/90" />
           </Link>
         </div>
@@ -207,7 +207,7 @@ export function Navbar() {
 
       {/* Mobile Drawer */}
       {mobileMenuOpen && (
-        <div className="md:hidden mt-3 mx-auto max-w-sm rounded-3xl bg-[#0C0C0C]/95 backdrop-blur-2xl border border-white/10 p-6 space-y-4 shadow-2xl animate-in fade-in slide-in-from-top-2">
+        <div className="pointer-events-auto md:hidden mt-3 mx-auto max-w-sm rounded-3xl bg-[#0C0C0C]/95 backdrop-blur-2xl border border-white/10 p-6 space-y-4 shadow-2xl animate-in fade-in slide-in-from-top-2">
           <nav className="flex flex-col space-y-3.5 text-sm font-medium text-neutral-300 font-mono text-xs uppercase tracking-wider">
             <a href="#how-it-works" onClick={() => setMobileMenuOpen(false)} className="hover:text-white">Process</a>
             <a href="#works" onClick={() => setMobileMenuOpen(false)} className="hover:text-white">Philosophy</a>
@@ -219,9 +219,9 @@ export function Navbar() {
               </Link>
           </nav>
           <div className="pt-2">
-            <Link href="/new" onClick={() => setMobileMenuOpen(false)}>
+            <Link href={signedIn ? "/new" : "/signup"} onClick={() => setMobileMenuOpen(false)}>
               <button className="w-full py-2.5 rounded-full text-xs font-semibold tracking-wide bg-white text-black hover:bg-neutral-200 shadow-md">
-                Start Project
+                {signedIn ? "New portfolio" : "Get started"}
               </button>
             </Link>
           </div>
